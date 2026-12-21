@@ -414,7 +414,7 @@ class ActiveUrls(private val manager: BaseUrlManager) : Closeable {
 | `addListener` / `removeListener` | 订阅与取消订阅有效配置变化 |
 | `BaseUrlManagerContract` | 内置页面的 Activity Result 入口 |
 
-Java 调用见 [Java 示例](../app/src/debug/java/com/logan/multiurlmanager/JavaIntegrationExample.java)。库面向**单进程**配置管理，不提供多进程写入同步。
+Java 调用见 [Java 示例](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/java/com/logan/multiurlmanager/JavaIntegrationExample.java)。库面向**单进程**配置管理，不提供多进程写入同步。
 
 ### 自定义页面主题
 
@@ -446,7 +446,7 @@ Java 调用见 [Java 示例](../app/src/debug/java/com/logan/multiurlmanager/Jav
 </manifest>
 ```
 
-为 `values-night` 提供对应深色主题颜色。1.3.1 新增 `base_url_item_selected_bg_color`（选中底色）和 `base_url_item_selected_stroke_color`（选中边框），可在自定义主题中覆盖；正文与备注沿用原颜色。深色默认使用灰阶，选中卡片保持深底浅字，弹窗、菜单和下拉列表沿用页面主题。完整深浅色示例见[主题配置](ui-and-network.md#自定义主题)。状态栏安全区与 Toolbar 共用 `base_url_toolbar_bg_color`，系统栏图标随实际背景明暗适配。完整属性见 [attrs.xml](../library-ui/src/main/res/values/attrs.xml)；保留的 `base_url_btn_add_*` 属性名现用于底部保存主按钮，以兼容旧主题。
+为 `values-night` 提供对应深色主题颜色。1.3.1 新增 `base_url_item_selected_bg_color`（选中底色）和 `base_url_item_selected_stroke_color`（选中边框），可在自定义主题中覆盖；正文与备注沿用原颜色。深色默认使用灰阶，选中卡片保持深底浅字，弹窗、菜单和下拉列表沿用页面主题。完整深浅色示例见[主题配置](ui-and-network.md#自定义主题)。状态栏安全区与 Toolbar 共用 `base_url_toolbar_bg_color`，系统栏图标随实际背景明暗适配。完整属性见 [attrs.xml](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/library-android/src/main/res/values/attrs.xml)；保留的 `base_url_btn_add_*` 属性名现用于底部保存主按钮，以兼容旧主题。
 
 </details>
 
@@ -472,7 +472,7 @@ Java 调用见 [Java 示例](../app/src/debug/java/com/logan/multiurlmanager/Jav
 | 保存报错或冲突 | 查看具体失败原因；必选业务是否已选择、草稿是否过期，必要时先保留输入再重新加载 |
 | 页面提示只读 | 是否启用了 `setFixedEnvironment`；固定模式下不能编辑或切换 |
 
-更多诊断见[常见问题](../TROUBLESHOOTING.md)。
+更多诊断见[常见问题](../TROUBLESHOOTING.md#1x-常见问题)。
 
 ## 更多文档与贡献
 

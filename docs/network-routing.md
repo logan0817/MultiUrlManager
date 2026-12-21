@@ -123,7 +123,7 @@ interface OrderApi {
 
 `HTTP 404` 等非 2xx 响应仍会进入 `onResponse`，应结合实际 URL 判断路由是否正确，再检查接口路径与服务响应。`onFailure` 则包含路由校验或 DNS、TLS、连接等失败；先看具体异常，不能把网络失败当作路由已验证。配置缺失不会向 bootstrap 地址偷偷发送受管请求。
 
-有登录鉴权的项目还应阅读下方[鉴权与请求上下文](#鉴权与请求上下文)，再接入自己的凭据。完整鉴权与生命周期示例见 [Kotlin](../app/src/main/java/com/logan/multiurlmanager/NetworkIntegrationExample.kt) 中的 `RoutingNetworkExample` 和 [Java](../app/src/main/java/com/logan/multiurlmanager/RoutingJavaIntegrationExample.java)。
+有登录鉴权的项目还应阅读下方[鉴权与请求上下文](#鉴权与请求上下文)，再接入自己的凭据。完整鉴权与生命周期示例见 [Kotlin](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/java/com/logan/multiurlmanager/NetworkIntegrationExample.kt) 中的 `RoutingNetworkExample` 和 [Java](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/java/com/logan/multiurlmanager/RoutingJavaIntegrationExample.java)。
 
 ## 路由规则
 

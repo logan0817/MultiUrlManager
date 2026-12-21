@@ -6,7 +6,7 @@
 
 **[2.0.0](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) 已发布到 Maven Central。** 从旧版升级请看 [1.x 迁移指南](docs/migration-2.0.md)，仍在使用 1.3.1 的项目可查阅[旧版接入文档](docs/stable-1.3.1.md#快速接入)。
 
-[快速接入](#快速接入) · [正式包](#正式包固定生产环境) · [常用 API](#常用-api) · [管理页](#调试管理页) · [Retrofit](#retrofit-接入)
+[体验 Demo](#demo) · [快速接入](#快速接入) · [正式包](#正式包固定生产环境) · [常用 API](#常用-api) · [管理页](#调试管理页) · [Retrofit](#retrofit-接入)
 
 ## 快速接入
 
@@ -187,7 +187,14 @@ suspend fun orderRetrofit(client: OkHttpClient): Retrofit {
 
 ## Demo
 
-仓库的 `app` Debug 使用[多业务配置](app/src/debug/assets/base_urls_config.json)。打开「管理环境与地址」，选择 Development，在订单组选择备用地址并「保存并生效」。订单地址变为 `https://order-backup.dev.example.com/`，登录服务仍使用 Development 的登录地址。示例域名仅供观察切换结果。
+**体验切换请选择 Debug。** [Release](app/src/release/assets/base_urls_config.json) 固定生产环境，不包含管理页。可用以下任一方式获取 Demo。
+
+- **本地构建**　运行 `bash ./gradlew :app:assembleDebug`，安装 `app/build/outputs/apk/debug/app-debug.apk`。
+- **下载 CI 测试包**　登录 GitHub，在 [main 分支的 CI 记录](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) 中选择一次成功构建，在 Artifacts 中选择 `demo-<版本>-debug-<运行次数>`。解压后安装 APK，同目录附 SHA-256 校验文件。早期构建只有 `candidate-…` 时，安装其中的 `apk/app.apk`。下载过期后可从对应提交本地构建。
+
+旧版 APK、本地构建和 CI 测试包可能使用不同签名。需要保留已安装 Demo 的数据时，请用另一台设备或模拟器体验。
+
+Demo 首次启动默认使用 [Development](app/src/debug/assets/base_urls_config.json)。打开「管理环境与地址」，选中 Development 下的订单备用地址，点击「保存并生效」。订单地址变为 `https://order-backup.dev.example.com/`，登录地址保持不变。示例域名仅供观察切换结果。
 
 <img src="docs/assets/editor-v2-zh.png" width="270" alt="管理页中的环境、订单地址和保存按钮" />
 

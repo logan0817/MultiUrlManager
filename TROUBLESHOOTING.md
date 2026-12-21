@@ -32,7 +32,7 @@
 | UNKNOWN_CANDIDATE | `select` 只选现有候选。需要新增时使用 `addAndSelect` |
 | INVALID_URL | 检查协议、域名限制和端口，去掉用户名、密码、查询及片段 |
 | REQUIRED_SERVICE_MISSING | 为提示的业务选一个地址，再保存整份草稿 |
-| READ_ONLY | 当前是固定环境。确认是否在调试包误用了 `fixedEnvironment`。需要改模式时修改启动配置并重新启动进程 |
+| READ_ONLY | `install(this)` 默认锁定生产环境。检查调试包是否显式传入 `allowSwitching = true`、是否设置了 `fixedEnvironment`。修改后重启进程，正式包保持[生产配置](README.md#正式包固定生产环境) |
 | CONFLICT | 编辑期间别人已提交。保留用户意图，重新读取最新配置并生成草稿，让用户确认差异 |
 | STORAGE_FAILURE / STORAGE_UNCERTAIN | 先检查内部存储。若已成功初始化，在协程中执行 `reload()` 并检查结果，确认磁盘状态后再编辑。若初始化就失败，修复配置或存储问题后重新启动 |
 
@@ -44,7 +44,7 @@
 
 ### 初始化失败或 instance 为 null
 
-确认在同一进程的 Application 初始化，并在 Manifest 注册该 Application；初始化失败时保留异常原因。默认环境 id 必须存在于配置中。首次选择的优先级是：显式 `setDefaultEnvironment` / `setFileConfigKey` > JSON 的 `defaultEnvironment` > 兼容回退 `release_defaults`。README 示例已在 JSON 指定 `production`，无需额外调用 `setDefaultEnvironment`。库不根据宿主 DEBUG 自动推断环境。
+确认在同一进程的 Application 初始化，并在 Manifest 注册该 Application；初始化失败时保留异常原因。默认环境 id 必须存在于配置中。首次选择的优先级是：显式 `setDefaultEnvironment` / `setFileConfigKey` > JSON 的 `defaultEnvironment` > 兼容回退 `release_defaults`。[1.3.1 示例](docs/stable-1.3.1.md#快速接入)已在 JSON 指定 `production`，无需额外调用 `setDefaultEnvironment`。库不根据宿主 DEBUG 自动推断环境。
 
 重复初始化必须使用一致配置。宿主 assets 的文件名必须为 `base_urls_config.json`，schemaVersion 仅支持 1；未知格式或非法字段不会悄悄使用其他地址。参见 [配置](docs/configuration.md)。
 
@@ -58,9 +58,9 @@
 
 ### 管理页只读或正式包仍能切到开发环境
 
-`setFixedEnvironment("production")` 会使核心和页面只读，仅使用包内指定环境。2.0 的 `MultiUrlManager.install(this)` 也默认锁定生产环境。需要切换的调试包应使用 `MultiUrlManager.install(this, allowSwitching = true)`，并在新进程初始化；同一进程不能用重复初始化更换运行模式。
+`setFixedEnvironment("production")` 会使核心和页面只读，仅使用包内指定环境。同一进程不能用重复初始化更换运行模式。
 
-普通模式下，Release 覆盖安装仍会保留已有选择；修改 `defaultEnvironment` 或仅替换 Release 的同名 JSON，不能强制已有用户切换到生产环境。2.0 默认安装会跳过设备数据，并校验唯一的生产环境和所有必选地址。请核对[正式包配置](README.md#正式包固定生产环境)。
+普通模式下，Release 覆盖安装仍会保留已有选择；修改 `defaultEnvironment` 或仅替换 Release 的同名 JSON，不能强制已有用户切换到生产环境。请核对 [1.x 固定环境模式](docs/configuration.md#固定环境模式120)。
 
 ### 地址无法保存
 
@@ -78,7 +78,7 @@ STORAGE 失败不能视为成功。保留草稿，检查应用内部存储空间
 
 本仓库已验证 JDK 17、Gradle 8.14.3、AGP 8.13.0 与 SDK 36。开发本仓库时使用项目 Wrapper，确认 Android Studio Gradle JVM 和命令行 JAVA_HOME 指向可用 JDK 17；`local.properties` 仅保留本机 SDK 路径。不要用删除全局缓存或刷新全部依赖作为通用修复。
 
-构建首次错误比末尾失败摘要更有用。一次构建没有输出时检查原进程，不重复启动。完整入口见 [开发](docs/development.md)。
+构建首次错误比末尾失败摘要更有用。一次构建没有输出时检查原进程，不重复启动。当前构建命令见[维护指南](docs/maintaining.md)，旧版验收见 [1.x 开发记录](docs/development.md)。
 
 ### 混淆或发布消费问题
 

@@ -68,7 +68,7 @@ BaseUrlManager.builder(context)
 - 批量数据中同键、同标准化 URL 的重复项与同组多选会拒绝保存；单条添加相同候选更新备注并保留已有选择，显式选择会取消同组其他选择。
 - 未选中的可选键查询返回 null。普通模式下，只有调用方显式传入 fallback 才使用它，fallback 不写入存储；固定模式缺少选中地址时禁止 fallback，不能引入包内定义之外的地址。
 
-有效映射使用当前环境选中候选；普通模式的单键查询没有选择时，仅使用调用方显式提供的 fallback。初始化合并默认更新时保留用户覆盖与显式删除/清空，未修改的组跟随默认更新。默认值升级、覆盖合并、旧数据归属与恢复行为见 [迁移说明](migration-1.1.md)。完整的当前示例见 [应用配置](../app/src/debug/assets/base_urls_config.json)。
+有效映射使用当前环境选中候选；普通模式的单键查询没有选择时，仅使用调用方显式提供的 fallback。初始化合并默认更新时保留用户覆盖与显式删除/清空，未修改的组跟随默认更新。默认值升级、覆盖合并、旧数据归属与恢复行为见 [迁移说明](migration-1.1.md)。完整示例见 [1.3.1 应用配置](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/assets/base_urls_config.json)。
 
 ## 跟着 Demo 理解环境与业务
 
@@ -93,16 +93,16 @@ Debug Demo 包含环境 id `dev`、`test`、`production`，以及业务键 `orde
 
 ## Debug / Release 打包使用哪份配置
 
-Demo 的地址和首次默认环境由固定 JSON 提供，不在代码中硬编码 URL。1.2.0的 `App.kt` 另外根据宿主自身的 `BuildConfig.FIXED_PRODUCTION` 决定运行策略：Debug 使用普通模式，Release 显式调用 `setFixedEnvironment("production")`，只使用包内 production 定义；旧设备配置保留但不参与固定模式选址。
+下表对应 [1.3.1 Demo](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/java/com/logan/multiurlmanager/App.kt)。`BuildConfig.FIXED_PRODUCTION` 决定运行策略。Debug 使用普通模式，Release 调用 `setFixedEnvironment("production")`，保留设备数据但只使用包内的生产地址。
 
 | 构建 | 生效的源码配置文件 | APK 内文件 | 无已存数据时的默认值 | 包内环境 |
 | --- | --- | --- | --- | --- |
-| Debug | `app/src/debug/assets/base_urls_config.json` | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: dev` | 开发、测试、生产 |
+| Debug | `app/src/main/assets/base_urls_config.json` | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: dev` | 开发、测试、生产 |
 | Release | `app/src/release/assets/base_urls_config.json` | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: production` | 仅生产 |
 
 `bash ./gradlew :app:assembleRelease` 生成 Release APK。打包时按 Android 构建源集优先级选择同名 asset，整个 JSON 文件被替换，不会把两份 environments 拼接。签名不会决定配置来源。库 AAR 不包含宿主业务地址，也无法根据库自身的 Release 变体决定宿主环境。
 
-2.0 Demo 在 [构建检查](../scripts/ci/check-release-apk.py) 中独立核对所有生产地址，使用 `example.com` 示例域名。接入时按[首页正式包示例](../README.md#正式包固定生产环境)选择 Release JSON 或 Kotlin 配置。下文仅说明 1.x 兼容行为。
+**2.0 的区别**　开发配置移至 [`src/debug`](../app/src/debug/assets/base_urls_config.json)，[`src/release`](../app/src/release/assets/base_urls_config.json) 独立提供生产配置。Demo 使用 `ALLOW_SWITCHING` 控制切换，在[构建检查](../scripts/ci/check-release-apk.py) 中独立核对所有生产地址，使用 `example.com` 示例域名。接入时按[首页正式包示例](../README.md#正式包固定生产环境)选择 Release JSON 或 Kotlin 配置。下文仅说明 1.x 兼容行为。
 
 **普通模式下，Release 打包只决定包内默认配置，不会清空设备数据。** 覆盖安装同 applicationId 的 Release 包时，新版快照或旧版迁移数据仍优先，原来选中的 dev/test/legacy 可以继续保留，已存环境也不会因从包内移除而被删除。只有无已存数据的首次初始化才默认 production。1.2.0 Demo 额外使用下面的固定模式，示范宿主显式约束；1.1.0 没有此能力。
 

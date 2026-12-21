@@ -414,7 +414,7 @@ This object updates only the URL mapping. With the core alone, the host must als
 | `addListener` / `removeListener` | Subscribe / unsubscribe to effective configuration changes |
 | `BaseUrlManagerContract` | Activity Result entry point for the built-in screen |
 
-See the [Java example](../app/src/debug/java/com/logan/multiurlmanager/JavaIntegrationExample.java) for Java calls. The library targets **single-process** configuration management and does not synchronize writes across processes.
+See the [Java example](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/java/com/logan/multiurlmanager/JavaIntegrationExample.java) for Java calls. The library targets **single-process** configuration management and does not synchronize writes across processes.
 
 ### Customize the screen theme
 
@@ -446,7 +446,7 @@ Override the library Activity's theme in the host manifest:
 </manifest>
 ```
 
-Provide matching dark colors in `values-night`. Version 1.3.1 adds `base_url_item_selected_bg_color` (selected background) and `base_url_item_selected_stroke_color` (selected border); URL and remark text retain their existing colors. The default dark theme uses neutral grays, keeps selected cards dark, and shares screen colors with dialogs, menus and dropdowns. See the [theme configuration](ui-and-network.md#自定义主题) for light/dark examples. The status-bar safe area and toolbar share `base_url_toolbar_bg_color`; system-bar icons adapt to the actual background. See [attrs.xml](../library-ui/src/main/res/values/attrs.xml) for all attributes. Existing `base_url_btn_add_*` names now style the bottom Save button, preserving theme compatibility.
+Provide matching dark colors in `values-night`. Version 1.3.1 adds `base_url_item_selected_bg_color` (selected background) and `base_url_item_selected_stroke_color` (selected border); URL and remark text retain their existing colors. The default dark theme uses neutral grays, keeps selected cards dark, and shares screen colors with dialogs, menus and dropdowns. See the [theme configuration](ui-and-network.md#自定义主题) for light/dark examples. The status-bar safe area and toolbar share `base_url_toolbar_bg_color`; system-bar icons adapt to the actual background. See [attrs.xml](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/library-android/src/main/res/values/attrs.xml) for all attributes. Existing `base_url_btn_add_*` names now style the bottom Save button, preserving theme compatibility.
 
 </details>
 
@@ -472,7 +472,7 @@ Read [migration](migration-1.1.md) before upgrading for state ownership, default
 | Save reports an error or conflict | Inspect the reason, required selections and stale drafts; preserve input before reloading if needed |
 | The editor is read-only | Check `setFixedEnvironment`; fixed mode prevents editing and switching |
 
-See [troubleshooting](../TROUBLESHOOTING.md) for more diagnostics.
+See [troubleshooting](../TROUBLESHOOTING.md#1x-常见问题) for more diagnostics.
 
 ## More documentation and contributing
 

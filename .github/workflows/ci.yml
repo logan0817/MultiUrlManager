@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, feat/v1.3.0-development]
+    branches: [main]
   merge_group:
   workflow_dispatch:
 
@@ -31,6 +31,15 @@ jobs:
           cache-provider: basic
           cache-read-only: ${{ github.event_name != 'push' || github.ref != 'refs/heads/main' }}
           validate-wrappers: true
+      - name: 检查仓库中的 Android 安装包
+        run: |
+          # .gitignore 对已跟踪的旧包无效。Demo 随当前提交构建，下载入口使用同轮 CI 产物。
+          packages=$(git ls-files -- ':(icase)*.apk' ':(icase)*.aab')
+          if [[ -n "$packages" ]]; then
+            echo '请从源码仓库移除以下安装包，避免与当前版本脱节。'
+            echo "$packages"
+            exit 1
+          fi
       - name: 检查脚本和文档
         run: |
           python3 -m unittest discover -s scripts/ci -p 'test_*.py' -v
@@ -67,7 +76,7 @@ jobs:
           :library-okhttp:publishReleasePublicationToCiRepository
           :library-ui:publishReleasePublicationToCiRepository
           verifyCentralDeploymentName
-      - name: 检查 Demo Release 配置与清单
+      - name: 检查 Demo 两个变体的版本、配置和清单
         run: python3 scripts/ci/check-release-apk.py
       - name: 核验 1.0.6 至 1.3.1 历史基线及 2.0 三制品公开 ABI
         run: python3 scripts/ci/check-api.py
@@ -100,6 +109,25 @@ jobs:
           path: build/ci/candidate
           if-no-files-found: error
           retention-days: 14
+      # 只从已封存的候选取出设备套件使用的 APK，不另行构建或签名。
+      - name: 提取 Demo 体验包
+        id: demo
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          version=$(sed -n 's/^APP_VERSION_NAME=//p' gradle.properties)
+          name="demo-${version}-debug"
+          mkdir build/ci/demo
+          cp build/ci/candidate/apk/app.apk "build/ci/demo/$name.apk"
+          cd build/ci/demo
+          sha256sum "$name.apk" > "$name.apk.sha256"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - name: 提供独立的 Demo 下载
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ steps.demo.outputs.name }}-${{ github.run_attempt }}
+          path: build/ci/demo
+          if-no-files-found: error
       - name: 保留构建诊断
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

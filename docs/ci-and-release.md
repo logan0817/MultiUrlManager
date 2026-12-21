@@ -14,6 +14,10 @@
 
 2.0 批次必须包含 `io.github.logan0817` 下同版本的 `multiurlmanager`、`multiurlmanager-ui` 和 `multiurlmanager-okhttp`。两个可选模块分别依赖核心，不互相依赖。正式号使用 `X.Y.Z`，当前脚本另外支持开发后缀 `-SNAPSHOT`。
 
+### Demo 下载与验收
+
+推送到 main 时，quality 从同轮候选提取 `apk/app.apk`，按项目版本命名并附带 SHA-256 校验文件。单独的 `demo-<版本>-debug-<attempt>` 下载包沿用仓库默认保留期，完整候选保留 14 天。Demo 上传早于设备验收，下载时请确认同一次运行的 required 已通过。这个调试包不参与 Maven Central 发布，详见[体验步骤](../README.md#demo)。
+
 ### 2.0 发版检查
 
 1. **确认版本和文档。** 冻结时同步 `gradle.properties`、中英文首页、[管理页](editor.md)和[网络接入](routing.md)的版本。检查[迁移指南](migration-2.0.md)、[本地接入](local-setup.md)、[排查指南](../TROUBLESHOOTING.md)与[更新记录](../CHANGELOG.md)中的版本说明。公开仓库可用后再更新稳定版入口，保留 1.x 历史记录。

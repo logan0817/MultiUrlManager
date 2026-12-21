@@ -31,8 +31,11 @@ python3 -B -m unittest discover -s scripts/ci -p 'test_*.py'
 bash ./gradlew :library-android:testDebugUnitTest :library-okhttp:testDebugUnitTest
 bash ./gradlew :app:lintDebug :library-android:lintDebug :library-ui:lintDebug :library-okhttp:lintDebug
 bash ./gradlew :app:assembleDebug :app:assembleRelease publishReleasePublicationToCiRepository
+python3 -B scripts/ci/check-release-apk.py
 python3 -B scripts/ci/check-api.py
 ```
+
+[Demo 校验脚本](../scripts/ci/check-release-apk.py) 使用 `ANDROID_HOME` 下的 Build Tools 36.0.0。检查两个 APK 的包名、版本号、版本码、调试标志和管理页入口，再核对 Debug 的订单备用地址和 Release 的生产地址清单。
 
 **3. 用独立应用编译文档代码。** 这个工程依赖 `build/ci/maven` 中的真实制品。更新库后先重新执行第 2 步的本地发布命令。
 
@@ -53,4 +56,5 @@ bash ./gradlew -p fixtures/consumer :app:assembleDebug :app:assembleMinified :ap
 - 首次接入的 JSON 和地址预期写在中英文首页。同步修改 [ConfigurationTest](../library-android/src/test/java/com/logan/multiurlmanager/library/ConfigurationTest.kt)。测试读取原文，并另外核对进阶配置和 1.3.1 中英文配置。增加新的 JSON 来源时，更新 [Gradle 测试输入](../library-android/build.gradle.kts)。
 - 完整 Kotlin 示例保留 import 和必需声明。新增、拆分或移动示例时检查 [prepareReadmeExamples](../fixtures/consumer/app/build.gradle.kts) 的文件清单和预期数量。2.0 代码块按独立包编译，1.3.1 同一教程内的代码块共享包。生成文件位于 `fixtures/consumer/app/build/generated/readme/kotlin/`，修复应写回原文。
 - 文档中的 Gradle 片段、XML、Java 片段和单行调用不属于 Kotlin 示例编译范围。需要核对真实宿主时看 [Kotlin 网络示例](../app/src/main/java/com/logan/multiurlmanager/NetworkIntegrationExample.kt) 和 [Java 网络示例](../app/src/main/java/com/logan/multiurlmanager/RoutingJavaIntegrationExample.java)。
+- Demo 的安装包由构建生成，不把 APK 或 AAB 存入源码目录。检查[首页体验步骤](../README.md#demo)中的变体、安装包路径和截图，与 [Debug 配置](../app/src/debug/assets/base_urls_config.json)及实际页面保持一致。旧版教程的源码链接固定到对应版本标签。
 - 版本升级同步检查 `gradle.properties`、中英文入口、各模块依赖、[迁移说明](migration-2.0.md) 和 [更新记录](../CHANGELOG.md)。[1.x 开发记录](development.md)保留旧命令和发布证据。

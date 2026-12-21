@@ -4,7 +4,7 @@
 
 入口类型位于 `com.logan.multiurlmanager.library`，候选地址 `BaseUrl` 位于 `.bean`。初始化持有 applicationContext；同一进程初始化一次。配置不同的重复初始化会失败，避免悄悄切换默认配置。库不提供多进程写入同步。
 
-1.2.0增加 `Builder.setFixedEnvironment(id)`、`Builder.setBusinessNames(map)`、`isReadOnly` 和 `businessName(key)`。既有模型构造、`copy`、Parcelable 和 `SaveResult` 分支不变。固定模式的查询、保存和刷新例外见[配置说明](configuration.md#固定环境模式120)。可选网络制品见[路由说明](network-routing.md)。
+1.2.0 增加 `Builder.setFixedEnvironment(id)`、`Builder.setBusinessNames(map)`、`isReadOnly` 和 `businessName(key)`。既有模型构造、`copy`、Parcelable 和 `SaveResult` 分支不变。固定模式的查询、保存和刷新例外见[配置说明](configuration.md#固定环境模式120)。可选网络制品见[路由说明](network-routing.md)。
 
 ## 查询
 
@@ -57,7 +57,7 @@ manager.removeListener(listener)
 
 ## Java 与兼容入口
 
-Builder 可从 `BaseUrlManager.builder(context)` 调用，Java 中通过 `BaseUrlManager.Companion.getInstance()` 获取实例。BaseUrl 的现有构造与 Parcelable 保留，实际 Java 入口见 [JavaIntegrationExample.java](../app/src/debug/java/com/logan/multiurlmanager/JavaIntegrationExample.java)，真实 AAR 消费源码见 [消费 fixture](../fixtures/consumer)。Activity 的旧 `startBaseUrlManager` 与 `parseActivityResult` 继续可用，新入口见 [页面文档](ui-and-network.md)。
+Builder 可从 `BaseUrlManager.builder(context)` 调用，Java 中通过 `BaseUrlManager.Companion.getInstance()` 获取实例。BaseUrl 的现有构造与 Parcelable 保留，实际 Java 入口见 [JavaIntegrationExample.java](https://github.com/logan0817/MultiUrlManager/blob/v1.3.1/app/src/main/java/com/logan/multiurlmanager/JavaIntegrationExample.java)，真实 AAR 消费源码见 [消费 fixture](https://github.com/logan0817/MultiUrlManager/tree/v1.3.1/fixtures/consumer)。Activity 的旧 `startBaseUrlManager` 与 `parseActivityResult` 继续可用，新入口见 [页面文档](ui-and-network.md)。
 
 公开 `dynamicUrls` 已弃用：getter 返回深拷贝，直接修改不会生效；请转为快照加显式保存。详细行为变化见 [迁移说明](migration-1.1.md)。
 
@@ -71,8 +71,8 @@ Builder 可从 `BaseUrlManager.builder(context)` 调用，Java 中通过 `BaseUr
 
 该门槛允许新增入口，禁止删除旧基线入口，CI 在生成本地 Maven 候选后执行。它不证明所有行为完全相同；可变集合、环境选择、保存与清空的有意行为变化仍以 [迁移说明](migration-1.1.md) 为准。基线不包含 BuildConfig、匿名类、编译器访问桥，也不代替实际旧宿主运行与 API 36 设备验收。
 
-## 配置文件交换（1.3.0 开发中）
+## 配置文件交换（1.3.0 起）
 
 新增 `knownBusinessKeys()`、`exportConfiguration(environmentIds)`、`inspectImport(json)` 与 `previewImport(json, baseDraft, environmentIds, mode)`。查询业务声明只来自包内和已提交配置，文件不能自声明未知业务。导出返回 JSON，非法选择或容量超限抛出异常；检查和预览返回独立结果类型，预览不持久化，确认后沿用 `saveAsync`。
 
-具体模式、容量、错误结果与可编译示例见[配置交换](configuration-transfer.md)。默认配置升级改变状态时也会递增 revision 并原子保存，升级前保留的草稿需要重新加载，不得手动改 revision 强行提交。
+具体模式、容量、错误结果与可编译示例见[1.3.x 配置交换](configuration-transfer.md#13x-代码接入)。默认配置升级改变状态时也会递增 revision 并原子保存，升级前保留的草稿需要重新加载，不得手动改 revision 强行提交。

@@ -518,6 +518,43 @@ class CentralRecoveryTest(unittest.TestCase):
                 os.chdir(original)
 
 
+class DemoApkTest(unittest.TestCase):
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location('check_apk', Path(__file__).with_name('check-release-apk.py'))
+        self.apk = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.apk)
+
+    def test_identity_rejects_old_build_and_wrong_variant(self):
+        props = {'APP_ID': 'example.demo', 'APP_VERSION_NAME': '2.0.0', 'APP_VERSION_CODE': '11'}
+        release = "package: name='example.demo' versionCode='11' versionName='2.0.0'"
+        debug = release + chr(10) + 'application-debuggable'
+        self.apk.check_identity(debug, props, debug=True)
+        self.apk.check_identity(release, props, debug=False)
+        for actual in [debug.replace('2.0.0', '1.0.3'), debug.replace('11', '3'),
+                       debug.replace('example.demo', 'example.other'), release, '']:
+            with self.subTest(actual=actual), self.assertRaises(ValueError):
+                self.apk.check_identity(actual, props, debug=True)
+        with self.assertRaises(ValueError):
+            self.apk.check_identity(debug, props, debug=False)
+
+    def test_debug_requires_the_switch_shown_in_readme(self):
+        config = json.loads((Path(__file__).resolve().parents[2] / 'app/src/debug/assets/base_urls_config.json').read_text())
+        self.apk.check_debug_config(config)
+        with self.assertRaises(ValueError):
+            self.apk.check_debug_config(dict(config, defaultEnvironment='production'))
+        dev = next(env for env in config['environments'] if env['id'] == 'dev')
+        dev['urls'] = [row for row in dev['urls'] if row['select']]
+        with self.assertRaises(ValueError):
+            self.apk.check_debug_config(config)
+
+    def test_release_rejects_an_unapproved_https_address(self):
+        config = json.loads((Path(__file__).resolve().parents[2] / 'app/src/release/assets/base_urls_config.json').read_text())
+        self.apk.check_release_config(config)
+        config['environments'][0]['urls'][0]['url'] = 'https://order.dev.example.com/'
+        with self.assertRaises(ValueError):
+            self.apk.check_release_config(config)
+
+
 class DocumentationTest(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location('check_docs', Path(__file__).with_name('check-docs.py'))

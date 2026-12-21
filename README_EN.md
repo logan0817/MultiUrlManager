@@ -6,7 +6,7 @@ Switch Android API base URLs by environment or service. Selections persist acros
 
 **[2.0.0](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) is available on Maven Central.** See the [migration guide](docs/migration-2.0.md) when upgrading or the [1.3.1 guide](docs/stable-1.3.1-en.md#quick-start) for existing 1.x projects.
 
-[Quick start](#quick-start) · [Release](#production-only-release) · [Common APIs](#common-apis) · [Editor](#debug-editor) · [Retrofit](#retrofit-integration)
+[Try the demo](#demo) · [Quick start](#quick-start) · [Release](#production-only-release) · [Common APIs](#common-apis) · [Editor](#debug-editor) · [Retrofit](#retrofit-integration)
 
 ## Quick start
 
@@ -187,7 +187,14 @@ Create your service with `orderRetrofit(client).create(Orders::class.java)`. The
 
 ## Demo
 
-In `app` Debug, open **Manage environments & URLs**, choose **Development**, select the order backup and tap **Save and apply**. Only the order address changes within this environment. The demo uses sample domains.
+**Use Debug to try switching.** The [Release configuration](app/src/release/assets/base_urls_config.json) locks the app to production and the build omits the editor.
+
+- **Build locally** with `bash ./gradlew :app:assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
+- **Download a CI test build** by signing in to GitHub and opening a successful [main build](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush). Under Artifacts, download `demo-<version>-debug-<attempt>`. Extract and install the APK. A SHA-256 checksum is included. For older runs, use `apk/app.apk` inside `candidate-…`. If the artifact has expired, build locally from the same commit.
+
+Older APKs, local builds and CI builds may use different signing keys. To keep an existing installation and its data, try the demo on another device or emulator.
+
+The demo starts in [Development](app/src/debug/assets/base_urls_config.json) on first launch. Open **Manage environments & URLs**, select the order backup in **Development** and tap **Save and apply**. The order URL changes to `https://order-backup.dev.example.com/` while the sign-in URL stays the same. The demo uses sample domains.
 
 <img src="docs/assets/editor-v2-light.png" width="270" alt="Choosing an order service address in the development environment" />
 

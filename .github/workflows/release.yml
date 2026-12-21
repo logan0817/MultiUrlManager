@@ -10,7 +10,7 @@ on:
         default: upload
         required: true
       tag:
-        description: 已存在并通过 main CI 的正式版本 tag，例如 v1.1.0
+        description: 已存在并通过 main CI 的正式版本 tag，格式为 vX.Y.Z
         type: string
         required: true
       deployment_id:
