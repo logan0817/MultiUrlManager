@@ -8,7 +8,7 @@
 
 | 现象 | 先检查 |
 | --- | --- |
-| 找不到 2.0.0 | 发布前请检查[本地仓库](docs/local-setup.md)是否生成，路径是否从宿主 settings 文件所在目录计算 |
+| 找不到 2.0.0 | 确认依赖仓库包含 `mavenCentral()`，并核对[模块坐标](README.md#1-添加核心依赖)。如果试用过本地构建，移除临时文件仓库后再验证公开依赖 |
 | 找不到 UrlManagerUi 或 UrlManagerContract | 是否加了 `multiurlmanager-ui`。只用 debugImplementation 时，入口应放在 [Debug 源集](docs/editor.md) |
 | 提示 Call MultiUrlManager.install first | 当前应用进程还没有执行安装。确保安装早于首次 `get()`，特别是启动组件和网络模块 |
 | NOT_READY | 已开始加载，尚未就绪。协程用 `awaitReady()`，回调用 `whenReady`。不要用固定延时猜加载时间 |

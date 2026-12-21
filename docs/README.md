@@ -1,8 +1,8 @@
 # MultiUrlManager 文档
 
-[2.0 快速接入](../README.md#快速接入) · [Demo](../README.md#demo) · Maven Central **1.3.1** 见[稳定版指南](stable-1.3.1.md#快速接入)或 [English](stable-1.3.1-en.md)。
+[2.0 快速接入](../README.md#快速接入) · [Demo](../README.md#demo) · [1.x 迁移指南](migration-2.0.md) · [1.3.1 中文](stable-1.3.1.md#快速接入) / [English](stable-1.3.1-en.md)
 
-## 基础接入 · 2.0.0 发布候选
+## 基础接入 · 2.0.0
 
 [首页教程](../README.md#快速接入)包含 Debug 与 Release 配置、初始化、[常用 API](../README.md#常用-api)、[管理页](../README.md#调试管理页)和 [Retrofit](../README.md#retrofit-接入)。仅需固定生产地址时，按[正式包配置](../README.md#正式包固定生产环境)接入核心即可。
 

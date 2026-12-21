@@ -1,12 +1,12 @@
 # MultiUrlManager 1.3.1
 
-[中文](stable-1.3.1.md) · [2.0.0 release candidate](../README_EN.md)
+[中文](stable-1.3.1.md) · [2.0.0 guide](../README_EN.md)
 
 **Switch development, testing and production environments in your Android app, with separate server addresses for each service.** Use the built-in screen to choose addresses and save the entire configuration together. Selections survive app restarts.
 
 For example, your app calls both order and sign-in services. Switch to development to change both at once, or select a backup for the order service while leaving sign-in unchanged.
 
-The current stable version is **1.3.1**, available from Maven Central. The core has no Retrofit or OkHttp dependency. This release improves dark-theme readability and selection contrast, with custom selected backgrounds and borders.
+This guide covers **1.3.1**. The core has no Retrofit or OkHttp dependency. This release improves dark-theme readability and selection contrast, with custom selected backgrounds and borders.
 
 Exchange configuration files with teammates through the system file picker, using merge by default or replacing selected environments. See [team configuration exchange](#exchange-team-configurations).
 

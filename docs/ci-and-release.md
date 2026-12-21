@@ -1,6 +1,6 @@
 # CI 与发布
 
-当前源码已冻结为 **2.0.0**，尚未发布。可做[本地构建与验收](maintaining.md)。正式发布须使用[同一轮受测候选](#发布前置条件)。[1.3.1 发布记录](#131-上传与正式发布记录)仅适用于历史版本。
+当前稳定版 **2.0.0** 已发布到 Maven Central。查看 [2.0.0 发布记录](#200-正式发布记录)、[本地构建与验收](maintaining.md)或[发布前置条件](#发布前置条件)。
 
 ## 2.0 验证范围
 
@@ -132,6 +132,16 @@ bash ./gradlew prepareCentralBundle \
 本机发布的留存材料为候选身份、签名指纹、deployment ID、公开文件摘要和验证结果；原始设备日志及本机操作辅助文件放在忽略目录。凭据不进入源码、日志或发布包。1.1.0 已完成这条流程，无需再次上传或正式发布。可选云端流程的 `action`、environment 和 secrets 要求不适用于上述 Portal 手动操作。
 
 本机入口使用 GPG agent，不读取传统 `signing.keyId`、`signing.password`、`signing.secretKeyRingFile`，也不把 `signing.gnupg.passphrase` 当作口令来源。云端口令仅经 stdin 传入隔离签名进程，不写入命令行或日志。[Gradle 签名文档](https://docs.gradle.org/8.14.3/userguide/signing_plugin.html) 说明了标准 GPG 配置与 agent 的关系。
+
+## 2.0.0 正式发布记录
+
+2026-12-21，标签 [v2.0.0](https://github.com/logan0817/MultiUrlManager/tree/v2.0.0) 指向提交 `bb07d8e589d1d7e2ee889292ca16784643716ed0`。[main CI #33 第 2 次运行](https://github.com/logan0817/MultiUrlManager/actions/runs/50738020711/attempts/2) 的 quality、API 24、API 36 与 required 全部通过。首次运行在解析构建依赖时遇到 Maven Central HTTP 429，随后在同一提交上完整重跑。
+
+- 云端候选包含 15 个套件、41 个 APK 和三个 Maven 制品。API 24 与 36 各通过 68 个功能用例、4 次生产验证和 54 个升级阶段，零跳过。
+- 原始候选 `candidate-50738020711-2.zip` 的 SHA-256 为 `c831c1d96e2c49cc421c2a9b1ab00f703cc1ecd08a0419c30e72076d7f697c62`。直接签署该候选中的 15 个发布文件，签名包 SHA-256 为 `97e66318f45bcb4b517a46ed7d2ecc8ccdbd530dab4ac0aa1ee512a553354254`。
+- 批次 `io.github.logan0817-MultiUrlManager-2.0.0` 使用 `USER_MANAGED`。部署 `ac47e5a5-b000-4390-8409-633a56a0e54e` 通过 `VALIDATED` 验收后发布，最终状态为 `PUBLISHED`。
+- 公开[核心](https://repo.maven.apache.org/maven2/io/github/logan0817/multiurlmanager/2.0.0/)、[管理页](https://repo.maven.apache.org/maven2/io/github/logan0817/multiurlmanager-ui/2.0.0/)与 [OkHttp](https://repo.maven.apache.org/maven2/io/github/logan0817/multiurlmanager-okhttp/2.0.0/) 共 150 个文件与签名包逐字节一致。15 份公开签名均使用指纹 `8BB25F160F45FD8919DC985A152B32281C3E9240` 验证通过。
+- 发布后，独立宿主仅从 Maven Central 解析本项目依赖，三个 AAR 的 SHA-256 与公开文件一致。Debug 和 R8 构建、36 个 Kotlin 文档示例编译通过。API 24 与 36 模拟器各通过 1 项压缩版集成测试、4 次生产配置验证。首次 API 36 模拟器在安装前退出，重新启动后用同一批 APK 验证通过。
 
 ## 1.3.1 上传与正式发布记录
 

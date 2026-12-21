@@ -4,7 +4,7 @@
 
 按环境或业务切换 Android 应用的 API 地址，重启后保留选择。核心库负责配置和持久化，管理页与 OkHttp 路由按需接入。
 
-**2.0.0 已冻结，尚未发布到 Maven Central。** 使用公开依赖请看 [1.3.1 稳定版](docs/stable-1.3.1.md#快速接入)，已有项目请看 [1.x 迁移指南](docs/migration-2.0.md)。
+**[2.0.0](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) 已发布到 Maven Central。** 从旧版升级请看 [1.x 迁移指南](docs/migration-2.0.md)，仍在使用 1.3.1 的项目可查阅[旧版接入文档](docs/stable-1.3.1.md#快速接入)。
 
 [快速接入](#快速接入) · [正式包](#正式包固定生产环境) · [常用 API](#常用-api) · [管理页](#调试管理页) · [Retrofit](#retrofit-接入)
 
@@ -12,7 +12,7 @@
 
 ### 1. 添加核心依赖
 
-最低 API 24。发布前试用 2.0.0，请先[配置本地 Maven 仓库](docs/local-setup.md)。
+最低 API 24。依赖仓库使用 `mavenCentral()`，三个模块保持同一版本。
 
 ```kotlin
 dependencies {

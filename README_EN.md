@@ -4,7 +4,7 @@
 
 Switch Android API base URLs by environment or service. Selections persist across restarts. The editor and OkHttp routing are optional.
 
-**2.0.0** is frozen for release and is not yet on Maven Central. For the published version, see the [1.3.1 guide](docs/stable-1.3.1-en.md#quick-start). See [migration](docs/migration-2.0.md) for existing projects.
+**[2.0.0](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) is available on Maven Central.** See the [migration guide](docs/migration-2.0.md) when upgrading or the [1.3.1 guide](docs/stable-1.3.1-en.md#quick-start) for existing 1.x projects.
 
 [Quick start](#quick-start) · [Release](#production-only-release) · [Common APIs](#common-apis) · [Editor](#debug-editor) · [Retrofit](#retrofit-integration)
 
@@ -12,7 +12,7 @@ Switch Android API base URLs by environment or service. Selections persist acros
 
 ### 1. Add the core library
 
-Requires API 24+. [Configure the local repository](docs/local-setup.md) first.
+Requires API 24+. Use `mavenCentral()` and keep all modules on the same version.
 
 ```kotlin
 dependencies {
