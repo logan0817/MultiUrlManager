@@ -1,4 +1,8 @@
-# 开发与验证
+# 1.x 开发与历史验收记录
+
+维护 2.0 请看 [2.0 维护指南](maintaining.md)。下面保留 1.x 的构建命令、版本记录及原有章节链接。
+
+## 1.x 开发记录
 
 使用 Android Studio 当前项目配置的 JDK 17 和 Android SDK，保留共享 Gradle 缓存。Gradle JVM 与 Java/Kotlin 编译目标都采用 17；不要用系统 Java 25 启动旧 Kotlin 工具链。
 

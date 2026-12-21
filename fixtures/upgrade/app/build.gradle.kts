@@ -32,7 +32,7 @@ android {
         }
     }
     testBuildType = providers.gradleProperty("upgradeVariant").getOrElse("debug")
-    sourceSets.getByName("main").assets.srcDirs(if (legacy) "src/legacy/assets" else "../../../app/src/main/assets")
+    sourceSets.getByName("main").assets.srcDirs(if (legacy) "src/legacy/assets" else "../../../app/src/debug/assets")
     if (!legacy) sourceSets.getByName("release").assets.srcDir("../../../app/src/release/assets")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

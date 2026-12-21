@@ -7,4 +7,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "upgrade-consumer"
-include(":app", ":app11", ":app12")
+include(":app", ":app11", ":app12", ":app13")

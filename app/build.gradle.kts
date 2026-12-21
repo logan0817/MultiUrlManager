@@ -21,7 +21,8 @@ android {
         applicationId = APP_ID
         versionCode = APP_VERSION_CODE.toInt()
         versionName = APP_VERSION_NAME
-        buildConfigField("boolean", "FIXED_PRODUCTION", "false")
+        // 默认锁定，仅明确的调试变体允许编辑。
+        buildConfigField("boolean", "ALLOW_SWITCHING", "false")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
@@ -33,9 +34,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildTypes {
+        getByName("debug") {
+            buildConfigField("boolean", "ALLOW_SWITCHING", "true")
+        }
         getByName("release") {
-            // 这是宿主示例的显式策略；库本身不会根据构建类型推断生产环境。
-            buildConfigField("boolean", "FIXED_PRODUCTION", "true")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -61,9 +63,11 @@ tasks.withType<KotlinCompile>().configureEach {
 
 dependencies {
     implementation(projects.libraryAndroid)
+    debugImplementation(projects.libraryUi)
     implementation(projects.libraryOkhttp)
     implementation(libs.retrofit)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.constraint.layout)
     implementation(libs.androidx.core.ktx)
 

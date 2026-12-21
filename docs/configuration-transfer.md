@@ -1,4 +1,6 @@
-# JSON 文件配置交换（1.3.0）
+# 团队交换地址配置
+
+> 2.0 和 1.3.x 共用文件格式。只想在页面交换配置时，读前两节即可。[打开 2.0 管理页](editor.md)
 
 本功能从已发布的 `1.3.0` 开始提供，1.2.0 不包含这些入口。它用于开发、测试之间交换地址配置，不同步账号、token、Cookie 或业务缓存。
 
@@ -59,7 +61,26 @@
 
 旋转时由页面状态持有正在读取的结果与草稿，避免持有旧 Activity。文件选择取消或提供器错误会明确结束操作；不自动重试写入。进程被系统回收后，未完成的文件操作可能需要重新选择；不能将未确认的写入报告为成功。
 
-## 代码接入
+## 2.0 代码接入
+
+优先使用管理页完成文件选择和预览。自建页面时，在后台读取 UTF-8 文本并通过 `urls.inspectImport(json)` 获取可选环境。用户选定后使用同一份文本构造草稿。下面的函数放在后台调用，`urls` 必须已就绪。
+
+```kotlin
+import com.logan.multiurlmanager.library.ImportMode
+import com.logan.multiurlmanager.library.MultiUrlManager
+import com.logan.multiurlmanager.library.UrlEditor
+
+fun prepareMerge(urls: MultiUrlManager, json: String, ids: Set<String>): UrlEditor {
+    val draft = urls.beginEdit()
+    // 只修改这份草稿。先用 preview() 检查导入结果，用户确认后再 commit()。
+    draft.importConfiguration(json, ids, ImportMode.MERGE)
+    return draft
+}
+```
+
+以 `draft.preview()` 取得差异，捕获 `UrlException` 处理导入失败。用户确认后在协程调用同一个 `draft.commit()`，检查 `UpdateResult`。若期间本地草稿已被修改，应重新生成预览。`urls.exportConfiguration(ids)` 只导出已提交配置。在后台处理文件读写与导出异常。
+
+## 1.3.x 代码接入
 
 在后台读取文件为 UTF-8 字符串后调用 `inspectImport` 获取环境清单，再按用户选择生成预览。以下函数只生成草稿，调用者必须在用户确认后才调用 `saveAsync`：
 
@@ -73,6 +94,7 @@ fun previewTeamConfiguration(
     json: String,
     environmentIds: Set<String>
 ): ImportResult {
+    // 保留当前 revision，避免确认期间覆盖其他页面提交的新配置。
     val draft = manager.snapshot()
     return manager.previewImport(json, draft, environmentIds, ImportMode.MERGE)
 }

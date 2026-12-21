@@ -1,0 +1,960 @@
+{
+  "com.logan.multiurlmanager.library.BaseUrlManagerActivity": {
+    "kind": "class",
+    "supertypes": [
+      "androidx.appcompat.app.AppCompatActivity"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "Companion",
+        "descriptor": "Lcom/logan/multiurlmanager/library/BaseUrlManagerActivity$Companion;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "HTTP_URL_REGEX",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "KEY_CHANGED",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "KEY_ENVIRONMENT_ID",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "KEY_REGEX",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "KEY_REVISION",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "KEY_TITLE",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "KEY_URLS_INFO",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onCreateOptionsMenu",
+        "descriptor": "(Landroid/view/Menu;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onOptionsItemSelected",
+        "descriptor": "(Landroid/view/MenuItem;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onPrepareOptionsMenu",
+        "descriptor": "(Landroid/view/Menu;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseActivityResult",
+        "descriptor": "(Landroid/content/Intent;)Ljava/util/List;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroid/app/Activity;I)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroid/app/Activity;ILandroid/os/Bundle;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroidx/fragment/app/Fragment;I)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroidx/fragment/app/Fragment;ILandroid/os/Bundle;)V",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.BaseUrlManagerActivity$Companion": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseActivityResult",
+        "descriptor": "(Landroid/content/Intent;)Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroid/app/Activity;I)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroid/app/Activity;ILandroid/os/Bundle;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroidx/fragment/app/Fragment;I)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager",
+        "descriptor": "(Landroidx/fragment/app/Fragment;ILandroid/os/Bundle;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManagerActivity$Companion;Landroid/app/Activity;ILandroid/os/Bundle;ILjava/lang/Object;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "startBaseUrlManager$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManagerActivity$Companion;Landroidx/fragment/app/Fragment;ILandroid/os/Bundle;ILjava/lang/Object;)V",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter": {
+    "kind": "class",
+    "supertypes": [
+      "androidx.recyclerview.widget.RecyclerView$Adapter"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "Companion",
+        "descriptor": "Lcom/logan/multiurlmanager/library/adapter/BaseUrlAdapter$Companion;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getGroupSummary$library_android_release",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getGroupTitle$library_android_release",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getItemCount",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getItemViewType",
+        "descriptor": "(I)I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getListData",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getOnActions",
+        "descriptor": "()Lkotlin/jvm/functions/Function2;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getOnSelect",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getOnServiceAction$library_ui_release",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getOnToggleGroup$library_android_release",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRequired$library_ui_release",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSourceLabel",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "isGroupCollapsed$library_android_release",
+        "descriptor": "()Lkotlin/jvm/functions/Function1;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onBindViewHolder",
+        "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onBindViewHolder",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/adapter/BaseUrlAdapter$BaseUrlViewHolder;I)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onCreateViewHolder",
+        "descriptor": "(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "onCreateViewHolder",
+        "descriptor": "(Landroid/view/ViewGroup;I)Lcom/logan/multiurlmanager/library/adapter/BaseUrlAdapter$BaseUrlViewHolder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "refreshGroupHeaders$library_android_release",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "replaceEnvironment$library_android_release",
+        "descriptor": "(Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setGroupCollapsed$library_android_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setGroupSummary$library_android_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setGroupTitle$library_android_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setListData",
+        "descriptor": "(Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setNewInstance",
+        "descriptor": "(Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setOnActions",
+        "descriptor": "(Lkotlin/jvm/functions/Function2;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setOnSelect",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setOnServiceAction$library_ui_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setOnToggleGroup$library_android_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setRequired$library_ui_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setSelected",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setSourceLabel",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter$Companion": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter$BaseUrlViewHolder": {
+    "kind": "class",
+    "supertypes": [
+      "androidx.recyclerview.widget.RecyclerView$ViewHolder"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Landroid/view/View;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter$HeaderViewHolder": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter$BaseUrlViewHolder"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Landroid/view/View;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTvKey",
+        "descriptor": "()Landroid/widget/TextView;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTvSummary$library_android_release",
+        "descriptor": "()Landroid/widget/TextView;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter$NormalViewHolder": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.adapter.BaseUrlAdapter$BaseUrlViewHolder"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Landroid/view/View;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getIvSelect",
+        "descriptor": "()Landroid/view/View;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTvSource",
+        "descriptor": "()Landroid/widget/TextView;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTvUrl",
+        "descriptor": "()Landroid/widget/TextView;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTvUrlRemark",
+        "descriptor": "()Landroid/widget/TextView;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.bean.BaseUrlSection": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getBaseUrl",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getHeaderText",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "isHeader",
+        "descriptor": "()Z",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.BaseUrlManagerContract": {
+    "kind": "class",
+    "supertypes": [
+      "androidx.activity.result.contract.ActivityResultContract"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createIntent",
+        "descriptor": "(Landroid/content/Context;Landroid/os/Bundle;)Landroid/content/Intent;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createIntent",
+        "descriptor": "(Landroid/content/Context;Ljava/lang/Object;)Landroid/content/Intent;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseResult",
+        "descriptor": "(ILandroid/content/Intent;)Lcom/logan/multiurlmanager/library/BaseUrlManagerResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseResult",
+        "descriptor": "(ILandroid/content/Intent;)Ljava/lang/Object;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.BaseUrlManagerResult": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;JZLjava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;JZLjava/util/List;)Lcom/logan/multiurlmanager/library/BaseUrlManagerResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManagerResult;Ljava/lang/String;JZLjava/util/List;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/BaseUrlManagerResult;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getChanged",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrls",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.BaseUrlManagerActivity$EditorState": {
+    "kind": "class",
+    "supertypes": [
+      "androidx.lifecycle.ViewModel"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "edit",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManager;Lkotlin/jvm/functions/Function1;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCollapsedGroups",
+        "descriptor": "()Ljava/util/Set;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getDraft",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getForm",
+        "descriptor": "()Landroid/os/Bundle;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getInvalidKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getKnownKeys",
+        "descriptor": "()Ljava/util/LinkedHashSet;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getLastKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getObserver",
+        "descriptor": "()Lkotlin/jvm/functions/Function0;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getOriginal",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getPresentationRestored",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getQuery",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getReloadResult-xLWZpok",
+        "descriptor": "()Lkotlin/Result;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getResult",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/SaveResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSaving",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSearchCollapsed",
+        "descriptor": "()Ljava/util/Set;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSummaryExpanded",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setCollapsedGroups",
+        "descriptor": "(Ljava/util/Set;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setDraft",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setForm",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setInvalidKey",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setKnownKeys",
+        "descriptor": "(Ljava/util/LinkedHashSet;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setLastKey",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setObserver",
+        "descriptor": "(Lkotlin/jvm/functions/Function0;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setOriginal",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setPresentationRestored",
+        "descriptor": "(Z)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setQuery",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setReloadResult",
+        "descriptor": "(Lkotlin/Result;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setResult",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/SaveResult;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setSaving",
+        "descriptor": "(Z)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setSummaryExpanded",
+        "descriptor": "(Z)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "submit",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManager;Lcom/logan/multiurlmanager/library/UrlSnapshot;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlManagerUi": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "field",
+        "name": "INSTANCE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/UrlManagerUi;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "open",
+        "descriptor": "(Landroid/app/Activity;)V",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlManagerContract": {
+    "kind": "class",
+    "supertypes": [
+      "androidx.activity.result.contract.ActivityResultContract"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createIntent",
+        "descriptor": "(Landroid/content/Context;Ljava/lang/Object;)Landroid/content/Intent;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createIntent",
+        "descriptor": "(Landroid/content/Context;Ljava/lang/Void;)Landroid/content/Intent;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseResult",
+        "descriptor": "(ILandroid/content/Intent;)Lcom/logan/multiurlmanager/library/UrlManagerResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseResult",
+        "descriptor": "(ILandroid/content/Intent;)Ljava/lang/Object;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlManagerResult": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;JZ)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;JZ)Lcom/logan/multiurlmanager/library/UrlManagerResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlManagerResult;Ljava/lang/String;JZILjava/lang/Object;)Lcom/logan/multiurlmanager/library/UrlManagerResult;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getChanged",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  }
+}

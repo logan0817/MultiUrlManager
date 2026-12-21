@@ -1,0 +1,430 @@
+{
+  "com.logan.multiurlmanager.okhttp.RouteKey": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/okhttp/RouteKey;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/RouteKey;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/okhttp/RouteKey;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfigKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.RouteContext": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;JLjava/lang/String;Lokhttp3/HttpUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Lokhttp3/HttpUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;JLjava/lang/String;Lokhttp3/HttpUrl;)Lcom/logan/multiurlmanager/okhttp/RouteContext;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/RouteContext;Ljava/lang/String;JLjava/lang/String;Lokhttp3/HttpUrl;ILjava/lang/Object;)Lcom/logan/multiurlmanager/okhttp/RouteContext;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfigKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTargetBaseUrl",
+        "descriptor": "()Lokhttp3/HttpUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.UrlRoutingInterceptor": {
+    "kind": "class",
+    "supertypes": [
+      "okhttp3.Interceptor"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManager;Ljava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlResolver;Ljava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlResolver;Lokhttp3/HttpUrl;Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/functions/Function0;Ljava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "intercept",
+        "descriptor": "(Lokhttp3/Interceptor$Chain;)Lokhttp3/Response;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "route$library_okhttp_release",
+        "descriptor": "(Lokhttp3/Request;)Lokhttp3/Request;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.UrlRouter": {
+    "kind": "class",
+    "supertypes": [
+      "okhttp3.Call$Factory"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "Companion",
+        "descriptor": "Lcom/logan/multiurlmanager/okhttp/UrlRouter$Companion;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlResolver;Lokhttp3/OkHttpClient;Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "bind",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceKey;)Lokhttp3/Call$Factory;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "bind",
+        "descriptor": "(Ljava/lang/String;)Lokhttp3/Call$Factory;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "create",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlResolver;Lokhttp3/OkHttpClient;)Lcom/logan/multiurlmanager/okhttp/UrlRouter;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getBaseUrl",
+        "descriptor": "()Lokhttp3/HttpUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "newCall",
+        "descriptor": "(Lokhttp3/Request;)Lokhttp3/Call;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "observe",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/UrlRouter$Observer;)Lcom/logan/multiurlmanager/library/Subscription;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "preview",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/okhttp/RoutePreview;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "request",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lokhttp3/Request$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "tagged",
+        "descriptor": "()Lokhttp3/Call$Factory;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.UrlRouter$Companion": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "create",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlResolver;Lokhttp3/OkHttpClient;)Lcom/logan/multiurlmanager/okhttp/UrlRouter;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.UrlRouter$Observer": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "onEvent",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/RouteEvent;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.RoutePreview": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/RouteContext;Lokhttp3/HttpUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/okhttp/RouteContext;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Lokhttp3/HttpUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/RouteContext;Lokhttp3/HttpUrl;)Lcom/logan/multiurlmanager/okhttp/RoutePreview;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/okhttp/RoutePreview;Lcom/logan/multiurlmanager/okhttp/RouteContext;Lokhttp3/HttpUrl;ILjava/lang/Object;)Lcom/logan/multiurlmanager/okhttp/RoutePreview;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getContext",
+        "descriptor": "()Lcom/logan/multiurlmanager/okhttp/RouteContext;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrl",
+        "descriptor": "()Lokhttp3/HttpUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.RouteEvent": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.RouteEvent$Resolved": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.okhttp.RouteEvent"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;J)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.okhttp.RouteEvent$Rejected": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.okhttp.RouteEvent"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getReason",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""核验已发布 1.0.6/1.1.0/1.2.0 双制品的公开 JVM ABI；只允许新增 API，不允许删除旧入口。"""
+"""对比历史发行 AAR 和当前三制品的公开 JVM ABI，防止旧入口丢失。"""
 import argparse
 import hashlib
 import io
@@ -35,6 +35,7 @@ BASELINES = {
     "1.0.6": ARTIFACT_SHA256,
     "1.1.0": "d4237ddba47f663b2c73f80f3a18e380fdea0b62d87ab5eda10813ca39a6e897",
     "1.2.0": "a17a749232ccdeab14c0b209493f10a2281409e8c2d219457d0b5d095a7335b5",
+    "1.3.1": "01e95041f68a5e504bf3443dfb4c3317edb435ab572b87b9cdab88eb45b2c792",
 }
 MODERN_CLASSES = CLASSES + [PACKAGE + name for name in (
     "UrlEnvironment", "UrlSnapshot", "SaveResult", "SaveResult$Success", "SaveResult$Failure",
@@ -43,13 +44,25 @@ MODERN_CLASSES = CLASSES + [PACKAGE + name for name in (
 )]
 
 
+# 固定清单独立于当前源码，避免删除某个旧分支后连对照项也随之消失。
+TRANSFER_CLASSES = [PACKAGE + name for name in (
+    "ConfigurationTransferLimits", "ImportMode", "ImportFailureReason", "ImportEnvironmentInfo",
+    "ImportInspectionResult", "ImportInspectionResult$Success", "ImportInspectionResult$Failure",
+    "ImportChangeType", "ImportChange", "ImportResult", "ImportResult$Ready", "ImportResult$Failure",
+)]
+
+# 两个版本的 OkHttp AAR 字节相同，仍分别核对发行坐标与文件摘要。
+NETWORK_VERSIONS = ("1.2.0", "1.3.1")
 NETWORK_SHA256 = "de6a423019da48c6bb0b2b8221627ad6b8da78f4ea82e3afc76c45d8c017da13"
 NETWORK_CLASSES = ["com.logan.multiurlmanager.okhttp." + name for name in ("RouteKey", "RouteContext", "UrlRoutingInterceptor")]
 
 
 def verified_baseline(path, version="1.0.6", artifact="multiurlmanager"):
-    expected = NETWORK_SHA256 if artifact == "multiurlmanager-okhttp" and version == "1.2.0" else BASELINES[version]
-    if artifact not in ("multiurlmanager", "multiurlmanager-okhttp") or (artifact == "multiurlmanager-okhttp" and version != "1.2.0"):
+    if artifact == "multiurlmanager" and version in BASELINES:
+        expected = BASELINES[version]
+    elif artifact == "multiurlmanager-okhttp" and version in NETWORK_VERSIONS:
+        expected = NETWORK_SHA256
+    else:
         raise ValueError("未知发行坐标")
     url = f"https://repo.maven.apache.org/maven2/io/github/logan0817/{artifact}/{version}/{artifact}-{version}.aar"
     if not path.exists():
@@ -111,12 +124,17 @@ def inspect(aar, javap, classes=CLASSES, include_defaults=False):
             jar.write_bytes(archive.read('classes.jar'))
         with zipfile.ZipFile(jar) as archive:
             entries = set(archive.namelist())
-        for name in classes:
-            if name.replace('.', '/') + '.class' not in entries:
-                continue
-            output = subprocess.check_output([javap, '-public', '-s', '-classpath', str(jar), name],
+        requested = [name for name in classes if name.replace('.', '/') + '.class' in entries]
+        if requested:
+            output = subprocess.check_output([javap, '-public', '-s', '-classpath', str(jar), *requested],
                                              text=True, encoding='utf-8')
-            result[name] = parse_class(output, name, include_defaults)
+            blocks = re.split(r'(?m)^}\s*$', output)
+            if len(blocks) != len(requested) + 1:
+                raise ValueError('javap 输出类数量不匹配')
+            for name, block in zip(requested, blocks):
+                if name not in block:
+                    raise ValueError(f'javap 未返回指定类: {name}')
+                result[name] = parse_class(block, name, include_defaults)
     return result
 
 
@@ -139,21 +157,57 @@ def missing_api(baseline, current):
     return failures
 
 
+def development_api(javap, write):
+    definitions = {
+        'android': (PACKAGE, MODERN_CLASSES + [PACKAGE + name for name in (
+            'MultiUrlManager', 'MultiUrlManager$Companion', 'MultiUrlManager$Listener', 'MultiUrlManager$EditAction',
+            'MultiUrlManager$ReadyCallback', 'ConfigurationSnapshot', 'ActiveState', 'ServiceGroup', 'Endpoint',
+            'Environment', 'ServiceKey', 'RoutingTable', 'UrlResolver', 'UrlConfiguration', 'ServiceBuilder',
+            'EnvironmentBuilder', 'PolicyBuilder', 'Initialization', 'Initialization$Ready', 'Initialization$Failed',
+            'Initialization$Initializing', 'UpdateResult', 'UpdateResult$Success', 'UpdateResult$Failure', 'UrlEditor',
+            'Change', 'Change$Kind', 'UrlException', 'UrlError', 'ErrorCode', 'Subscription', 'UpdateCallback',
+            'DiagnosticReport', 'ImportResult', 'ImportMode', 'ImportResult$Ready', 'ImportResult$Failure',
+            'ImportChange', 'ImportChangeType', 'ImportEnvironmentInfo', 'ImportInspectionResult', 'ImportFailureReason',
+            'ImportInspectionResult$Success', 'ImportInspectionResult$Failure', 'ConfigurationTransferLimits', 'UrlDsl')]),
+        'ui': (PACKAGE, MODERN_CLASSES + [PACKAGE + name for name in ('UrlManagerUi', 'UrlManagerContract', 'UrlManagerResult')]),
+        'okhttp': ('com.logan.multiurlmanager.okhttp.', NETWORK_CLASSES + [
+            'com.logan.multiurlmanager.okhttp.' + name for name in ('UrlRouter', 'UrlRouter$Companion',
+            'UrlRouter$Observer', 'RoutePreview', 'RouteEvent', 'RouteEvent$Resolved', 'RouteEvent$Rejected')])
+    }
+    for module, (_, classes) in definitions.items():
+        aar = ROOT / f'library-{module}/build/outputs/aar/library-{module}-release.aar'
+        current = inspect(aar, javap, classes, True)
+        path = ROOT / f'docs/api-baseline-2.0.0-{module}.json'
+        if write:
+            if not current:
+                raise ValueError(f'未找到 {module} 公开入口')
+            path.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n')
+        failures = missing_api(json.loads(path.read_text()), current)
+        if failures:
+            raise ValueError('\n'.join(failures))
+        print(f'2.0 {module} API: {len(current)} classes')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--aar', type=Path, default=ROOT / 'library-android/build/outputs/aar/library-android-release.aar')
     parser.add_argument('--baseline-aar', type=Path, default=ROOT / 'build/compat-baseline/multiurlmanager-1.0.6.aar')
     parser.add_argument('--baseline', type=Path, default=ROOT / 'docs/api-baseline-1.0.6.json')
-    parser.add_argument('--version', choices=tuple(BASELINES), help='缺省检查全部已发行基线（1.2 含网络制品）')
+    parser.add_argument('--version', choices=tuple(BASELINES), help='缺省检查全部已发行基线（1.2.0 和 1.3.1 含网络制品）')
     parser.add_argument('--write-baseline', action='store_true', help='从摘要固定的已发布 AAR 重新生成基线')
+    parser.add_argument('--write-development-api', action='store_true')
     args = parser.parse_args()
     java_home = os.environ.get('JAVA_HOME')
     javap = str(Path(java_home) / 'bin/javap') if java_home else shutil.which('javap')
     if not javap:
         raise ValueError('需要 JDK 17 的 javap，请设置 JAVA_HOME')
+    if not args.version:
+        development_api(javap, args.write_development_api)
     for version in (args.version,) if args.version else BASELINES:
         modern = version != '1.0.6'
         classes = MODERN_CLASSES if modern else CLASSES
+        if version == '1.3.1':
+            classes = classes + TRANSFER_CLASSES
         aar = ROOT / f'build/compat-baseline/multiurlmanager-{version}.aar' if modern else args.baseline_aar
         baseline = ROOT / f'docs/api-baseline-{version}.json' if modern else args.baseline
         published = inspect(verified_baseline(aar, version), javap, classes, modern)
@@ -169,6 +223,11 @@ def main():
         if json.loads(baseline.read_text(encoding='utf-8')) != document:
             raise ValueError(f'仓库 ABI 基线与已发布 {version} AAR 不一致')
         current = inspect(args.aar, javap, classes, modern)
+        ui = ROOT / 'library-ui/build/outputs/aar/library-ui-release.aar'
+        moved = inspect(ui, javap, classes, modern)
+        if current.keys() & moved.keys():
+            raise ValueError('核心与管理页存在重复公开类')
+        current.update(moved)
         failures = missing_api(published, current)
         if modern:
             # 新增枚举/封闭分支可能让旧 Kotlin 穷尽 when 在运行时失败。
@@ -184,25 +243,27 @@ def main():
         count = sum(len(value['members']) for value in published.values())
         print(f'{version} 公开 ABI 校验通过: {len(published)} 个类、{count} 个字段/方法')
 
-    if args.version in (None, '1.2.0'):
+    for version in NETWORK_VERSIONS:
+        if args.version and args.version != version:
+            continue
         artifact = 'multiurlmanager-okhttp'
-        path = ROOT / 'build/compat-baseline/multiurlmanager-okhttp-1.2.0.aar'
-        baseline = ROOT / 'docs/api-baseline-1.2.0-okhttp.json'
-        published = inspect(verified_baseline(path, '1.2.0', artifact), javap, NETWORK_CLASSES, True)
+        path = ROOT / f'build/compat-baseline/multiurlmanager-okhttp-{version}.aar'
+        baseline = ROOT / f'docs/api-baseline-{version}-okhttp.json'
+        published = inspect(verified_baseline(path, version, artifact), javap, NETWORK_CLASSES, True)
         if set(published) != set(NETWORK_CLASSES):
-            raise ValueError('1.2.0 网络发行 AAR 缺少公开类')
-        document = {'artifact': f'https://repo.maven.apache.org/maven2/io/github/logan0817/{artifact}/1.2.0/{artifact}-1.2.0.aar',
+            raise ValueError(f'{version} 网络发行 AAR 缺少公开类')
+        document = {'artifact': f'https://repo.maven.apache.org/maven2/io/github/logan0817/{artifact}/{version}/{artifact}-{version}.aar',
                     'sha256': NETWORK_SHA256, 'classes': published}
         if args.write_baseline:
             baseline.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
         else:
             if json.loads(baseline.read_text()) != document:
-                raise ValueError('网络 ABI 基线与已发布 1.2.0 不一致')
+                raise ValueError(f'网络 ABI 基线与已发布 {version} 不一致')
             current = inspect(ROOT / 'library-okhttp/build/outputs/aar/library-okhttp-release.aar', javap, NETWORK_CLASSES, True)
             failures = missing_api(published, current)
             if failures:
                 raise SystemExit('\n'.join(failures))
-            print('1.2.0 网络制品 ABI 兼容检查通过')
+            print(f'{version} 网络制品 ABI 兼容检查通过')
 
 
 if __name__ == '__main__':

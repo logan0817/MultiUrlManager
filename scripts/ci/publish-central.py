@@ -53,7 +53,7 @@ def payload_files(maven, version):
 def verify_deployment_identity(status, deployment, version):
     expected = {f'pkg:maven/io.github.logan0817/{artifact}@{version}' for artifact in release_artifacts(version)}
     purls = status.get('purls')
-    # PUBLISHED 后组件元数据可能被清理；此时仍须在 main 中逐文件验证两个坐标的公开仓库。
+    # PUBLISHED 后组件元数据可能被清理；此时仍须在 main 中逐文件核对该版本全部坐标的公开产物。
     if status.get('deploymentId') == deployment and status.get('deploymentState') == 'PUBLISHED' and purls == []:
         return
     if (status.get('deploymentId') != deployment or not isinstance(purls, list) or not purls

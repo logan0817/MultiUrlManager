@@ -19,6 +19,7 @@ android {
         versionName = stage
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "LEGACY", legacy.toString())
+        buildConfigField("boolean", "NEEDS_GROUP_MIGRATION", "true")
     }
     buildFeatures { buildConfig = true }
     buildTypes {

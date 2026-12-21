@@ -33,7 +33,7 @@ def main():
         cleanup_failed = False
         try:
             command(['logcat', '-c'])
-            if name.startswith(('upgrade-', 'upgrade11-', 'upgrade12-')):
+            if name.startswith(('upgrade-', 'upgrade11-', 'upgrade12-', 'upgrade13-')):
                 count = run_upgrade(args.candidate, suite, args.reports, command)
                 print(f'{name}: {count} upgrade stages passed')
             else:
@@ -42,11 +42,24 @@ def main():
                         output = command(['install', '-r', '-t', str(args.candidate / suite[key])])
                         if 'Success' not in output:
                             raise RuntimeError(f'APK 安装没有成功终态: {output}')
-                output = command(['shell', 'am', 'instrument', '-w', '-r', '-e', 'clearPackageData', 'true',
-                                  f'{suite["testPackage"]}/{suite["runner"]}'], timeout=900)
-                (args.reports / f'{name}.txt').write_text(output)
-                count = validate_output(output)
-                print(f'{name}: {count} tests passed')
+                if name.startswith('production-'):
+                    # 第二轮需要保留首轮写入的状态文件，明确停止进程后重新启动。
+                    for stage in ('fresh', 'restart'):
+                        command(['shell', 'am', 'force-stop', suite['package']])
+                        output = command(['shell', 'am', 'instrument', '-w', '-r', '-e', 'stage', stage,
+                                          f'{suite["testPackage"]}/{suite["runner"]}'], timeout=120)
+                        (args.reports / f'{name}-{stage}.txt').write_text(output)
+                        lines = output.strip().splitlines()
+                        if (f'INSTRUMENTATION_RESULT: verification={stage}' not in lines
+                                or lines[-1] != 'INSTRUMENTATION_CODE: -1'):
+                            raise RuntimeError(f'{stage} 生产验证失败')
+                    print(f'{name}: fresh and restart passed')
+                else:
+                    output = command(['shell', 'am', 'instrument', '-w', '-r', '-e', 'clearPackageData', 'true',
+                                      f'{suite["testPackage"]}/{suite["runner"]}'], timeout=900)
+                    (args.reports / f'{name}.txt').write_text(output)
+                    count = validate_output(output)
+                    print(f'{name}: {count} tests passed')
         except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
             if isinstance(error, subprocess.TimeoutExpired):
                 partial = error.stdout or b''

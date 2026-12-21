@@ -9,7 +9,7 @@ import com.logan.multiurlmanager.library.bean.BaseUrl
 import java.math.BigDecimal
 
 /** 手工字段映射，避免反射序列化依赖混淆后的字段名；格式版本独立于库版本。 */
-internal object StateCodec {
+object StateCodec {
     fun requireSupportedVersion(root: JsonObject) {
         val version = root.get("schemaVersion")
         // Gson 的 asInt 会把 1.5 截为 1，也会接受字符串 "1"；格式版本不可这样降级。

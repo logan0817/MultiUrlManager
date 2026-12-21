@@ -17,5 +17,6 @@
     <string name="home_order_service">订单服务 · order</string>
     <string name="home_login_service">登录服务 · login</string>
     <string name="home_demo_title">开发、测试与生产案例</string>
-    <string name="home_demo_steps">案例 1 · 切换整套环境\nDebug 演示包包含开发、测试、生产三套环境。选择“Testing（测试验收）”并保存，订单与登录一起切换到 test 地址。\n\n案例 2 · 只切换一个业务\n保持当前环境，点击 order 分组中的备用地址并保存。只有订单地址改变，登录地址不变。\n\n案例 3 · 查看生产配置\n选择“Production（生产环境）”并保存，查看 order.example.com 和 login.example.com。Release 包只内置生产默认配置，首次安装默认生产；覆盖升级仍保留设备已有选择。\n\n新增、选择和切换均先修改草稿；返回取消不会影响首页。</string>
+    <string name="home_demo_steps">案例 1 · 一起切换订单和登录\n在 Debug 包里选择 Testing 并保存，回到首页查看两个地址是否都切到了测试环境。\n\n案例 2 · 只切换订单\n选择 Development，在订单组点选备用地址并保存。登录仍使用开发环境的地址。\n\n案例 3 · 确认生产地址\nDebug 包可以选择 Production。Release 包固定使用生产地址，只能查看，设备以前保存的选择不会被删除。\n\n点「保存并生效」前，所有改动都只在草稿里。</string>
+    <string name="configuration_loading">正在加载环境…</string>
 </resources>

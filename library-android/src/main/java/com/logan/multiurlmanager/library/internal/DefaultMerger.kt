@@ -7,9 +7,24 @@ import com.logan.multiurlmanager.library.bean.BaseUrl
 /** 只有仍与上版默认一致的组跟随升级；用户覆盖和显式清空都保留。 */
 internal object DefaultMerger {
     fun merge(state: UrlSnapshot, previous: List<UrlEnvironment>, defaults: List<UrlEnvironment>): UrlSnapshot {
+        val previousById = previous.associateBy { it.id }
+        val defaultsById = defaults.associateBy { it.id }
+        // 先预留全部 ID，包括尚未遍历到的设备环境和新版内置环境。
+        val occupied = state.environments.mapTo(defaultsById.keys.toMutableSet()) { it.id }
+        var activeId = state.environmentId
         val merged = state.environments.map { saved ->
-            val old = previous.find { it.id == saved.id } ?: return@map saved
-            val next = defaults.find { it.id == saved.id } ?: return@map saved
+            val next = defaultsById[saved.id] ?: return@map saved
+            val old = previousById[saved.id]
+            // 有旧基线但没有这个 ID，说明它原本属于用户。即使必选项相同，也要保留自定义身份。
+            // 早期合并可能已写入新基线，却留下不匹配的必选声明。此时也要隔离，避免所有保存失败。
+            val wasCustom = old == null && previous.isNotEmpty()
+            if (wasCustom || saved.requiredKeys != (old ?: next).requiredKeys) {
+                val id = reserveLocalId(saved.id, occupied)
+                if (saved.id == state.environmentId) activeId = id
+                return@map saved.copy(id = id)
+            }
+            // 无基线的旧文件无法区分用户覆盖与内置定义。声明兼容时沿用原 ID 和配置。
+            if (old == null) return@map saved
             if (saved.urls.isEmpty()) return@map next.copy(urls = emptyList())
             val keys = (saved.urls + old.urls + next.urls).map { it.configKey }.distinct()
             val urls = keys.flatMap { key ->
@@ -29,7 +44,15 @@ internal object DefaultMerger {
         // 默认定义升级也是一次状态变更。恢复自旧进程的草稿不能凭相同 revision 覆盖新定义。
         if (sameContent(state.environments, merged)) return state
         check(state.revision < Long.MAX_VALUE) { "Configuration revision exhausted" }
-        return state.copy(revision = state.revision + 1, environments = merged)
+        return state.copy(revision = state.revision + 1, environmentId = activeId, environments = merged)
+    }
+
+    private fun reserveLocalId(original: String, occupied: MutableSet<String>): String {
+        val base = "$original-local"
+        var candidate = base
+        var suffix = 1
+        while (!occupied.add(candidate)) candidate = "$base-${suffix++}"
+        return candidate
     }
 
     internal fun sameContent(first: List<UrlEnvironment>, second: List<UrlEnvironment>): Boolean =

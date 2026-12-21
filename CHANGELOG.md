@@ -1,5 +1,22 @@
 # 更新记录
 
+## 2.0.0（已冻结，尚未发布）
+
+### 从 1.x 升级时先检查
+
+- **管理页拆分。** 核心保留原有包名和存储格式。使用旧 Activity、Contract、主题或适配器的项目需要增加同版本的 `multiurlmanager-ui`。只有调试代码引用页面时可用 `debugImplementation`。
+- **新入口默认只读。** `MultiUrlManager.install(this)` 只加载包内唯一的 `production` 环境，跳过设备配置的读取、迁移和写入。需要保留设备选择并支持切换的构建请显式传入 `allowSwitching = true`。1.x 的 `BaseUrlManager.builder` 仍按原有规则工作。
+- **安装后等待就绪。** 首次访问前调用 `awaitReady()` 或 `whenReady`。加载失败时停止受管请求，避免使用开发地址兜底。
+
+完整步骤见 [1.x 迁移指南](docs/migration-2.0.md)。最低 Android API 24，项目构建使用 JDK 17。
+
+### 新功能与修复
+
+- [生产环境](README.md#正式包固定生产环境)支持 JSON 或 Kotlin `production { service(...) }`。严格模式要求所有声明的业务都有唯一选中的 HTTPS 地址。可通过[独立地址核验](docs/advanced.md#正式包固定生产环境)检查完整业务清单与地址。
+- [网络路由](docs/routing.md)支持将业务绑定到 Retrofit Service，切换后复用原 Service。混合业务可用 `@Tag`，原生 OkHttp 支持显式业务标记、选址预览和事件订阅。
+- [管理页](docs/editor.md)支持搜索、折叠业务组、自定义环境、恢复单个业务和保存前预览。保留 1.x 的配置导入导出协议。
+- [批量编辑](docs/advanced.md)支持一次提交多个变更，可订阅生效地址和完整配置。内置环境 ID 与设备自定义环境重名时保留用户地址和当前选择，避免升级后无法保存。
+
 ## 1.3.1（2026-11-11）
 
 - 深色管理页采用中性灰阶，选中候选保留深底浅字，通过轻微底色变化、细边框和勾选标记区分状态。

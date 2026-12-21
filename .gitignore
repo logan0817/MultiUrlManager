@@ -218,6 +218,8 @@ proguard/
 /*/out
 /*/*/build
 /*/*/production
+# 独立的生产配置消费测试工程，构建目录继续由 build/ 规则排除
+!/fixtures/consumer/production/
 .navigation/
 *.ipr
 *.swp

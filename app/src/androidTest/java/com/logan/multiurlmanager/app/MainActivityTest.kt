@@ -34,7 +34,7 @@ import org.junit.runner.RunWith
 class MainActivityTest {
     private lateinit var original: UrlSnapshot
     private var originalNightMode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-    private val manager get() = requireNotNull(BaseUrlManager.instance)
+    private val manager get() = installedManager()
 
     @Before fun prepare() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
@@ -98,10 +98,22 @@ class MainActivityTest {
         ActivityScenario.launchActivityForResult<BaseUrlManagerActivity>(android.content.Intent(
             InstrumentationRegistry.getInstrumentation().targetContext, BaseUrlManagerActivity::class.java
         )).use { scenario ->
-            onView(withText("https://order-backup.dev.example.com/")).perform(click())
+            val backup = "https://order-backup.dev.example.com/"
+            fun assertDraftSelection(stage: String) {
+                scenario.onActivity { activity ->
+                    val list = activity.findViewById<androidx.recyclerview.widget.RecyclerView>(LibraryR.id.recyclerView)
+                    val adapter = list.adapter as com.logan.multiurlmanager.library.adapter.BaseUrlAdapter
+                    val selected = adapter.listData.mapNotNull { it.baseUrl }.single { it.configKey == "order" && it.select }
+                    assertEquals(stage, backup, selected.url)
+                }
+            }
+            waitForWindowIdle()
+            onView(withText(backup)).perform(click())
+            assertDraftSelection("选择备用地址后")
             addAddress("https://new.dev.example.com")
             scenario.recreate()
             waitForWindowIdle()
+            assertDraftSelection("新增候选并重建页面后")
             onView(withId(LibraryR.id.btnSave)).perform(click())
             assertEquals(Activity.RESULT_OK, scenario.result.resultCode)
             // 等待自然销毁，避免 close 与 finish 竞争启动测试框架的辅助 Activity。

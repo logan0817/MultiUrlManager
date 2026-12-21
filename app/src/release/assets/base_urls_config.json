@@ -21,12 +21,6 @@
           "remark": "Production order service"
         },
         {
-          "configKey": "order",
-          "url": "https://order-backup.example.com/",
-          "select": false,
-          "remark": "Production order backup"
-        },
-        {
           "configKey": "login",
           "url": "https://login.example.com/",
           "select": true,

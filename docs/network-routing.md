@@ -1,14 +1,16 @@
-# 可选 OkHttp 动态路由（1.2.0）
+# 可选 OkHttp 动态路由（1.x）
+
+> 本文保留 1.x 的用法和记录。使用 2.0 请看[2.0 Retrofit 与 OkHttp](routing.md)或[迁移指南](migration-2.0.md)。
 
 本能力已随 `1.2.0` 发布到 Maven Central。核心 `multiurlmanager` 不引入 OkHttp 或 Retrofit。需要后续请求自动使用保存的地址时，添加 `multiurlmanager-okhttp`，再注册路由和请求标记。
 
 ## 接入前先完成核心配置
 
-先按 [README 快速接入](../README.md#快速接入)创建 JSON 并初始化管理器，确认 `getUrl("order")` 能读到当前环境的地址。本页继续使用 `order` 业务键；如果你的配置使用其他键，登记来源和请求的 `RouteKey` 也要一起修改。
+先按 [1.3.1 快速接入](stable-1.3.1.md#快速接入)创建 JSON 并初始化管理器，确认 `getUrl("order")` 能读到当前环境的地址。本页继续使用 `order` 业务键；如果你的配置使用其他键，登记来源和请求的 `RouteKey` 也要一起修改。
 
-当前验证组合为 OkHttp 4.12.0、Retrofit 2.11.0、Kotlin 1.9.23、JDK 17、最低 API 24；构建前提见 README。网络模块依赖核心与 OkHttp，Retrofit 由宿主显式声明。
+当前验证组合为 OkHttp 4.12.0、Retrofit 2.11.0、Kotlin 1.9.23、JDK 17、最低 API 24；构建前提见 1.3.1 指南。网络模块依赖核心与 OkHttp，Retrofit 由宿主显式声明。
 
-### 1. 添加依赖与网络权限
+### 1. 添加网络依赖
 
 在宿主应用模块的 `build.gradle.kts` 添加网络制品。下面使用 Retrofit；已有兼容版本可沿用，直接使用 OkHttp 则无需添加 Retrofit：
 
@@ -19,24 +21,9 @@ dependencies {
 }
 ```
 
-宿主配置 `mavenCentral()` 即可解析，无需本地 Maven 仓库。网络制品传递依赖核心与 OkHttp，核心单独使用时仍不引入网络框架。
-
-在现有 `AndroidManifest.xml` 的 `<manifest>` 内、`<application>` 外添加网络权限；同时在现有 `<application>` 内注册下方示例页面，保留原 Application 和其他配置：
-
-```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission android:name="android.permission.INTERNET" />
-    <application>
-        <activity
-            android:name="com.example.demo.RoutingDemoActivity"
-            android:exported="false" />
-    </application>
-</manifest>
-```
-
 ### 2. 创建可发送请求的示例页面
 
-新建 `RoutingDemoActivity.kt`，替换示例包名。页面内有两个按钮：一个真正异步发送订单请求，另一个打开管理页。Service 只在 `onCreate()` 创建一次，保存地址后可以复用。
+示例复用同一个 Service，保存后再请求以核对路由目标。
 
 ```kotlin
 package com.example.demo
@@ -120,12 +107,6 @@ interface OrderApi {
 }
 ```
 
-从已有 Activity 的按钮打开示例页面：
-
-```kotlin
-startActivity(android.content.Intent(this, com.example.demo.RoutingDemoActivity::class.java))
-```
-
 `source` 是路由识别的来源前缀，必须与 Retrofit 的 `baseUrl` 一致；它不必是真实服务器。请求带上 `RouteKey("order")` 后，路由会按当前选中的订单 Base URL 替换来源，再保留 `orders` 这个相对路径。不要给不属于该来源的第三方请求加这个标记。
 
 `orders(...)` 只创建 Call，**`enqueue(...)` 才真正异步发送请求**。示例打印 HTTP 状态码和实际请求 URL，不读取响应内容；成功与错误响应体都会关闭，网络失败走 `onFailure`。示例页面独占 client，销毁时取消请求并释放资源；接入自己项目的共享 client 时，按共享持有者的生命周期管理，不能照搬页面销毁逻辑关闭全局 client。
@@ -135,7 +116,7 @@ startActivity(android.content.Intent(this, com.example.demo.RoutingDemoActivity:
 先将 JSON 中的订单地址替换为自己的可访问服务；示例 `example.com` 域名不提供真实接口。若服务的 Base URL 包含 `/api/` 等路径前缀，保留该前缀，`@GET("orders")` 将接在它后面。使用本地 HTTP 服务时，还需满足宿主的 Android 明文网络策略；优先使用 HTTPS。
 
 1. 运行 App，进入 `RoutingDemoActivity`，在 Logcat 用 `MultiUrlNetwork` 过滤。
-2. 点击 **Request orders**，查看 HTTP 状态与实际 URL。按 README 原始配置拼接，生产地址应为 `https://order.example.com/orders`；换成自己的地址后，以自己的服务为准。
+2. 点击 **Request orders**，查看 HTTP 状态与实际 URL。按 1.3.1 指南原始配置拼接，生产地址应为 `https://order.example.com/orders`；换成自己的地址后，以自己的服务为准。
 3. 点击 **Manage base URLs**，切到 **Development** 并保存，返回原示例页面。
 4. 再次点击 **Request orders**。使用同一 Service，后续请求应改发开发地址；原始示例拼接为 `https://order.dev.example.com/orders`。
 5. 再切到订单备用地址并保存、请求，检查目标随之改变。取消或保存失败时，后续请求目标应保持不变。

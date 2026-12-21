@@ -19,6 +19,7 @@ android {
         versionName = stage
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "LEGACY", legacy.toString())
+        buildConfigField("boolean", "NEEDS_GROUP_MIGRATION", "true")
     }
     buildFeatures { buildConfig = true }
     // 复用 1.1 快照升级行为测试；applicationId 独立，保留旧基线套件。

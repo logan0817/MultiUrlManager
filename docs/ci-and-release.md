@@ -1,10 +1,31 @@
 # CI 与发布
 
-工作流源文件：[ci.yml](../.github/workflows/ci.yml)、[release.yml](../.github/workflows/release.yml)。当前 1.3.1 已通过 [main CI #31](https://github.com/logan0817/MultiUrlManager/actions/runs/43001113961)，并在本机签名、上传和正式发布到 Central，两个制品的公开文件与签名核对通过，见[本次记录](#131-上传与正式发布记录)。1.3.0、1.2.0 和 1.1.0 的历史记录保留在下文。本项目采用本机发布方式：普通 CI 验证候选，本机 GPG 签名后上传并在 Central 正式发布。`release.yml` 保留为可选云端入口，尚未启用；无需为本机发布创建 GitHub release environment 或上传发布凭据。
+当前源码已冻结为 **2.0.0**，尚未发布。可做[本地构建与验收](maintaining.md)。正式发布须使用[同一轮受测候选](#发布前置条件)。[1.3.1 发布记录](#131-上传与正式发布记录)仅适用于历史版本。
 
-## 普通验证
+## 2.0 验证范围
 
-当前源码与 Maven Central 稳定版均为 `1.3.1`，Demo versionCode 为 `10`。正式候选 `b207937` 的 [main CI #31 / attempt 1](https://github.com/logan0817/MultiUrlManager/actions/runs/43001113961) 完整通过 quality、API 24/36 和 required；两端各 64 项测试、36 个升级阶段、零跳过。下述 1.3.0 CI 与发布记录属于历史发行证据。1.3.0 正式候选提交 `1825626` 的开发分支 [CI #27](https://github.com/logan0817/MultiUrlManager/actions/runs/42975843616) 与 [main CI #28](https://github.com/logan0817/MultiUrlManager/actions/runs/42978138859) 均完整通过 quality、API 24/36 和 required。此前 `1.3.0-SNAPSHOT` 的开发验收与历史边界见 [1.3.0 计划](plans/v1.3.0-implementation-plan.md)。
+以 [CI 工作流](../.github/workflows/ci.yml)、[候选清单生成器](../scripts/ci/artifacts.py) 和 [设备测试入口](../scripts/ci/run-instrumentation.py) 为准。以下是验收要求，实际结果需核对对应提交。
+
+| 环节 | 核对内容 |
+| --- | --- |
+| quality | 文档、脚本、JVM、Lint、Demo、三份 Release 制品、API 基线、Kotlin/Java 消费、R8 和升级夹具 |
+| device | API 24 和 36 各自下载同一份候选。schema 4 包含 15 套件、41 个 APK，覆盖核心、管理页、网络、Demo、压缩消费、生产配置正常与缺失时的冷启动和重启，以及四个历史版本的 Debug 和 Release 升级 |
+| required | 汇总同轮结果。构建成功不能替代设备运行，旧版结果不能替代当前候选 |
+
+2.0 批次必须包含 `io.github.logan0817` 下同版本的 `multiurlmanager`、`multiurlmanager-ui` 和 `multiurlmanager-okhttp`。两个可选模块分别依赖核心，不互相依赖。正式号使用 `X.Y.Z`，当前脚本另外支持开发后缀 `-SNAPSHOT`。
+
+### 2.0 发版检查
+
+1. **确认版本和文档。** 冻结时同步 `gradle.properties`、中英文首页、[管理页](editor.md)和[网络接入](routing.md)的版本。检查[迁移指南](migration-2.0.md)、[本地接入](local-setup.md)、[排查指南](../TROUBLESHOOTING.md)与[更新记录](../CHANGELOG.md)中的版本说明。公开仓库可用后再更新稳定版入口，保留 1.x 历史记录。
+2. **检查模块依赖。** `artifacts.py` 在生成和复核候选时检查 POM 与 Gradle 模块元数据。核心不依赖本项目的可选模块，UI 和 OkHttp 各自只依赖同版本核心。POM 的核心依赖须对编译可见。声明了 Gradle 元数据的 POM 必须有对应 `.module` 文件，库的编译和运行变体都要核对。
+3. **核对发布文件。** 当前每个坐标有 AAR、POM、源码 JAR、Javadoc JAR 和 `.module`，共 15 份。每份原件和对应签名各附四种校验和，签名包共 150 个条目。核对具体文件名、内容和签名，数量仅供交叉检查。`test_central.py` 使用临时密钥和模拟的 Central 响应验证这条路径。
+4. **核对受测来源。** 本地试构建可验证正式版本的文件名、依赖和 R8 消费。实际发行仍按[发布前置条件](#发布前置条件)核对正式提交、同轮 CI 和设备结果。
+
+## 1.3.1 普通验证
+
+以下数量是 1.3.1 发版时的范围。
+
+1.3.1 发版时源码与 Maven Central 稳定版均为 `1.3.1`，Demo versionCode 为 `10`。正式候选 `b207937` 的 [main CI #31 / attempt 1](https://github.com/logan0817/MultiUrlManager/actions/runs/43001113961) 完整通过 quality、API 24/36 和 required；两端各 64 项测试、36 个升级阶段、零跳过。下述 1.3.0 CI 与发布记录属于历史发行证据。1.3.0 正式候选提交 `1825626` 的开发分支 [CI #27](https://github.com/logan0817/MultiUrlManager/actions/runs/42975843616) 与 [main CI #28](https://github.com/logan0817/MultiUrlManager/actions/runs/42978138859) 均完整通过 quality、API 24/36 和 required。此前 `1.3.0-SNAPSHOT` 的开发验收与历史边界见 [1.3.0 计划](plans/v1.3.0-implementation-plan.md)。
 
 CI 覆盖 PR、main push、merge_group 与手动验证，使用标准 Ubuntu 24.04、JDK 17。1.3.0 工作流另配置 `feat/v1.3.0-development` 分支 push，便于获授权后收集 API 24/36 结果；配置触发条件不等于本轮已获推送或云端执行授权。使用开发分支 push 验收时避免同时触发等价 PR 验证。PR 新提交取消该 PR 旧运行；非 PR 按 run ID 独立分组，避免同一 main 分支的后续提交替换此前 pending 验证。发布单独串行，不取消正在执行的发布。
 
@@ -24,11 +45,20 @@ Actions 固定完整 SHA，checkout 不保留写凭据，PR 不使用 secrets，
 
 ## 公开 ABI 门槛
 
-quality 在 publication 完成后、独立消费前运行 `python3 scripts/ci/check-api.py`。脚本核验固定 SHA-256 的真实 Maven Central 1.0.6、1.1.0、1.2.0 核心 AAR 和 1.2.0 OkHttp AAR，再比较仓库基线与当前 Release AAR。核心三代分别覆盖 17 类/105 成员、27 类/239 成员、27 类/261 成员；网络覆盖 3 类/25 成员。检查类型关系、JVM 成员描述符、默认构造与 copy、SaveResult 封闭分支及枚举值。独立 compatibility 工程分别以 1.1.0、1.2.0 和 current 编译 Kotlin/Java 消费端，再运行于 current AAR。具体结果见开发验证记录；范围与行为兼容限制见 [API 文档](api.md#已发布二进制兼容基线)。
+[check-api.py](../scripts/ci/check-api.py) 分别检查 2.0 核心、管理页和网络的公开基线。旧版核心中的页面类型迁至 UI，校验旧基线时合并两个模块。检查使用固定 SHA-256 的 Maven Central 原始 AAR，并将仓库基线和当前 Release AAR 分别与发行文件对照。
+
+| 历史版本 | 核心公开类 / 成员 | OkHttp 公开类 / 成员 |
+| --- | --- | --- |
+| 1.0.6 | 17 / 105 | 无 |
+| 1.1.0 | 27 / 239 | 无 |
+| 1.2.0 | 27 / 261 | 3 / 25 |
+| 1.3.1 | [39 / 365](api-baseline-1.3.1.json) | [3 / 25](api-baseline-1.3.1-okhttp.json) |
+
+1.3.1 基线增加文件交换类型。两个 OkHttp 发行文件内容相同，仍分别校验坐标和摘要。独立 compatibility 工程以 1.1.0、1.2.0 和 current 编译 Kotlin/Java，再运行于 current AAR。ABI 对比不验证设备数据。1.3.1 的升级夹具还覆盖新增内置环境与本地 ID 冲突后的保存和二次启动。各 API 共 54 个升级阶段。
 
 ## 同轮候选与测试判定
 
-`scripts/ci/artifacts.py` 生成 `build/ci/candidate/manifest.json`，记录实际受测 SHA、PR head、event、run ID、attempt、版本、工具链、APK 包名/runner 与逐文件 SHA-256。1.3.0 起候选使用 schema 3，包含 10 套件、30 APK，以及同版本的核心与可选 OkHttp 两个 Maven 制品；缺少任一制品的 AAR/POM/sources/javadoc 即失败。新增 1.2.0 普通配置保留及固定模式文件隔离升级，保留 1.0.6/1.1.0 覆盖。旧 schema 1/2 仍可用于相应历史版本恢复，不能用于绕过 1.3.0 的新套件门槛。
+`scripts/ci/artifacts.py` 生成 `build/ci/candidate/manifest.json`，记录实际受测 SHA、PR head、event、run ID、attempt、版本、工具链、APK 包名/runner 与逐文件 SHA-256。2.0 使用 schema 4，含管理页和 1.3.1 升级套件。1.3.x 使用 schema 3，旧 schema 仅用于对应历史版本。
 
 设备只下载 artifact `candidate-<run-id>-<attempt>`，核验身份、文件摘要与必需套件，拒绝未声明文件或越界路径。不能从历史成功运行补取缺失产物。
 
@@ -42,7 +72,7 @@ quality 在 publication 完成后、独立消费前运行 `python3 scripts/ci/ch
 
 1. `APP_VERSION_NAME` 为对应正式版本，不能含 SNAPSHOT；消费 fixture 使用同一版本。
 2. tag 指向 main 上提交，且该 SHA 有完整成功的 main push CI，两个设备矩阵与 required 均已完成。
-3. CI 候选仍在保留期内，两个制品均包含 AAR、POM、sources、javadoc；版本、许可证、SCM 与依赖准确。1.1.0 历史候选仍按当时的单制品范围核对。
+3. CI 候选仍在保留期内，对应版本的所有制品均包含 AAR、POM、sources、javadoc；版本、许可证、SCM 与依赖准确。1.1.0 历史候选仍按当时的单制品范围核对。
 
 ## 可选云端发布（未启用）
 
@@ -53,15 +83,15 @@ quality 在 publication 完成后、独立消费前运行 `python3 scripts/ci/ch
 
 发布 workflow 仅允许从 main 发起。无凭据的 source job 验证 tag、版本、祖先关系与 CI 来源；经环境审批后 publish job 下载所选 CI 的同一候选，重新核验 manifest，使用临时 GPG 目录签名，并通过 [Central Portal API](https://central.sonatype.org/publish/publish-portal-api/) 上传固定文件，不重新编译。
 
-`upload` 采用 USER_MANAGED，批次名为 `io.github.logan0817-MultiUrlManager-<version>`，1.2.0 起实际坐标为 `io.github.logan0817:multiurlmanager:<version>` 与 `io.github.logan0817:multiurlmanager-okhttp:<version>`，两者必须齐全且版本一致；1.1.0 保留单坐标恢复。取得 deployment ID 后轮询状态，在 VALIDATED 核对 ID、坐标和部署文件与受测候选一致，然后结束。Central 可同时返回同一坐标的基础 purl 与 `?type=aar` purl，校验接受二者及其组合，仍拒绝重复、其他类型、业务库或版本；VALIDATED 的坐标为空也会失败。审核完成后，再以 `action=publish`、同一 tag 和该 deployment ID 调度工作流；重新核验候选与部署内容后才调用正式发布 API。PUBLISHED 响应可能不再提供组件 purl，此时仍要求原 deployment ID 一致，并逐个下载公开 AAR/POM/JAR/module 与受测候选对比 SHA-256；文件不可用或内容不一致均失败，不能只依据状态成功。[Central 官方 API](https://central.sonatype.org/publish/publish-portal-api/) 明确区分上传、VALIDATED 和正式发布。
+`upload` 采用 USER_MANAGED，批次名为 `io.github.logan0817-MultiUrlManager-<version>`，2.0 按三个坐标核验，1.2.x 和 1.3.x 按核心与网络两个坐标核验，1.1.0 保留单坐标恢复。取得 deployment ID 后轮询状态，在 VALIDATED 核对 ID、坐标和部署文件与受测候选一致，然后结束。Central 可同时返回同一坐标的基础 purl 与 `?type=aar` purl，校验接受二者及其组合，仍拒绝重复、其他类型、业务库或版本；VALIDATED 的坐标为空也会失败。审核完成后，再以 `action=publish`、同一 tag 和该 deployment ID 调度工作流；重新核验候选与部署内容后才调用正式发布 API。PUBLISHED 响应可能不再提供组件 purl，此时仍要求原 deployment ID 一致，并逐个下载公开 AAR/POM/JAR/module 与受测候选对比 SHA-256；文件不可用或内容不一致均失败，不能只依据状态成功。[Central 官方 API](https://central.sonatype.org/publish/publish-portal-api/) 明确区分上传、VALIDATED 和正式发布。
 
 普通 CI 不含生产凭据，候选签名前后内容不改动。临时签名材料随临时目录删除；`release-status` artifact 只保留公开签名包、完整指纹、deployment ID、公开状态与验证结果，不包含私钥或口令。
 
 ## 默认本机发布流程
 
-本项目参考 KToast、FlowBus 的 `io.github.logan0817` namespace、GPG agent、标准用户级属性与项目批次命名，不复制它们的私有配置，也不引入它们为多模块发布适配的插件内部模型。当前两个 Android library 模块均使用 Gradle `maven-publish` 生成候选，在本机签名并上传同一份已验收文件；只依赖核心制品的宿主不会因此引入 OkHttp。
+本项目默认使用本机发布。三个 Android 库通过 Gradle `maven-publish` 生成候选，经 CI 验收后对同一份文件签名，再按授权上传。可选的 [Release 工作流](../.github/workflows/release.yml) 不参与默认流程。
 
-| 配置 | KToast / FlowBus 的本机约定 | MultiUrlManager 对应入口 |
+| 配置 | 本机配置 | MultiUrlManager 对应入口 |
 | --- | --- | --- |
 | Central Portal token | 用户级 `mavenCentralUsername` / `mavenCentralPassword` | 继续保存在本机用户级配置，仅供受控的本机上传与查询使用；不是网站登录密码，不上传至 GitHub |
 | GPG 选钥 | `signing.gnupg.keyName` 完整指纹、本机 keyring | 本机签名直接复用，核对完整指纹；私钥保留在本机 keyring |

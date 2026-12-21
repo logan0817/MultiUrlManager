@@ -18,5 +18,6 @@
     <string name="home_order_service">Orders · order</string>
     <string name="home_login_service">Sign-in · login</string>
     <string name="home_demo_title">Development, testing and production</string>
-    <string name="home_demo_steps">Scenario 1 · Switch the whole environment\nThe Debug demo includes Development, Testing and Production. Choose Testing and save: both order and login move to test addresses.\n\nScenario 2 · Switch one service\nKeep the environment, select the backup address under order and save. Only order changes; login stays the same.\n\nScenario 3 · Production defaults\nSelect Production and save to view order.example.com and login.example.com. A fresh Release install starts in Production and bundles only production defaults. Existing saved choices remain in effect after an upgrade.\n\nChanges stay in the draft until saved. Cancel leaves the dashboard unchanged.</string>
+    <string name="home_demo_steps">1. Switch both services\nIn Debug, select Testing and save. Check that orders and sign-in both use test addresses.\n\n2. Switch orders only\nChoose Development, select the backup for orders and save. Sign-in keeps its development address.\n\n3. Check production\nIn Debug, select Production. Release uses read-only production addresses and leaves saved choices untouched.\n\nChanges stay in the draft until you tap Save and apply.</string>
+    <string name="configuration_loading">Loading environments…</string>
 </resources>

@@ -1,5 +1,7 @@
 # API 与线程约定
 
+> 本文保留 1.x 的用法和记录。使用 2.0 请看[2.0 常用操作](advanced.md)或[迁移指南](migration-2.0.md)。
+
 入口类型位于 `com.logan.multiurlmanager.library`，候选地址 `BaseUrl` 位于 `.bean`。初始化持有 applicationContext；同一进程初始化一次。配置不同的重复初始化会失败，避免悄悄切换默认配置。库不提供多进程写入同步。
 
 1.2.0增加 `Builder.setFixedEnvironment(id)`、`Builder.setBusinessNames(map)`、`isReadOnly` 和 `businessName(key)`。既有模型构造、`copy`、Parcelable 和 `SaveResult` 分支不变。固定模式的查询、保存和刷新例外见[配置说明](configuration.md#固定环境模式120)。可选网络制品见[路由说明](network-routing.md)。
@@ -55,11 +57,13 @@ manager.removeListener(listener)
 
 ## Java 与兼容入口
 
-Builder 可从 `BaseUrlManager.builder(context)` 调用，Java 中通过 `BaseUrlManager.Companion.getInstance()` 获取实例。BaseUrl 的现有构造与 Parcelable 保留，实际 Java 入口见 [JavaIntegrationExample.java](../app/src/main/java/com/logan/multiurlmanager/JavaIntegrationExample.java)，真实 AAR 消费源码见 [消费 fixture](../fixtures/consumer)。Activity 的旧 `startBaseUrlManager` 与 `parseActivityResult` 继续可用，新入口见 [页面文档](ui-and-network.md)。
+Builder 可从 `BaseUrlManager.builder(context)` 调用，Java 中通过 `BaseUrlManager.Companion.getInstance()` 获取实例。BaseUrl 的现有构造与 Parcelable 保留，实际 Java 入口见 [JavaIntegrationExample.java](../app/src/debug/java/com/logan/multiurlmanager/JavaIntegrationExample.java)，真实 AAR 消费源码见 [消费 fixture](../fixtures/consumer)。Activity 的旧 `startBaseUrlManager` 与 `parseActivityResult` 继续可用，新入口见 [页面文档](ui-and-network.md)。
 
 公开 `dynamicUrls` 已弃用：getter 返回深拷贝，直接修改不会生效；请转为快照加显式保存。详细行为变化见 [迁移说明](migration-1.1.md)。
 
 ## 已发布二进制兼容基线
+
+2.0 新增 [1.3.1 核心](api-baseline-1.3.1.json)和 [OkHttp](api-baseline-1.3.1-okhttp.json) 基线。拆分后的管理页类需要同时引入 UI 制品。检查范围见 [CI 公开 ABI 门槛](ci-and-release.md#公开-abi-门槛)。
 
 1.0.6 的发行 AAR SHA-256 为 `cffa13b0bf3fb43c209621e135701d7925024ff83ca5354910ca8aafc790be9e`，[旧 ABI 基线](api-baseline-1.0.6.json)覆盖 17 个公开类、105 个字段/方法。1.1.0 AAR 的 SHA-256 为 `d4237ddba47f663b2c73f80f3a18e380fdea0b62d87ab5eda10813ca39a6e897`，[1.1.0 基线](api-baseline-1.1.0.json)覆盖 27 类、239 成员，包含默认构造和复制入口。
 

@@ -18,7 +18,8 @@ internal interface StateStore {
 /** 原子快照存储。只在确认文件不存在时返回 null；损坏或未知版本必须上报，不能覆盖为默认值。 */
 internal class FileStateStore(
     private val context: Context,
-    private val defaults: List<UrlEnvironment> = emptyList()
+    private val defaults: List<UrlEnvironment> = emptyList(),
+    private val policy: com.logan.multiurlmanager.library.UrlPolicy = com.logan.multiurlmanager.library.UrlPolicy()
 ) : StateStore {
     private val file = AtomicFile(File(context.filesDir, "multiurlmanager-state.json"))
 
@@ -30,6 +31,7 @@ internal class FileStateStore(
             return null
         }
         val saved = StateCodec.decode(text)
+        policy.validate(saved.environments)
         val oldDefaults = JsonParser.parseString(text).asJsonObject.get("defaults")?.let { definition ->
             StateCodec.decode(definition.toString()).environments
         } ?: emptyList()
@@ -42,6 +44,7 @@ internal class FileStateStore(
     }
 
     override fun write(state: UrlSnapshot) {
+        policy.validate(state.environments)
         val document = JsonParser.parseString(StateCodec.encode(state)).asJsonObject
         if (defaults.isNotEmpty()) {
             // 连同本次默认定义保存，下一版才能区分未修改默认值与用户覆盖。

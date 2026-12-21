@@ -1,5 +1,7 @@
 # 页面与网络生效
 
+> 本文保留 1.x 的用法和记录。使用 2.0 请看[2.0 管理页](editor.md)或[迁移指南](migration-2.0.md)。
+
 本文包含 1.2.0管理页行为；1.1.0 发行不包含分组折叠、差异摘要和固定环境模式。
 
 库 manifest 注册 `BaseUrlManagerActivity`，默认不对外导出，使用 `BaseUrlManagerTheme` 和 adjustResize。宿主需要不同主题时覆盖该 Activity 的 `android:theme`，沿用现有颜色属性；不要开放 exported 作为调试入口。
@@ -34,7 +36,7 @@
 
 ## 自定义主题
 
-继承 `BaseUrlManagerTheme`，再按 [README 中的 Manifest 示例](../README.md#自定义页面主题)把主题应用到库 Activity。库会按深浅色资源选择默认配色；宿主不需要新增 Activity 或复制库布局。
+继承 `BaseUrlManagerTheme`，再按 [1.3.1 指南中的 Manifest 示例](stable-1.3.1.md#自定义页面主题)把主题应用到库 Activity。库会按深浅色资源选择默认配色；宿主不需要新增 Activity 或复制库布局。
 
 1.3.1 的深色默认采用中性灰阶。选中候选保留浅色文字和深灰底，通过略亮的底色、细边框及勾选图标区分；弹窗、菜单和下拉列表使用页面的表面与文字颜色。输入框聚焦时显示强调色描边，下拉列表显示当前项单选标记。以下新增属性从 1.3.1 开始提供。
 

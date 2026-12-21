@@ -19,6 +19,7 @@ class ConsumerTest {
             assertTrue("未提供宿主asset时保留AAR兼容空配置", activity.emptyBundledConfiguration())
             assertTrue("混淆后的导入导出必须保留快照且预览不落盘", activity.configurationExchange())
             assertTrue("混淆后的路由必须替换来源前缀并携带当前快照上下文", activity.routeIntegration())
+            assertTrue("2.0 核心与网络 API 必须可在 R8 下消费", activity.newApi())
             val editor = instrumentation.startActivitySync(Intent().setClassName(
                 instrumentation.targetContext.packageName,
                 "com.logan.multiurlmanager.library.BaseUrlManagerActivity"

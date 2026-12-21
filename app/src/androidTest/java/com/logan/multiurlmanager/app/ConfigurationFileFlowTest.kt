@@ -33,7 +33,7 @@ import com.logan.multiurlmanager.library.R as LibraryR
 @RunWith(AndroidJUnit4::class)
 class ConfigurationFileFlowTest {
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
-    private val manager get() = requireNotNull(BaseUrlManager.instance)
+    private val manager get() = installedManager()
     private lateinit var original: UrlSnapshot
 
     @Before fun prepare() {

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/base_url_page_margin"
+    android:layout_marginEnd="@dimen/base_url_page_margin"
+    android:layout_marginBottom="@dimen/base_url_candidate_gap"
+    android:orientation="horizontal"
+    android:background="@drawable/base_url_candidate"
+    android:paddingTop="@dimen/base_url_candidate_padding"
+    android:paddingBottom="@dimen/base_url_candidate_padding"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:minHeight="@dimen/base_url_candidate_height"
+    android:gravity="center_vertical">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivSelect"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="12dp"
+        android:src="@drawable/ic_circle_checkbox_base_url_selector" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/tvUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/base_url_item_url_text_color"
+            android:breakStrategy="balanced"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium" />
+        <TextView
+            android:id="@+id/tvUrlRemark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/base_url_item_url_remark_text_color"
+            android:textSize="13sp" />
+        <TextView
+            android:id="@+id/tvSource"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/base_url_item_url_remark_text_color"
+            android:textSize="12sp" />
+    </LinearLayout>
+    <ImageButton
+        android:id="@+id/candidateActions"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/base_url_edit"
+        android:src="@drawable/base_url_more" />
+</LinearLayout>

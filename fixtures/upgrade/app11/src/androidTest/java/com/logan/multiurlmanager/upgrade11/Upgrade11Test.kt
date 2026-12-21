@@ -47,8 +47,8 @@ class Upgrade11Test {
             assertTrue("不能清除数据代替覆盖升级", expected.isFile)
             val firstUpgrade = InstrumentationRegistry.getArguments().getString("attempt") == "0"
             val expectedSnapshot = JsonParser.parseString(expected.readText()).asJsonObject
-            if (firstUpgrade) {
-                // 旧版 refresh 只在内存中按业务归组；1.3 首次将同一归组结果落盘，revision 必须加一。
+            if (firstUpgrade && BuildConfig.NEEDS_GROUP_MIGRATION) {
+                // 1.3.1 已持久化分组，必须保持原 revision。1.1 和 1.2 的 refresh 只在内存中按业务归组；1.3 首次将同一归组结果落盘，revision 必须加一。
                 expectedSnapshot.addProperty("revision", expectedSnapshot.get("revision").asLong + 1)
             }
             assertEquals(expectedSnapshot, gson.toJsonTree(manager.snapshot()))

@@ -18,22 +18,4 @@
         parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
         <item name="android:textColorPrimary">@color/app_text</item>
     </style>
-    <style
-        name="AppBaseUrlManagerTheme"
-        parent="BaseUrlManagerTheme">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="base_url_bg_color">@color/app_page</item>
-        <item name="base_url_page_title_text_color">@color/app_text</item>
-        <item name="base_url_toolbar_bg_color">@color/app_surface</item>
-        <item name="base_url_edit_url_text_color">@color/app_text</item>
-        <item name="base_url_btn_add_text_color">@color/app_on_accent</item>
-        <item name="base_url_btn_add_bg_color">@color/colorPrimary</item>
-        <item name="base_url_item_bg_color">@color/app_surface</item>
-        <item name="base_url_item_url_text_color">@color/app_text</item>
-        <item name="base_url_item_url_remark_text_color">@color/app_secondary</item>
-        <item name="base_url_item_header_key_bg_color">@color/app_page</item>
-        <item name="base_url_item_header_key_text_color">@color/colorPrimary</item>
-    </style>
 </resources>

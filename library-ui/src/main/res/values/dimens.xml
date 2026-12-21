@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="base_url_page_margin">16dp</dimen>
+    <dimen name="base_url_page_top_spacing">12dp</dimen>
+    <dimen name="base_url_card_radius">14dp</dimen>
+    <dimen name="base_url_control_gap">12dp</dimen>
+    <dimen name="base_url_control_height">48dp</dimen>
+    <dimen name="base_url_environment_padding">16dp</dimen>
+    <dimen name="base_url_action_padding">8dp</dimen>
+    <dimen name="base_url_candidate_padding">12dp</dimen>
+    <dimen name="base_url_candidate_gap">10dp</dimen>
+    <dimen name="base_url_candidate_height">72dp</dimen>
+    <dimen name="base_url_header_spacing">4dp</dimen>
+</resources>

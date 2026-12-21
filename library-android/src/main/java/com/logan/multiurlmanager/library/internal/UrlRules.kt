@@ -6,7 +6,7 @@ import java.net.URI
 import java.util.Locale
 
 /** 配置文件、公开写入 API 和页面共用的校验规则，避免不同入口产生不一致状态。 */
-internal object UrlRules {
+object UrlRules {
     fun normalize(value: BaseUrl): BaseUrl {
         val key = value.configKey.trim()
         require(key.isNotEmpty()) { "configKey must not be blank" }

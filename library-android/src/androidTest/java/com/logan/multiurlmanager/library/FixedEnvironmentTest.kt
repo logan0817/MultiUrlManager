@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.logan.multiurlmanager.library.bean.BaseUrl
 import com.logan.multiurlmanager.library.internal.FileStateStore
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -42,6 +43,110 @@ class FixedEnvironmentTest {
 
     private fun builder() = BaseUrlManager.builder(context).setEnvironments(definitions).setDefaultEnvironment("dev")
     private fun fixed() = builder().setFixedEnvironment("production").build()
+
+    @Test fun defaultInstallRejectsEmptyServiceBeforePublishingAndDoesNotAccessStorage() {
+        val field = MultiUrlManager::class.java.getDeclaredField("instance").apply { isAccessible = true }
+        val previous = field.get(null)
+        context.rejectStorageAccess = true
+        try {
+            field.set(null, null)
+            val broken = MultiUrlManager.install(context) {
+                production {
+                    service("order", "https://order.example.com/")
+                    service("login") {}
+                }
+            }
+            assertEquals(ErrorCode.INVALID_CONFIGURATION, assertThrows(UrlException::class.java) {
+                runBlocking { broken.awaitReady() }
+            }.error.code)
+            assertNull(BaseUrlManager.instance)
+            assertThrows(UrlException::class.java) { broken.routingTable() }
+            field.set(null, null)
+            val configuration = UrlConfiguration().production { service("order", "https://order.example.com/") }
+            val urls = MultiUrlManager.install(context, configuration)
+            runBlocking {
+                urls.awaitReady()
+                assertTrue(urls.isReadOnly)
+                assertEquals("https://order.example.com/", urls.requireUrl("order"))
+                assertEquals(ErrorCode.READ_ONLY, (urls.switchEnvironment("dev") as UpdateResult.Failure).error.code)
+            }
+            assertSame(urls, MultiUrlManager.install(context, configuration, false))
+            assertThrows(IllegalArgumentException::class.java) { MultiUrlManager.install(context, configuration, true) }
+        } finally {
+            field.set(null, previous)
+            context.rejectStorageAccess = false
+        }
+    }
+
+    @Test fun simpleProductionInstallRejectsMixedDefinitionsAndLocksCodeServices() {
+        val field = MultiUrlManager::class.java.getDeclaredField("instance").apply { isAccessible = true }
+        val previous = field.get(null)
+        context.rejectStorageAccess = true
+        try {
+            field.set(null, null)
+            val mixed = MultiUrlManager.install(context, allowSwitching = false) {
+                production { service("order", "https://order.example.com/") }
+                environment(dev)
+            }
+            assertThrows(UrlException::class.java) { runBlocking { mixed.awaitReady() } }
+            assertNull(BaseUrlManager.instance)
+            field.set(null, null)
+            val urls = MultiUrlManager.install(context, allowSwitching = false) {
+                production { service("order", "https://order.example.com/") }
+            }
+            runBlocking {
+                urls.awaitReady()
+                assertTrue(urls.isReadOnly)
+                assertEquals(mapOf("order" to "https://order.example.com/"), urls.activeUrls())
+                assertEquals(ErrorCode.READ_ONLY, (urls.switchEnvironment("dev") as UpdateResult.Failure).error.code)
+            }
+        } finally {
+            field.set(null, previous)
+            context.rejectStorageAccess = false
+        }
+    }
+
+    @Test fun strictInstallationNeverReadsDeviceStateOrFallsBack() {
+        // 使用公开异步安装入口，独立检查错误配置不会发布可用的路由表。
+        val field = MultiUrlManager::class.java.getDeclaredField("instance").apply { isAccessible = true }
+        val previous = field.get(null)
+        context.rejectStorageAccess = true
+        val approved = mapOf("order" to production.urls.single().url)
+        try {
+            field.set(null, null)
+            val rejected = MultiUrlManager.install(context) {
+                fixedEnvironment("production", approved)
+                environment(production.copy(urls = dev.urls))
+            }
+            assertEquals(ErrorCode.INVALID_CONFIGURATION, assertThrows(UrlException::class.java) {
+                runBlocking { rejected.awaitReady() }
+            }.error.code)
+            assertThrows(UrlException::class.java) { rejected.routingTable() }
+            assertNull(BaseUrlManager.instance)
+
+            // 仅测试中模拟新进程。配置正确时，禁用文件与偏好访问也必须能正常启动。
+            field.set(null, null)
+            val urls = MultiUrlManager.install(context) {
+                fixedEnvironment("production", approved)
+                environment(production)
+            }
+            runBlocking {
+                urls.awaitReady()
+                assertTrue(urls.isReadOnly)
+                assertEquals("production", urls.currentEnvironment.id)
+                assertEquals(approved, urls.activeUrls())
+                val edits = listOf(urls.switchEnvironment("dev"), urls.addAndSelect("order", dev.urls.single().url),
+                    urls.restoreAll(), urls.edit { createEnvironment("other", "Other") })
+                edits.forEach { assertEquals(ErrorCode.READ_ONLY, (it as UpdateResult.Failure).error.code) }
+                assertEquals(ImportFailureReason.READ_ONLY, (urls.inspectImport("{}") as ImportInspectionResult.Failure).reason)
+                assertEquals(approved, urls.activeUrls())
+                assertEquals(0L, urls.routingTable().revision)
+            }
+        } finally {
+            field.set(null, previous)
+            context.rejectStorageAccess = false
+        }
+    }
 
     @Test fun fixedDefinitionBypassesPersistedOverridesAndPreservesEveryFile() {
         val overridden = production.copy(urls = listOf(production.urls.single().copy(url = "https://custom.example.com/")))

@@ -158,37 +158,44 @@ class CentralStagesTest(unittest.TestCase):
 
 
 class MultiArtifactReleaseTest(unittest.TestCase):
+    # 独立列出预期坐标，避免发布逻辑遗漏某个模块时测试也跟着漏掉。
+    artifacts = ('multiurlmanager', 'multiurlmanager-okhttp')
+    version = '1.2.0'
+    file_count = 8
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.addCleanup(os.chdir, Path.cwd())
         os.chdir(self.temp.name)
         self.maven = Path('build/ci/candidate/maven')
-        self.artifacts = ('multiurlmanager', 'multiurlmanager-okhttp')
-        self.version = '1.2.0'
         for artifact in self.artifacts:
             release_payload(self.maven / 'io/github/logan0817' / artifact / self.version, artifact, self.version)
         self.deployment = '00000000-0000-0000-0000-000000000000'
-        self.coordinates = [f'pkg:maven/io.github.logan0817/{artifact}@1.2.0' for artifact in self.artifacts]
+        self.coordinates = [f'pkg:maven/io.github.logan0817/{artifact}@{self.version}' for artifact in self.artifacts]
 
-    def test_payload_requires_both_exact_coordinates(self):
-        self.assertEqual(len(central.payload_files(self.maven, self.version)), 8)
-        path = self.maven / 'io/github/logan0817/multiurlmanager-okhttp/1.2.0/multiurlmanager-okhttp-1.2.0.aar'
-        path.unlink()
-        with self.assertRaisesRegex(ValueError, 'multiurlmanager-okhttp'):
-            central.payload_files(self.maven, self.version)
+    def test_payload_requires_every_coordinate(self):
+        self.assertEqual(len(central.payload_files(self.maven, self.version)), self.file_count)
+        for artifact in self.artifacts:
+            with self.subTest(artifact=artifact):
+                path = self.maven / 'io/github/logan0817' / artifact / self.version / f'{artifact}-{self.version}.aar'
+                original = path.read_bytes()
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, artifact):
+                    central.payload_files(self.maven, self.version)
+                path.write_bytes(original)
 
-    def test_deployment_requires_both_coordinates_and_accepts_type_variants(self):
+    def test_deployment_requires_all_coordinates_and_accepts_type_variants(self):
         for purls in (self.coordinates, [p + '?type=aar' for p in self.coordinates],
                       self.coordinates + [p + '?type=aar' for p in self.coordinates]):
             central.verify_deployment_identity({'deploymentId': self.deployment, 'purls': purls}, self.deployment, self.version)
-        for purls in (self.coordinates[:1], self.coordinates[1:], self.coordinates * 2,
+        for purls in (self.coordinates[:1], self.coordinates[1:], self.coordinates[:-1], self.coordinates * 2,
                       self.coordinates + ['pkg:maven/other/project@1.2.0'],
-                      [p.replace('1.2.0', '1.1.0') for p in self.coordinates]):
+                      [p.replace(self.version, '1.1.0') for p in self.coordinates]):
             with self.assertRaises(ValueError):
                 central.verify_deployment_identity({'deploymentId': self.deployment, 'purls': purls}, self.deployment, self.version)
 
-    def test_recovery_checks_every_file_in_both_artifacts(self):
+    def test_recovery_checks_every_file_in_all_artifacts(self):
         files = central.payload_files(self.maven, self.version)
         calls = []
         state = ['VALIDATED']
@@ -213,9 +220,17 @@ class MultiArtifactReleaseTest(unittest.TestCase):
                     io.BytesIO((self.maven / url.split('/maven2/', 1)[1]).read_bytes())) as public:
             central.main()
             signatures.assert_called_once_with(files, self.maven, self.deployment)
-            self.assertEqual(public.call_count, 8)
-        self.assertEqual(len([p for p in calls if '/download/' in p]), 8)
+            self.assertEqual(public.call_count, self.file_count)
+            expected = [f.relative_to(self.maven).as_posix() for f in files]
+            self.assertCountEqual([call.args[0].split('/maven2/', 1)[1] for call in public.call_args_list], expected)
+        self.assertCountEqual([p.split('/download/', 1)[1] for p in calls if '/download/' in p], expected)
         self.assertEqual(calls.count('deployment/' + self.deployment), 1)
+
+
+class ThreeArtifactReleaseTest(MultiArtifactReleaseTest):
+    artifacts = ('multiurlmanager', 'multiurlmanager-okhttp', 'multiurlmanager-ui')
+    version = '2.0.0'
+    file_count = 15  # 每个坐标均有 AAR、POM、源码、文档和 Gradle 模块元数据。
 
 
 class SigningTest(unittest.TestCase):
@@ -271,13 +286,19 @@ class SigningTest(unittest.TestCase):
                         self.assertEqual(archive.read(name + suffix + '.' + algorithm), expected)
 
     def test_two_artifacts_are_signed_with_checksums_in_one_bundle(self):
-        for artifact in ('multiurlmanager', 'multiurlmanager-okhttp'):
-            release_payload(self.maven / 'io/github/logan0817' / artifact / '1.2.0', artifact, '1.2.0')
-        files = central.payload_files(self.maven, '1.2.0')
+        self.check_multi_artifact_bundle(MultiArtifactReleaseTest, 80)
+
+    def test_v2_bundle_includes_ui_and_all_gradle_metadata(self):
+        self.check_multi_artifact_bundle(ThreeArtifactReleaseTest, 150)
+
+    def check_multi_artifact_bundle(self, release, expected_entries):
+        for artifact in release.artifacts:
+            release_payload(self.maven / 'io/github/logan0817' / artifact / release.version, artifact, release.version)
+        files = central.payload_files(self.maven, release.version)
         with patch.dict(os.environ, self.env, clear=True):
             central.create_bundle(files, self.maven, self.output, 'gpg')
         with zipfile.ZipFile(self.output) as archive:
-            self.assertEqual(len(archive.namelist()), 80)
+            self.assertEqual(len(archive.namelist()), expected_entries)
             for file in files:
                 relative = file.relative_to(self.maven).as_posix()
                 self.assertEqual(archive.read(relative), file.read_bytes())

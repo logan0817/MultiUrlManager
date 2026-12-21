@@ -1,0 +1,3513 @@
+{
+  "com.logan.multiurlmanager.library.BaseUrlManager": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.IBaseUrlManager",
+      "com.logan.multiurlmanager.library.UrlResolver"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "Companion",
+        "descriptor": "Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/util/List;Lcom/logan/multiurlmanager/library/UrlSnapshot;Lcom/logan/multiurlmanager/library/internal/StateStore;Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/util/List;Lcom/logan/multiurlmanager/library/UrlSnapshot;Lcom/logan/multiurlmanager/library/internal/StateStore;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addBaseURL",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addBaseURL",
+        "descriptor": "(Ljava/util/Collection;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addListener",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlChangeListener;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "beginEdit",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlEditor;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "beginEdit",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;)Lcom/logan/multiurlmanager/library/UrlEditor;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "builder",
+        "descriptor": "(Landroid/content/Context;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "businessName",
+        "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "clear",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "configuration",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ConfigurationSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "defaultEnvironment",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/UrlEnvironment;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "defaultsSnapshot$library_android_release",
+        "descriptor": "(J)Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "exportConfiguration",
+        "descriptor": "(Ljava/util/Set;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getActiveState$library_android_release",
+        "descriptor": "()Lkotlinx/coroutines/flow/StateFlow;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getBaseUrl",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfigurationState$library_android_release",
+        "descriptor": "()Lkotlinx/coroutines/flow/StateFlow;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCount",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getDynamicUrls",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getDynamicUrls$annotations",
+        "descriptor": "()V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getPolicy$library_android_release",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlPolicy;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUncertain$library_android_release",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrl",
+        "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "inspectImport",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportInspectionResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "isReadOnly",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "knownBusinessKeys",
+        "descriptor": "()Ljava/util/Set;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "previewImport",
+        "descriptor": "(Ljava/lang/String;Lcom/logan/multiurlmanager/library/UrlSnapshot;Ljava/util/Set;Lcom/logan/multiurlmanager/library/ImportMode;)Lcom/logan/multiurlmanager/library/ImportResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "refreshData",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "reloadAsync$library_android_release",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "reloadForEditor",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "remove",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "removeListener",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlChangeListener;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreDefaults",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/SaveResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "routingTable",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/RoutingTable;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "save",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;)Lcom/logan/multiurlmanager/library/SaveResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "saveAsync",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "select",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/SaveResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setDynamicUrls",
+        "descriptor": "(Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "snapshot",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "switchEnvironment",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/SaveResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "updateBaseURL",
+        "descriptor": "(Ljava/util/Collection;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.BaseUrlManager$Companion": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "builder",
+        "descriptor": "(Landroid/content/Context;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getInstance",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/BaseUrlManager;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.BaseUrlManager$Companion$Builder": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Landroid/content/Context;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "build",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/BaseUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getFixedTargets$library_android_release",
+        "descriptor": "()Ljava/util/Map;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getPolicy$library_android_release",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlPolicy;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getStrictProduction$library_android_release",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setBusinessNames",
+        "descriptor": "(Ljava/util/Map;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setDefaultEnvironment",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setDefaultProvider",
+        "descriptor": "(Lkotlin/jvm/functions/Function0;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setEnvironments",
+        "descriptor": "(Ljava/util/List;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setFileConfigKey",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setFixedEnvironment",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/BaseUrlManager$Companion$Builder;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setFixedTargets$library_android_release",
+        "descriptor": "(Ljava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setPolicy$library_android_release",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlPolicy;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setStrictProduction$library_android_release",
+        "descriptor": "(Z)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.IBaseUrlManager": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "addBaseURL",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addBaseURL",
+        "descriptor": "(Ljava/util/Collection;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "clear",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getBaseUrl",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCount",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getDynamicUrls",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "refreshData",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "remove",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "updateBaseURL",
+        "descriptor": "(Ljava/util/Collection;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.IBaseUrlManager$DefaultImpls": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "getBaseUrl$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/IBaseUrlManager;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.bean.BaseUrl": {
+    "kind": "class",
+    "supertypes": [
+      "android.os.Parcelable",
+      "java.lang.Comparable"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "CREATOR",
+        "descriptor": "Landroid/os/Parcelable$Creator;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;J)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "compareTo",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;)I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "compareTo",
+        "descriptor": "(Ljava/lang/Object;)I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component5",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;J)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/bean/BaseUrl;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;JILjava/lang/Object;)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "describeContents",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfigKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRemark",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSelect",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTime",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrl",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setRemark",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setSelect",
+        "descriptor": "(Z)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "writeToParcel",
+        "descriptor": "(Landroid/os/Parcel;I)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.bean.BaseUrl$Creator": {
+    "kind": "class",
+    "supertypes": [
+      "android.os.Parcelable$Creator"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createFromParcel",
+        "descriptor": "(Landroid/os/Parcel;)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createFromParcel",
+        "descriptor": "(Landroid/os/Parcel;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "newArray",
+        "descriptor": "(I)[Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "newArray",
+        "descriptor": "(I)[Ljava/lang/Object;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.utils.BaseUrlConfigLoader": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "field",
+        "name": "DEBUG_CONFIG_KEY",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "INSTANCE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/utils/BaseUrlConfigLoader;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "RELEASE_CONFIG_KEY",
+        "descriptor": "Ljava/lang/String;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "loadConfiguration$library_android_release",
+        "descriptor": "(Landroid/content/Context;)Lcom/logan/multiurlmanager/library/utils/BaseUrlConfigLoader$Configuration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "loadEnvironments",
+        "descriptor": "(Landroid/content/Context;)Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "loadFromAssets",
+        "descriptor": "(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseConfiguration$library_android_release",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/utils/BaseUrlConfigLoader$Configuration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "parseConfiguration$library_android_release",
+        "descriptor": "(Ljava/lang/String;Z)Lcom/logan/multiurlmanager/library/utils/BaseUrlConfigLoader$Configuration;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.utils.BaseUrlUtil": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "field",
+        "name": "INSTANCE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/utils/BaseUrlUtil;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "clear",
+        "descriptor": "(Landroid/content/Context;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getBaseURL",
+        "descriptor": "(Landroid/content/Context;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/bean/BaseUrl;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "loadDynamicBaseUrlConfigs",
+        "descriptor": "(Landroid/content/Context;)Ljava/util/Map;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "put",
+        "descriptor": "(Landroid/content/Context;Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "remove",
+        "descriptor": "(Landroid/content/Context;Lcom/logan/multiurlmanager/library/bean/BaseUrl;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlEnvironment": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Ljava/util/Set;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;)Lcom/logan/multiurlmanager/library/UrlEnvironment;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlEnvironment;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/UrlEnvironment;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getName",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRequiredKeys",
+        "descriptor": "()Ljava/util/Set;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrls",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlSnapshot": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(JLjava/lang/String;Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(JLjava/lang/String;Ljava/util/List;)Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;JLjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "effectiveUrls",
+        "descriptor": "()Ljava/util/Map;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironments",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrls",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.SaveResult": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.SaveResult$Success": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.SaveResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Z)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Z)Lcom/logan/multiurlmanager/library/SaveResult$Success;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/SaveResult$Success;Lcom/logan/multiurlmanager/library/UrlSnapshot;ZILjava/lang/Object;)Lcom/logan/multiurlmanager/library/SaveResult$Success;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getChanged",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSnapshot",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.SaveResult$Failure": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.SaveResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/SaveResult$Reason;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/SaveResult$Reason;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/SaveResult$Failure;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/SaveResult$Failure;Lcom/logan/multiurlmanager/library/SaveResult$Reason;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/SaveResult$Failure;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getMessage",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getReason",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.SaveResult$Reason": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.Enum"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "CONFLICT",
+        "descriptor": "Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "STORAGE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "VALIDATION",
+        "descriptor": "Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getEntries",
+        "descriptor": "()Lkotlin/enums/EnumEntries;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "valueOf",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "values",
+        "descriptor": "()[Lcom/logan/multiurlmanager/library/SaveResult$Reason;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlChangeListener": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "onChanged",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Lcom/logan/multiurlmanager/library/UrlSnapshot;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.MultiUrlManager": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.UrlResolver"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "Companion",
+        "descriptor": "Lcom/logan/multiurlmanager/library/MultiUrlManager$Companion;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/Definition;Lkotlin/jvm/functions/Function0;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "activeUrls",
+        "descriptor": "()Ljava/util/Map;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addAndSelect",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addAndSelect$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/MultiUrlManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "addCandidate",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addCandidate$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/MultiUrlManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "awaitReady",
+        "descriptor": "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "beginEdit",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlEditor;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "candidates",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceKey;)Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "candidates",
+        "descriptor": "(Ljava/lang/String;)Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "diagnose",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/DiagnosticReport;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "edit",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "editAsync",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/MultiUrlManager$EditAction;Lcom/logan/multiurlmanager/library/UpdateCallback;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "endpoint",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/Endpoint;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "environments",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "exportConfiguration",
+        "descriptor": "(Ljava/util/Set;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "get",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getActiveState",
+        "descriptor": "()Lkotlinx/coroutines/flow/StateFlow;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfigurationState",
+        "descriptor": "()Lkotlinx/coroutines/flow/StateFlow;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCurrentEnvironment",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Environment;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getInitialization",
+        "descriptor": "()Lkotlinx/coroutines/flow/StateFlow;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "inspectImport",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportInspectionResult;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Lcom/logan/multiurlmanager/library/UrlConfiguration;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Lcom/logan/multiurlmanager/library/UrlConfiguration;Z)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Z)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;ZLkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "isReadOnly",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "observeUrl",
+        "descriptor": "(Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "reload",
+        "descriptor": "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "removeCandidate",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "requireUrl",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceKey;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "requireUrl",
+        "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreAll",
+        "descriptor": "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreEnvironment",
+        "descriptor": "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreService",
+        "descriptor": "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "routingTable",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/RoutingTable;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "select",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceKey;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "select",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "subscribe",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/MultiUrlManager$Listener;)Lcom/logan/multiurlmanager/library/Subscription;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "switchEnvironment",
+        "descriptor": "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "switchEnvironmentAsync",
+        "descriptor": "(Ljava/lang/String;Lcom/logan/multiurlmanager/library/UpdateCallback;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "url",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceKey;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "url",
+        "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "whenReady",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/MultiUrlManager$ReadyCallback;)Lcom/logan/multiurlmanager/library/Subscription;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.MultiUrlManager$Companion": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "get",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Lcom/logan/multiurlmanager/library/UrlConfiguration;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Lcom/logan/multiurlmanager/library/UrlConfiguration;Z)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;Z)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install",
+        "descriptor": "(Landroid/content/Context;ZLkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "install$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/MultiUrlManager$Companion;Landroid/content/Context;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/MultiUrlManager;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.MultiUrlManager$Listener": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "changed",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ActiveState;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.MultiUrlManager$EditAction": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "apply",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlEditor;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.MultiUrlManager$ReadyCallback": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "complete",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/Initialization;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ConfigurationSnapshot": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getActiveEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCurrent",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Environment;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironments",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRouting",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/RoutingTable;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ActiveState": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrls",
+        "descriptor": "()Ljava/util/Map;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ServiceGroup": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCandidates",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRequired",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSelectedUrl",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Endpoint": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;J)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;J)Lcom/logan/multiurlmanager/library/Endpoint;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/Endpoint;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lcom/logan/multiurlmanager/library/Endpoint;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCreatedAt",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRemark",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrl",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Environment": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getName",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getServices",
+        "descriptor": "()Ljava/util/Map;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ServiceKey": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ServiceKey;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceKey;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ServiceKey;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getValue",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.RoutingTable": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;JLjava/util/Map;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()J",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getTargets",
+        "descriptor": "()Ljava/util/Map;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlResolver": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "routingTable",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/RoutingTable;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlConfiguration": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "business",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "defaultEnvironment",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "definition$library_android_release",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Definition;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "environment",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlEnvironment;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "environment",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "fixedEnvironment",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "fixedEnvironment",
+        "descriptor": "(Ljava/lang/String;Ljava/util/Map;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "production",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "urlPolicy",
+        "descriptor": "(Lkotlin/jvm/functions/Function1;)Lcom/logan/multiurlmanager/library/UrlConfiguration;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ServiceBuilder": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "candidate",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "candidate",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "candidate$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceBuilder;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getItems$library_android_release",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRequired$library_android_release",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "primary",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "primary",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "primary$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ServiceBuilder;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "required",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "setRequired$library_android_release",
+        "descriptor": "(Z)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.EnvironmentBuilder": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "build$library_android_release",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlEnvironment;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "build$library_android_release",
+        "descriptor": "(Z)Lcom/logan/multiurlmanager/library/UrlEnvironment;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "service",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "service",
+        "descriptor": "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.PolicyBuilder": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "allowHost",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "allowSubdomainsOf",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "build$library_android_release",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlPolicy;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "httpsOnly",
+        "descriptor": "()V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Initialization": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Initialization$Ready": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.Initialization"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "INSTANCE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Initialization$Ready;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Initialization$Failed": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.Initialization"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlError;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getError",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlError;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Initialization$Initializing": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.Initialization"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "INSTANCE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Initialization$Initializing;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UpdateResult": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UpdateResult$Success": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.UpdateResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ConfigurationSnapshot;ZLjava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getChanged",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getChanges",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getSnapshot",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ConfigurationSnapshot;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UpdateResult$Failure": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.UpdateResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlError;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getError",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlError;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlEditor": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "field",
+        "name": "Companion",
+        "descriptor": "Lcom/logan/multiurlmanager/library/UrlEditor$Companion;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/BaseUrlManager;Lcom/logan/multiurlmanager/library/UrlSnapshot;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addAndSelect",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addAndSelect",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addAndSelect$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlEditor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "addCandidate",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addCandidate",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "addCandidate$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlEditor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "changes",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Lcom/logan/multiurlmanager/library/UrlSnapshot;)Ljava/util/List;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "commit",
+        "descriptor": "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createEnvironment",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createEnvironment",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "createEnvironment$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlEditor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "deleteEnvironment",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfiguration",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ConfigurationSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "importConfiguration",
+        "descriptor": "(Ljava/lang/String;Ljava/util/Set;Lcom/logan/multiurlmanager/library/ImportMode;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "preview",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "removeCandidate",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "renameEnvironment",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreAll",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreEnvironment",
+        "descriptor": "()V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "restoreService",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "select",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "snapshot",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "switchEnvironment",
+        "descriptor": "(Ljava/lang/String;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Change": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Lcom/logan/multiurlmanager/library/Change$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Lcom/logan/multiurlmanager/library/Change$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component5",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component6",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;Lcom/logan/multiurlmanager/library/Change$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/Change;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/Change;Ljava/lang/String;Ljava/lang/String;Lcom/logan/multiurlmanager/library/Change$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/Change;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getAfter",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getBefore",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getKind",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getService",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrl",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Change$Kind": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.Enum"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "ADDED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "ENVIRONMENT",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "REMARK",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "REMOVED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "SELECTION",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "SWITCH",
+        "descriptor": "Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getEntries",
+        "descriptor": "()Lkotlin/enums/EnumEntries;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "valueOf",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "values",
+        "descriptor": "()[Lcom/logan/multiurlmanager/library/Change$Kind;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlException": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.IllegalStateException"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlError;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getError",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlError;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlError": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ErrorCode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ErrorCode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ErrorCode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/UrlError;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlError;Lcom/logan/multiurlmanager/library/ErrorCode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/UrlError;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCode",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getMessage",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ErrorCode": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.Enum"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "CONFLICT",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "INVALID_CONFIGURATION",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "INVALID_URL",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "NOT_READY",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "READ_ONLY",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "REQUIRED_SERVICE_MISSING",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "STORAGE_FAILURE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "STORAGE_UNCERTAIN",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "UNKNOWN_CANDIDATE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "UNKNOWN_ENVIRONMENT",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "UNKNOWN_SERVICE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getEntries",
+        "descriptor": "()Lkotlin/enums/EnumEntries;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "valueOf",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "values",
+        "descriptor": "()[Lcom/logan/multiurlmanager/library/ErrorCode;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.Subscription": {
+    "kind": "interface",
+    "supertypes": [
+      "java.io.Closeable"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "close",
+        "descriptor": "()V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UpdateCallback": {
+    "kind": "interface",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "complete",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UpdateResult;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.DiagnosticReport": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/Initialization;Ljava/lang/String;Ljava/lang/Long;ZZLjava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Initialization;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Ljava/lang/Long;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component5",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component6",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/Initialization;Ljava/lang/String;Ljava/lang/Long;ZZLjava/util/List;)Lcom/logan/multiurlmanager/library/DiagnosticReport;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/DiagnosticReport;Lcom/logan/multiurlmanager/library/Initialization;Ljava/lang/String;Ljava/lang/Long;ZZLjava/util/List;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/DiagnosticReport;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getInitialization",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/Initialization;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getMissing",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getReadOnly",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getRevision",
+        "descriptor": "()Ljava/lang/Long;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getStorageUncertain",
+        "descriptor": "()Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportResult": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportMode": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.Enum"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "MERGE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportMode;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "REPLACE_ENVIRONMENTS",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportMode;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getEntries",
+        "descriptor": "()Lkotlin/enums/EnumEntries;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "valueOf",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportMode;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "values",
+        "descriptor": "()[Lcom/logan/multiurlmanager/library/ImportMode;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportResult$Ready": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.ImportResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/UrlSnapshot;Ljava/util/List;)Lcom/logan/multiurlmanager/library/ImportResult$Ready;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportResult$Ready;Lcom/logan/multiurlmanager/library/UrlSnapshot;Ljava/util/List;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ImportResult$Ready;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getChanges",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getDraft",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/UrlSnapshot;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportResult$Failure": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.ImportResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportFailureReason;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportFailureReason;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportResult$Failure;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportResult$Failure;Lcom/logan/multiurlmanager/library/ImportFailureReason;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ImportResult$Failure;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getMessage",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getReason",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportChange": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportChangeType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportChangeType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component4",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component5",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component6",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportChangeType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportChange;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportChange;Lcom/logan/multiurlmanager/library/ImportChangeType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ImportChange;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getConfigKey",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCurrent",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironmentId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getPrevious",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getType",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getUrl",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportChangeType": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.Enum"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "CANDIDATE_ADDED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "CANDIDATE_REMOVED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "ENVIRONMENT_ADDED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "LOCAL_PRESERVED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "REMARK_CHANGED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "SELECTION_CHANGED",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getEntries",
+        "descriptor": "()Lkotlin/enums/EnumEntries;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "valueOf",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "values",
+        "descriptor": "()[Lcom/logan/multiurlmanager/library/ImportChangeType;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportEnvironmentInfo": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;I)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component3",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/lang/String;Ljava/lang/String;I)Lcom/logan/multiurlmanager/library/ImportEnvironmentInfo;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportEnvironmentInfo;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ImportEnvironmentInfo;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getCandidateCount",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getId",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getName",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportInspectionResult": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportFailureReason": {
+    "kind": "class",
+    "supertypes": [
+      "java.lang.Enum"
+    ],
+    "members": [
+      {
+        "kind": "field",
+        "name": "CONFLICT",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "LIMIT",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "READ_ONLY",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "UNKNOWN_BUSINESS",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "VALIDATION",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "getEntries",
+        "descriptor": "()Lkotlin/enums/EnumEntries;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "valueOf",
+        "descriptor": "(Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "values",
+        "descriptor": "()[Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportInspectionResult$Success": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.ImportInspectionResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Ljava/util/List;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Ljava/util/List;)Lcom/logan/multiurlmanager/library/ImportInspectionResult$Success;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportInspectionResult$Success;Ljava/util/List;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ImportInspectionResult$Success;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getEnvironments",
+        "descriptor": "()Ljava/util/List;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ImportInspectionResult$Failure": {
+    "kind": "class",
+    "supertypes": [
+      "com.logan.multiurlmanager.library.ImportInspectionResult"
+    ],
+    "members": [
+      {
+        "kind": "method",
+        "name": "<init>",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportFailureReason;Ljava/lang/String;)V",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component1",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "component2",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportFailureReason;Ljava/lang/String;)Lcom/logan/multiurlmanager/library/ImportInspectionResult$Failure;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "copy$default",
+        "descriptor": "(Lcom/logan/multiurlmanager/library/ImportInspectionResult$Failure;Lcom/logan/multiurlmanager/library/ImportFailureReason;Ljava/lang/String;ILjava/lang/Object;)Lcom/logan/multiurlmanager/library/ImportInspectionResult$Failure;",
+        "static": true
+      },
+      {
+        "kind": "method",
+        "name": "equals",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getMessage",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "getReason",
+        "descriptor": "()Lcom/logan/multiurlmanager/library/ImportFailureReason;",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "hashCode",
+        "descriptor": "()I",
+        "static": false
+      },
+      {
+        "kind": "method",
+        "name": "toString",
+        "descriptor": "()Ljava/lang/String;",
+        "static": false
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.ConfigurationTransferLimits": {
+    "kind": "class",
+    "supertypes": [],
+    "members": [
+      {
+        "kind": "field",
+        "name": "INSTANCE",
+        "descriptor": "Lcom/logan/multiurlmanager/library/ConfigurationTransferLimits;",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "MAX_BYTES",
+        "descriptor": "I",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "MAX_CANDIDATES",
+        "descriptor": "I",
+        "static": true
+      },
+      {
+        "kind": "field",
+        "name": "MAX_ENVIRONMENTS",
+        "descriptor": "I",
+        "static": true
+      }
+    ]
+  },
+  "com.logan.multiurlmanager.library.UrlDsl": {
+    "kind": "interface",
+    "supertypes": [
+      "java.lang.annotation.Annotation"
+    ],
+    "members": []
+  }
+}

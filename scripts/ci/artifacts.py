@@ -15,6 +15,8 @@ def release_artifacts(version):
     match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:-SNAPSHOT)?", version)
     if not match:
         raise ValueError("非法版本")
+    if int(match.group(1)) >= 2:
+        return ("multiurlmanager", "multiurlmanager-okhttp", "multiurlmanager-ui")
     return ("multiurlmanager", "multiurlmanager-okhttp") if tuple(map(int, match.groups())) >= (1, 2, 0) else ("multiurlmanager",)
 
 
@@ -29,6 +31,36 @@ def safe_path(root, name):
     if not path.resolve().is_relative_to(root.resolve()):
         raise ValueError('产物路径越界')
     return path
+
+
+def verify_module_dependencies(artifact, version, pom, metadata):
+    """2.0 的 Maven 和 Gradle 消费者都应只引入所选模块及同版本核心。"""
+    group = 'io.github.logan0817'
+    modules = release_artifacts(version)
+    expected = [] if artifact == 'multiurlmanager' else [('multiurlmanager', version)]
+    # 仅核对本项目的制品。外部依赖仍按各模块自己的声明解析。
+    dependencies = [dep for dep in pom.findall('{*}dependencies/{*}dependency')
+                    if dep.findtext('{*}groupId') == group and dep.findtext('{*}artifactId') in modules]
+    if ([(dep.findtext('{*}artifactId'), dep.findtext('{*}version')) for dep in dependencies] != expected
+            or any(dep.findtext('{*}scope', 'compile') != 'compile' or dep.findtext('{*}optional') == 'true'
+                   for dep in dependencies)):
+        raise ValueError(f'{artifact} POM 模块依赖不符合 {version} 的发布约定')
+    if metadata is None:
+        return
+    # 文档和源码变体也可能声明 java-runtime，不能把它们当作供应用消费的库变体。
+    usages = set()
+    for variant in metadata.get('variants', []):
+        attributes = variant.get('attributes', {})
+        if attributes.get('org.gradle.category') != 'library':
+            continue
+        usage = attributes.get('org.gradle.usage')
+        usages.add(usage)
+        actual = [(dep['module'], dep.get('version', {}).get('requires')) for dep in variant.get('dependencies', [])
+                  if dep.get('group') == group and dep.get('module') in modules]
+        if actual != expected:
+            raise ValueError(f'{artifact} Gradle {usage} 模块依赖不符合 {version} 的发布约定')
+    if not {'java-api', 'java-runtime'} <= usages:
+        raise ValueError(f'{artifact} Gradle metadata 缺少编译或运行变体')
 
 
 def publication_files(directory, artifact, version, sealed=False):
@@ -83,17 +115,24 @@ def publication_files(directory, artifact, version, sealed=False):
             selected.append(module)
     if any(not path.is_file() for path in selected):
         raise ValueError(f'候选缺少 {artifact} AAR/POM/sources/javadoc/metadata')
-    pom = ET.parse(directory / f'{artifact}-{resolved}.pom').getroot()
+    pom_bytes = (directory / f'{artifact}-{resolved}.pom').read_bytes()
+    pom = ET.fromstring(pom_bytes)
     namespace = {'m': 'http://maven.apache.org/POM/4.0.0'}
     if tuple(pom.findtext(f'm:{key}', namespaces=namespace) for key in ('groupId', 'artifactId', 'version')) != (
             'io.github.logan0817', artifact, version):
         raise ValueError('候选 POM 坐标不一致')
     module = directory / f'{artifact}-{resolved}.module'
+    metadata = None
     if module in selected:
-        component = json.loads(module.read_text()).get('component', {})
+        metadata = json.loads(module.read_text())
+        component = metadata.get('component', {})
         if tuple(component.get(key) for key in ('group', 'module', 'version')) != (
                 'io.github.logan0817', artifact, version):
             raise ValueError('Gradle module metadata 坐标不一致')
+    if 'multiurlmanager-ui' in release_artifacts(version):
+        if metadata is None and b'published-with-gradle-metadata' in pom_bytes:
+            raise ValueError(f'{artifact} 缺少 POM 声明的 Gradle module metadata')
+        verify_module_dependencies(artifact, version, pom, metadata)
     # 保留并验证 Gradle 实际生成的摘要；候选自己的 manifest 再对所有封存文件做 SHA-256。
     for path in list(selected):
         for algorithm in ('md5', 'sha1', 'sha256', 'sha512'):
@@ -109,7 +148,7 @@ def publication_files(directory, artifact, version, sealed=False):
 
 def verify(root, sha, run_id, attempt):
     manifest = json.loads((root / 'manifest.json').read_text())
-    if manifest.get('schemaVersion') not in (1, 2, 3):
+    if manifest.get('schemaVersion') not in (1, 2, 3, 4):
         raise ValueError('未知 manifest 版本')
     if (manifest['sha'], manifest['runId'], manifest['runAttempt']) != (sha, str(run_id), str(attempt)):
         raise ValueError('候选不属于本轮受测提交/运行')
@@ -131,10 +170,14 @@ def verify(root, sha, run_id, attempt):
         expected |= {'upgrade12-debug', 'upgrade12-release'}
     if manifest.get('version') and tuple(map(int, manifest['version'].split('-')[0].split('.')[:2])) >= (1, 3) and manifest['schemaVersion'] < 3:
         raise ValueError('1.3 起必须包含 1.2 升级套件')
+    if manifest['schemaVersion'] == 4:
+        expected |= {'production-minified', 'production-invalid', 'ui', 'upgrade13-debug', 'upgrade13-release'}
+    if manifest.get('version') and (len(release_artifacts(manifest['version'])) == 3) != (manifest['schemaVersion'] == 4):
+        raise ValueError('2.0 必须使用三制品和完整 UI、升级套件')
     if names != expected or len(manifest['suites']) != len(expected):
         raise ValueError('必需的仪器测试套件缺失或重复')
     listed = {f['path'] for f in files}
-    if manifest.get('version') and len(release_artifacts(manifest['version'])) == 2:
+    if manifest.get('version') and len(release_artifacts(manifest['version'])) >= 2:
         if manifest['schemaVersion'] < 2:
             raise ValueError('1.2 起必须使用完整新候选套件')
         snapshots = {}
@@ -152,7 +195,14 @@ def verify(root, sha, run_id, attempt):
         if snapshots and manifest.get('snapshotVersions') != snapshots:
             raise ValueError('封存 SNAPSHOT 轮次与候选身份不一致')
     for suite in manifest['suites']:
-        if suite['name'].startswith(('upgrade-', 'upgrade11-', 'upgrade12-')) and not all(suite.get(key) for key in ('apk', 'testApk', 'legacyApk', 'legacyTestApk')):
+        if suite['name'].startswith('production-'):
+            variant = suite['name'].split('-', 1)[1]
+            package = f'com.logan.multiurlmanager.productioncheck.{variant}'
+            if (suite['package'] != package or suite['testPackage'] != package
+                    or suite.get('testApk') != f'apk/production-{variant}-test.apk'
+                    or suite['runner'] != 'com.logan.multiurlmanager.productioncheck.ProductionCheck'):
+                raise ValueError('生产验证套件与构建变体不匹配')
+        if suite['name'].startswith(('upgrade-', 'upgrade11-', 'upgrade12-', 'upgrade13-')) and not all(suite.get(key) for key in ('apk', 'testApk', 'legacyApk', 'legacyTestApk')):
             raise ValueError('升级套件缺少旧包或新包')
         for key in ('testApk', 'apk', 'legacyApk', 'legacyTestApk'):
             if suite.get(key) and suite[key] not in listed:
@@ -182,12 +232,20 @@ def create(root, destination, sha, run_id, attempt, aapt):
         ('okhttp', None, 'library-okhttp/build/outputs/apk/androidTest/debug/library-okhttp-debug-androidTest.apk'),
         ('consumer-minified', 'fixtures/consumer/app/build/outputs/apk/minified/app-minified.apk', 'fixtures/consumer/app/build/outputs/apk/androidTest/minified/app-minified-androidTest.apk'),
     ]
+    v2 = len(release_artifacts(os.environ['RELEASE_VERSION'])) == 3
+    if v2:
+        definitions.append(('ui', None, 'library-ui/build/outputs/apk/androidTest/debug/library-ui-debug-androidTest.apk'))
+        for variant in ('minified', 'invalid'):
+            definitions.append((f'production-{variant}', None,
+                                f'fixtures/consumer/production/build/outputs/apk/{variant}/production-{variant}.apk'))
     for name, app, test in definitions:
         test_path = root / test
         test_package = apk_info(aapt, test_path)
         package = apk_info(aapt, root / app) if app else test_package
         suite = {'name': name, 'package': package, 'testPackage': test_package,
                  'runner': 'androidx.test.runner.AndroidJUnitRunner', 'testApk': f'apk/{name}-test.apk'}
+        if name.startswith('production-'):
+            suite['runner'] = 'com.logan.multiurlmanager.productioncheck.ProductionCheck'
         (destination / 'apk').mkdir(exist_ok=True)
         shutil.copyfile(test_path, destination / suite['testApk'])
         if app:
@@ -199,6 +257,8 @@ def create(root, destination, sha, run_id, attempt, aapt):
     modern = tuple(map(int, version.split('-')[0].split('.')[:2])) >= (1, 3)
     if modern:
         baselines.append(('12', ('legacy12', 'current12')))
+    if v2:
+        baselines.append(('13', ('legacy13', 'current13')))
     for baseline, stages in baselines:
         for variant in ('debug', 'release'):
             name = f'upgrade{baseline}-{variant}'
@@ -233,7 +293,7 @@ def create(root, destination, sha, run_id, attempt, aapt):
             snapshots[artifact] = resolved
     files = [{'path': p.relative_to(destination).as_posix(), 'sha256': digest(p)}
              for p in sorted(destination.rglob('*')) if p.is_file()]
-    manifest = {'schemaVersion': 3 if modern else 2, 'sha': sha, 'runId': str(run_id), 'runAttempt': str(attempt),
+    manifest = {'schemaVersion': 4 if v2 else 3 if modern else 2, 'sha': sha, 'runId': str(run_id), 'runAttempt': str(attempt),
                 'event': os.environ.get('GITHUB_EVENT_NAME', 'local'),
                 'prHead': os.environ.get('PR_HEAD_SHA', ''), 'version': os.environ['RELEASE_VERSION'],
                 'toolchain': {'jdk': '17', 'gradle': '8.14.3', 'compileSdk': 36},

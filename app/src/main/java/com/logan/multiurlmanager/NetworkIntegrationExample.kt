@@ -1,10 +1,9 @@
 package com.logan.multiurlmanager
 
-import com.logan.multiurlmanager.library.BaseUrlManager
-import com.logan.multiurlmanager.library.UrlChangeListener
+import com.logan.multiurlmanager.library.MultiUrlManager
 import com.logan.multiurlmanager.okhttp.RouteContext
 import com.logan.multiurlmanager.okhttp.RouteKey
-import com.logan.multiurlmanager.okhttp.UrlRoutingInterceptor
+import com.logan.multiurlmanager.okhttp.UrlRouter
 import okhttp3.OkHttpClient
 import okhttp3.ResponseBody
 import retrofit2.Call
@@ -19,7 +18,7 @@ import java.net.URI
  * 无额外网络依赖的接入样例。使用方用 ApiService 的位置创建自己的 Retrofit Service。
  * 在途请求继续使用旧实例；token、cookie 和业务缓存由宿主按环境自行处理。
  */
-class NetworkIntegrationExample(private val manager: BaseUrlManager) : Closeable {
+class NetworkIntegrationExample(private val manager: MultiUrlManager) : Closeable {
     data class ApiService(val baseUrl: URI) {
         fun endpoint(relativePath: String): URI {
             val relative = URI(relativePath)
@@ -29,28 +28,16 @@ class NetworkIntegrationExample(private val manager: BaseUrlManager) : Closeable
     }
 
     @Volatile
-    private var services = createServices()
-    private val listener = UrlChangeListener { _, _ ->
-        val current = manager.snapshot()
+    private var services = manager.activeUrls().mapValues { ApiService(URI(it.value)) }
+    private val subscription = manager.subscribe { state ->
         val previous = services
-        services = current.effectiveUrls().mapValues { (key, value) ->
+        services = state.urls.mapValues { (key, value) ->
             previous[key]?.takeIf { it.baseUrl.toString() == value } ?: ApiService(URI(value))
         }
     }
 
-    init {
-        manager.addListener(listener)
-        // 注册后再读取一次，覆盖构造服务到注册监听之间可能发生的配置变更。
-        services = createServices()
-    }
-
     fun service(key: String): ApiService? = services[key]
-
-    private fun createServices() = manager.snapshot().effectiveUrls().mapValues { ApiService(URI(it.value)) }
-
-    override fun close() {
-        manager.removeListener(listener)
-    }
+    override fun close() = subscription.close()
 }
 
 /**
@@ -58,12 +45,10 @@ class NetworkIntegrationExample(private val manager: BaseUrlManager) : Closeable
  * 宿主按 RouteContext.environmentId 查询凭据；CookieJar、401 刷新和业务缓存仍由宿主管理。
  */
 class RoutingNetworkExample(
-    manager: BaseUrlManager,
+    manager: MultiUrlManager,
     tokenFor: (RouteContext) -> String?
 ) : Closeable {
-    private val source = "https://bootstrap.example/api/"
     private val client = OkHttpClient.Builder()
-        .addInterceptor(UrlRoutingInterceptor(manager, mapOf("order" to source, "login" to source)))
         .addInterceptor { chain ->
             val context = checkNotNull(chain.request().tag(RouteContext::class.java))
             val request = chain.request().newBuilder()
@@ -71,12 +56,15 @@ class RoutingNetworkExample(
             chain.proceed(request.build())
         }
         .build()
-    private val service = Retrofit.Builder().baseUrl(source).client(client).build().create(Service::class.java)
+    private val router = UrlRouter.create(manager, client)
+    private val orders = Retrofit.Builder().baseUrl(router.baseUrl)
+        .callFactory(router.bind("order")).build().create(Orders::class.java)
+    private val mixed = Retrofit.Builder().baseUrl(router.baseUrl)
+        .callFactory(router.tagged()).build().create(Mixed::class.java)
 
-    // 同一 Service 可重复使用；实际选址发生在执行请求时。
-    fun order(id: String): Call<ResponseBody> = service.order(id, RouteKey("order"))
-
-    fun login(): Call<ResponseBody> = service.login(RouteKey("login"))
+    fun order(id: String) = orders.order(id)
+    fun login() = mixed.login(RouteKey("login"))
+    fun nativeOrder() = router.newCall(router.request("order", "orders").build())
 
     override fun close() {
         client.dispatcher.cancelAll()
@@ -84,9 +72,14 @@ class RoutingNetworkExample(
         client.connectionPool.evictAll()
     }
 
-    interface Service {
+    interface Orders {
         @GET("orders/{id}")
-        fun order(@Path("id") id: String, @Tag route: RouteKey): Call<ResponseBody>
+        fun order(@Path("id") id: String): Call<ResponseBody>
+    }
+
+    interface Mixed {
+        @GET("orders")
+        fun orders(@Tag route: RouteKey): Call<ResponseBody>
 
         @GET("session")
         fun login(@Tag route: RouteKey): Call<ResponseBody>

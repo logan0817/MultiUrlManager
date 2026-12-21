@@ -1,6 +1,10 @@
 package com.logan.multiurlmanager.consumer
 
 import android.app.Activity
+import com.logan.multiurlmanager.library.MultiUrlManager
+import com.logan.multiurlmanager.library.UpdateResult
+import com.logan.multiurlmanager.okhttp.UrlRouter
+import kotlinx.coroutines.runBlocking
 import android.os.Bundle
 import com.logan.multiurlmanager.library.BaseUrlManager
 import com.logan.multiurlmanager.library.UrlEnvironment
@@ -24,6 +28,19 @@ class ConsumerActivity : Activity() {
             .setEnvironments(listOf(UrlEnvironment("release", "Release", listOf(BaseUrl("api", "https://example.com/", true)))))
             .build()
     }
+    fun newApi(): Boolean = runBlocking {
+        val urls = MultiUrlManager.install(application, allowSwitching = true) {
+            defaultEnvironment("release")
+            environment("release", "Release") { service("api", "https://example.com/") }
+        }.awaitReady()
+        val selected = urls.requireUrl("api")
+        val update = urls.edit { select("api", selected) }
+        val router = UrlRouter.create(urls, OkHttpClient())
+        update is UpdateResult.Success && !update.changed &&
+            router.preview("api", "orders").url.toString() == selected + "orders" &&
+            JavaConfigurationExchange.verifyBinding(urls, router)
+    }
+
     fun routeIntegration(): Boolean {
         val manager = checkNotNull(BaseUrlManager.instance)
         val snapshot = manager.snapshot()

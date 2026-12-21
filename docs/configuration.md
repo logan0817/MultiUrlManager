@@ -1,5 +1,7 @@
 # 配置
 
+> 本文保留 1.x 的用法和记录。使用 2.0 请看[2.0 基础配置](../README.md#2-放入配置文件)或[迁移指南](migration-2.0.md)。
+
 `environmentId` 是环境的稳定标识，`configKey` 是业务键。一个环境包含每个业务键的多个候选地址；同一键最多选择一个。不同环境的选择与自定义候选独立保存。
 
 ## JSON
@@ -66,7 +68,7 @@ BaseUrlManager.builder(context)
 - 批量数据中同键、同标准化 URL 的重复项与同组多选会拒绝保存；单条添加相同候选更新备注并保留已有选择，显式选择会取消同组其他选择。
 - 未选中的可选键查询返回 null。普通模式下，只有调用方显式传入 fallback 才使用它，fallback 不写入存储；固定模式缺少选中地址时禁止 fallback，不能引入包内定义之外的地址。
 
-有效映射使用当前环境选中候选；普通模式的单键查询没有选择时，仅使用调用方显式提供的 fallback。初始化合并默认更新时保留用户覆盖与显式删除/清空，未修改的组跟随默认更新。默认值升级、覆盖合并、旧数据归属与恢复行为见 [迁移说明](migration-1.1.md)。完整的当前示例见 [应用配置](../app/src/main/assets/base_urls_config.json)。
+有效映射使用当前环境选中候选；普通模式的单键查询没有选择时，仅使用调用方显式提供的 fallback。初始化合并默认更新时保留用户覆盖与显式删除/清空，未修改的组跟随默认更新。默认值升级、覆盖合并、旧数据归属与恢复行为见 [迁移说明](migration-1.1.md)。完整的当前示例见 [应用配置](../app/src/debug/assets/base_urls_config.json)。
 
 ## 跟着 Demo 理解环境与业务
 
@@ -95,14 +97,12 @@ Demo 的地址和首次默认环境由固定 JSON 提供，不在代码中硬编
 
 | 构建 | 生效的源码配置文件 | APK 内文件 | 无已存数据时的默认值 | 包内环境 |
 | --- | --- | --- | --- | --- |
-| Debug | `app/src/main/assets/base_urls_config.json` | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: dev` | 开发、测试、生产 |
-| Release | `app/src/release/assets/base_urls_config.json` 覆盖 main 同名文件 | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: production` | 仅生产 |
+| Debug | `app/src/debug/assets/base_urls_config.json` | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: dev` | 开发、测试、生产 |
+| Release | `app/src/release/assets/base_urls_config.json` | `assets/base_urls_config.json` | 文件中的 `defaultEnvironment: production` | 仅生产 |
 
 `bash ./gradlew :app:assembleRelease` 生成 Release APK。打包时按 Android 构建源集优先级选择同名 asset，整个 JSON 文件被替换，不会把两份 environments 拼接。签名不会决定配置来源。库 AAR 不包含宿主业务地址，也无法根据库自身的 Release 变体决定宿主环境。
 
-生产案例使用 example.com 保留域名，不是真实线上服务。接入业务项目时编辑宿主 Release JSON 中的生产 URL，无需在 Kotlin 中逐条配置地址。核心库普通模式继续兼容旧 `debug_defaults` / `release_defaults` 固定数组格式：未显式指定键时回退 `release_defaults`。普通模式下若希望 Debug 自动使用另一套固定数据，可在 `src/debug/assets` 放同名文件，并将希望生效的地址放入 `release_defaults`；这个兼容键名不再代表实际构建类型。新项目推荐用带 `defaultEnvironment` 的新格式。不要把该字段直接加进无 schemaVersion 的旧数组格式。
-
-当前 Release Demo 固定选择 `production`。若将它的 JSON 换成仅含旧数组键的配置，必须同步把 `App.kt` 的固定 id 改为实际存在的键（例如 `setFixedEnvironment("release_defaults")`）；若宿主需要继续使用设备保存的选择，则移除固定模式调用，采用普通模式。仅修改 JSON 默认环境不能覆盖固定策略，缺少指定固定 id 会导致初始化失败。
+2.0 Demo 在 [构建检查](../scripts/ci/check-release-apk.py) 中独立核对所有生产地址，使用 `example.com` 示例域名。接入时按[首页正式包示例](../README.md#正式包固定生产环境)选择 Release JSON 或 Kotlin 配置。下文仅说明 1.x 兼容行为。
 
 **普通模式下，Release 打包只决定包内默认配置，不会清空设备数据。** 覆盖安装同 applicationId 的 Release 包时，新版快照或旧版迁移数据仍优先，原来选中的 dev/test/legacy 可以继续保留，已存环境也不会因从包内移除而被删除。只有无已存数据的首次初始化才默认 production。1.2.0 Demo 额外使用下面的固定模式，示范宿主显式约束；1.1.0 没有此能力。
 
@@ -118,4 +118,4 @@ BaseUrlManager.builder(context)
 
 `isReadOnly` 为 true。当前查询、快照和默认值访问均受约束；未知业务返回 null，缺键时传 fallback 会报错，不能借此引入定义外地址。`save` 对相同快照返回 `Success(changed=false)`，实际修改返回既有 `VALIDATION`；旧写入 API 对实际修改抛出异常。`refreshData()` 在此模式为空操作，不启用磁盘配置。监听不会因只读空操作产生通知。
 
-同一进程初始化一次；相同定义、展示名和模式可复用实例，改变模式或固定 id 会明确失败。固定策略由宿主在初始化时决定，不接受外部 Intent 切换。Demo Release 通过自身 `BuildConfig.FIXED_PRODUCTION` 选择此模式，Debug 仍使用普通模式。包内测试地址裁剪仍使用 source set 与产物检查；运行策略不保证其他源码或第三方组件中没有测试地址。
+同一进程初始化一次；相同定义、展示名和模式可复用实例，改变模式或固定 id 会明确失败。固定策略由宿主在初始化时决定，不接受外部 Intent 切换。2.0 Demo Release 通过 `BuildConfig.ALLOW_SWITCHING = false` 锁定生产配置，Debug 仍使用普通模式。包内测试地址裁剪仍使用 source set 与产物检查；运行策略不保证其他源码或第三方组件中没有测试地址。

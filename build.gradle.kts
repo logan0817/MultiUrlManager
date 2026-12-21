@@ -13,7 +13,8 @@ tasks.register("verifyCentralDeploymentName") {
     group = "verification"
     description = "离线核对实际 publication 坐标和 Central 项目批次名；不签名、不上传。"
     doLast {
-        val expected = mapOf(":library-android" to "multiurlmanager", ":library-okhttp" to "multiurlmanager-okhttp")
+        val expected = mapOf(":library-android" to "multiurlmanager", ":library-okhttp" to "multiurlmanager-okhttp",
+            ":library-ui" to "multiurlmanager-ui")
         expected.forEach { (module, artifact) ->
             val publications = project(module).extensions.getByType<PublishingExtension>()
                 .publications.withType<MavenPublication>().toList()

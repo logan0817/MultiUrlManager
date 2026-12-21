@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "defaultEnvironment": "production",
+  "environments": [{
+    "id": "production",
+    "name": "Production",
+    "requiredKeys": ["order", "login"],
+    "urls": [
+      {"configKey": "order", "url": "https://order.example.com/", "select": true}
+    ]
+  }]
+}

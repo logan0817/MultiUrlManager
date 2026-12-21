@@ -13,6 +13,8 @@ import com.logan.multiurlmanager.library.internal.UrlRules
 import com.logan.multiurlmanager.library.utils.BaseUrlConfigLoader
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * 单进程配置入口。查询返回副本，写入先持久化再发布内存状态。
@@ -24,7 +26,7 @@ class BaseUrlManager internal constructor(
     initial: UrlSnapshot,
     private val store: StateStore,
     private val dispatch: ((() -> Unit) -> Unit) = { task -> Handler(Looper.getMainLooper()).post { task() } }
-) : IBaseUrlManager {
+) : IBaseUrlManager, UrlResolver {
     private val defaults = defaults.map {
         it.copy(urls = it.urls.map { url -> url.copy() }, requiredKeys = it.requiredKeys.toSet())
     }
@@ -32,8 +34,39 @@ class BaseUrlManager internal constructor(
     @Volatile
     private var storageUncertain = false
 
-    @Volatile
-    private var state = copy(initial)
+    // 兼容 API 的可变快照与 2.0 的只读视图必须来自同一版本。提交时一次构建，
+    // 查询路径只读取 published，不按请求复制所有环境，也不对外暴露内部 BaseUrl。
+    private class Published(val state: UrlSnapshot) {
+        val view = ConfigurationSnapshot(state)
+    }
+
+    @Volatile private var published = Published(copy(initial))
+    private val state get() = published.state
+    private val configurations = MutableStateFlow(published.view)
+    private val active = MutableStateFlow(ActiveState(state.environmentId, published.view.routing.targets))
+    internal val configurationState = configurations.asStateFlow()
+    internal val activeState = active.asStateFlow()
+    internal val uncertain get() = storageUncertain
+    internal var policy = UrlPolicy()
+        private set
+
+    fun configuration() = published.view
+
+    override fun routingTable() = published.view.routing
+
+    internal fun defaultsSnapshot(revision: Long) =
+        copy(UrlSnapshot(revision, defaultId ?: defaults.first().id, defaults))
+
+    // 仅在写盘成功或完整重载后调用。两个流分别通知，不能靠拼接它们重建同一版本。
+    // 包括备注在内的全量变更发给管理页，网络订阅只关心环境和有效地址。
+    private fun publish(next: Published) {
+        published = next
+        configurations.value = next.view
+        val table = next.view.routing
+        if (active.value.environmentId != table.environmentId || active.value.urls != table.targets) {
+            active.value = ActiveState(table.environmentId, table.targets)
+        }
+    }
 
     private val listeners = CopyOnWriteArraySet<UrlChangeListener>()
     private var defaultId: String? = null
@@ -59,6 +92,14 @@ class BaseUrlManager internal constructor(
     /** 返回隔离副本；revision 必须随草稿保留，保存时用于检测并发编辑。 */
     fun snapshot(): UrlSnapshot = copy(state)
 
+    fun beginEdit() = UrlEditor(this, snapshot())
+
+    /**
+     * 供管理页从已有草稿继续编辑。保留原 revision，确保重建页面不会绕过并发冲突检查。
+     * 输入应来自同一管理器的快照或草稿。外部文件应经过 [previewImport] 校验。
+     */
+    fun beginEdit(base: UrlSnapshot) = UrlEditor(this, copy(base))
+
     /** 可供页面重新添加候选的业务声明；导入文件不能自行扩展此集合。 */
     fun knownBusinessKeys(): Set<String> {
         val current = state
@@ -75,6 +116,7 @@ class BaseUrlManager internal constructor(
         if (isReadOnly) return ImportInspectionResult.Failure(ImportFailureReason.READ_ONLY, "Fixed environment is read-only")
         return try {
             val environments = ConfigurationTransferCodec.parse(json, knownBusinessKeys())
+            policy.validate(environments)
             ImportInspectionResult.Success(environments.map { ImportEnvironmentInfo(it.id, it.name, it.urls.size) })
         } catch (error: ImportException) {
             ImportInspectionResult.Failure(error.reason, error.message.orEmpty())
@@ -114,6 +156,7 @@ class BaseUrlManager internal constructor(
                 require(declaration == null || environment.requiredKeys == declaration.requiredKeys) { "Required key declarations cannot be changed" }
             }
             val imported = ConfigurationTransferCodec.parse(json, knownKeys)
+            policy.validate(imported)
             require((defaults + state.environments).none { declaration ->
                 declaration.id in environmentIds && base.environments.none { it.id == declaration.id }
             }) { "Existing import environment is missing from draft" }
@@ -176,6 +219,7 @@ class BaseUrlManager internal constructor(
             candidate.copy(environments = candidate.environments.map {
                 UrlRules.validate(it, checkRequired = it.id == candidate.environmentId)
             }).also {
+                policy.validate(it.environments)
                 require(it.environments.any { env -> env.id == it.environmentId }) { "Unknown environment" }
             }
         } catch (e: Exception) {
@@ -194,7 +238,10 @@ class BaseUrlManager internal constructor(
         }
         val previous = state
         if (validated == previous) return SaveResult.Success(snapshot(), false)
+        if (previous.revision == Long.MAX_VALUE) return SaveResult.Failure(SaveResult.Reason.VALIDATION, "Revision exhausted")
         val next = copy(validated.copy(revision = previous.revision + 1))
+        // 在写盘前完成只读视图构建。这里若失败，磁盘和读者仍共同指向旧版本。
+        val prepared = Published(next)
         try {
             store.write(next)
         } catch (_: Exception) {
@@ -205,7 +252,7 @@ class BaseUrlManager internal constructor(
                 "Unable to persist configuration; reload before retrying"
             )
         }
-        state = next
+        publish(prepared)
         notifyChanged(previous, next)
         return SaveResult.Success(snapshot(), true)
     }
@@ -233,7 +280,9 @@ class BaseUrlManager internal constructor(
         }
     }
 
-    internal fun reloadAsync(callback: (Result<UrlSnapshot>) -> Unit) {
+    internal fun reloadAsync(callback: (Result<UrlSnapshot>) -> Unit) = reloadForEditor(callback)
+
+    fun reloadForEditor(callback: (Result<UrlSnapshot>) -> Unit) {
         executor.execute {
             val result = runCatching {
                 refreshData()
@@ -308,7 +357,7 @@ class BaseUrlManager internal constructor(
             throw error
         }
         val previous = state
-        state = copy(loaded)
+        publish(Published(copy(loaded)))
         storageUncertain = false
         notifyChanged(previous, state)
     }
@@ -335,6 +384,9 @@ class BaseUrlManager internal constructor(
 
         /** 默认来源依次为显式环境、Provider、assets；默认环境优先级为 Builder、JSON、旧 release_defaults。 */
         class Builder(private val context: Context) {
+            internal var policy = UrlPolicy()
+            internal var strictProduction = false
+            internal var fixedTargets: Map<String, String>? = null
             private var provider: (() -> List<BaseUrl>)? = null
             private var environments: List<UrlEnvironment>? = null
             private var environmentId: String? = null
@@ -378,12 +430,19 @@ class BaseUrlManager internal constructor(
                     "Invalid environments"
                 }
                 require(definitions.any { it.id == defaultId }) { "Unknown default environment" }
+                // 在复用旧实例、创建固定实例及任何设备存储访问之前完成检查。
+                // 不能先发布 Ready 再由业务层核对，否则早到的请求可能已经拿到错误目标。
+                if (strictProduction || fixedTargets != null) {
+                    val declared = if (fileConfig != null) fileConfig.defaultEnvironment else environmentId ?: defaultId
+                    validateFixedTargets(requireNotNull(fixedEnvironmentId), declared, definitions, fixedTargets)
+                }
                 val names = businessNames ?: fileConfig?.businessNames.orEmpty()
                 val knownKeys = definitions.flatMap { env -> env.urls.map { it.configKey } + env.requiredKeys }.toSet()
                 require(names.keys.all { it in knownKeys }) { "Business name references an unknown key" }
+                policy.validate(if (fixedEnvironmentId == null) definitions else definitions.filter { it.id == defaultId })
                 instance?.let { existing ->
                     require(sameDefinitions(existing.defaults, definitions) && existing.defaultId == defaultId &&
-                        existing.fixedEnvironmentId == fixedEnvironmentId && existing.businessNames == names) {
+                        existing.fixedEnvironmentId == fixedEnvironmentId && existing.businessNames == names && existing.policy == policy) {
                         "BaseUrlManager already initialized with different configuration"
                     }
                     return@synchronized existing
@@ -400,16 +459,18 @@ class BaseUrlManager internal constructor(
                         it.defaultId = defaultId
                         it.fixedEnvironmentId = fixedEnvironmentId
                         it.businessNames = names.toMap()
+                        it.policy = policy
                         instance = it
                     }
                 }
-                val store = FileStateStore(context, definitions)
+                val store = FileStateStore(context, definitions, policy)
                 // 已存配置和迁移优先；构建变体只决定首次安装默认值，不强制覆盖用户选择。
                 val persisted = store.read() ?: store.migrate(definitions)
                 val initial = persisted ?: UrlSnapshot(0, defaultId, definitions).also(store::write)
                 BaseUrlManager(definitions, initial, store).also {
                     it.defaultId = defaultId
                     it.businessNames = names.toMap()
+                    it.policy = policy
                     instance = it
                 }
             }

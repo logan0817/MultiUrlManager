@@ -20,3 +20,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "release-consumer"
 include(":app")
+include(":production")

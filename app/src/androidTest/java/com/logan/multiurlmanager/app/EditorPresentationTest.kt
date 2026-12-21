@@ -44,7 +44,7 @@ import com.logan.multiurlmanager.library.R as LibraryR
 @RunWith(AndroidJUnit4::class)
 class EditorPresentationTest {
     private lateinit var original: UrlSnapshot
-    private val manager get() = requireNotNull(BaseUrlManager.instance)
+    private val manager get() = installedManager()
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
 
     @Before fun prepare() {
@@ -59,6 +59,23 @@ class EditorPresentationTest {
     @After fun restore() {
         if (::original.isInitialized) {
             assertTrue(manager.save(original.copy(revision = manager.snapshot().revision)) is SaveResult.Success)
+        }
+    }
+
+    @Test fun searchFiltersWithoutEditingAndClearingRestoresAllServices() {
+        val before = manager.snapshot()
+        ActivityScenario.launch(BaseUrlManagerActivity::class.java).use { scenario ->
+            waitForWindow()
+            onView(withId(LibraryR.id.serviceSearch)).perform(replaceText("BACKUP"), closeSoftKeyboard())
+            scenario.onActivity { activity ->
+                val adapter = activity.findViewById<RecyclerView>(LibraryR.id.recyclerView).adapter as BaseUrlAdapter
+                assertEquals(listOf("https://order-backup.dev.example.com/"), adapter.listData.mapNotNull { it.baseUrl?.url })
+            }
+            onView(withId(LibraryR.id.serviceSearch)).perform(replaceText("no-matching-url"), closeSoftKeyboard())
+            onView(withText(LibraryR.string.base_url_empty_search)).check(matches(isDisplayed()))
+            onView(withId(LibraryR.id.serviceSearch)).perform(replaceText(""), closeSoftKeyboard())
+            onView(withText("https://order.dev.example.com/")).check(matches(isDisplayed()))
+            assertEquals(before, manager.snapshot())
         }
     }
 

@@ -60,13 +60,16 @@ jobs:
         run: >-
           bash ./gradlew --stacktrace
           :app:testDebugUnitTest :library-android:testDebugUnitTest :library-okhttp:testDebugUnitTest
-          :app:lintDebug :library-android:lintDebug :library-okhttp:lintDebug
+          :app:lintDebug :library-android:lintDebug :library-okhttp:lintDebug :library-ui:lintDebug
           :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest
-          :library-android:assembleDebugAndroidTest :library-okhttp:assembleDebugAndroidTest
+          :library-android:assembleDebugAndroidTest :library-okhttp:assembleDebugAndroidTest :library-ui:assembleDebugAndroidTest
           :library-android:publishReleasePublicationToCiRepository
           :library-okhttp:publishReleasePublicationToCiRepository
+          :library-ui:publishReleasePublicationToCiRepository
           verifyCentralDeploymentName
-      - name: 核验已发布 1.0.6、1.1.0 和 1.2.0 双制品公开 ABI
+      - name: 检查 Demo Release 配置与清单
+        run: python3 scripts/ci/check-release-apk.py
+      - name: 核验 1.0.6 至 1.3.1 历史基线及 2.0 三制品公开 ABI
         run: python3 scripts/ci/check-api.py
       - name: 1.1.0 与 1.2.0 二进制及当前源码消费验证
         run: |
@@ -77,12 +80,13 @@ jobs:
         run: >-
           bash ./gradlew -p fixtures/consumer --stacktrace
           :app:assembleDebug :app:assembleMinified :app:assembleMinifiedAndroidTest
+          :production:assembleMinified :production:assembleInvalid
       - name: 构建真实旧库与新版覆盖升级夹具
         run: |
-          bash ./gradlew -p fixtures/upgrade -PupgradeStage=legacy :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest :app11:assembleDebug :app11:assembleRelease :app11:assembleDebugAndroidTest :app12:assembleDebug :app12:assembleRelease :app12:assembleDebugAndroidTest
-          bash ./gradlew -p fixtures/upgrade -PupgradeStage=legacy -PupgradeVariant=release :app:assembleReleaseAndroidTest :app11:assembleReleaseAndroidTest :app12:assembleReleaseAndroidTest
-          bash ./gradlew -p fixtures/upgrade :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest :app11:assembleDebug :app11:assembleRelease :app11:assembleDebugAndroidTest :app12:assembleDebug :app12:assembleRelease :app12:assembleDebugAndroidTest
-          bash ./gradlew -p fixtures/upgrade -PupgradeVariant=release :app:assembleReleaseAndroidTest :app11:assembleReleaseAndroidTest :app12:assembleReleaseAndroidTest
+          bash ./gradlew -p fixtures/upgrade -PupgradeStage=legacy :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest :app11:assembleDebug :app11:assembleRelease :app11:assembleDebugAndroidTest :app12:assembleDebug :app12:assembleRelease :app12:assembleDebugAndroidTest :app13:assembleDebug :app13:assembleRelease :app13:assembleDebugAndroidTest
+          bash ./gradlew -p fixtures/upgrade -PupgradeStage=legacy -PupgradeVariant=release :app:assembleReleaseAndroidTest :app11:assembleReleaseAndroidTest :app12:assembleReleaseAndroidTest :app13:assembleReleaseAndroidTest
+          bash ./gradlew -p fixtures/upgrade :app:assembleDebug :app:assembleRelease :app:assembleDebugAndroidTest :app11:assembleDebug :app11:assembleRelease :app11:assembleDebugAndroidTest :app12:assembleDebug :app12:assembleRelease :app12:assembleDebugAndroidTest :app13:assembleDebug :app13:assembleRelease :app13:assembleDebugAndroidTest
+          bash ./gradlew -p fixtures/upgrade -PupgradeVariant=release :app:assembleReleaseAndroidTest :app11:assembleReleaseAndroidTest :app12:assembleReleaseAndroidTest :app13:assembleReleaseAndroidTest
       - name: 生成同轮产物清单
         env:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -105,6 +109,7 @@ jobs:
             app/build/reports
             library-android/build/reports
             library-okhttp/build/reports
+            library-ui/build/reports
             fixtures/consumer/app/build/reports
           retention-days: 14
 

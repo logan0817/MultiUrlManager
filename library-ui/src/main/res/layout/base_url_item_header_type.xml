@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/base_url_page_margin"
+    android:layout_marginEnd="@dimen/base_url_page_margin"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:background="?attr/base_url_item_header_key_bg_color"
+    android:foreground="?android:attr/selectableItemBackground">
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:paddingEnd="8dp"
+        android:paddingStart="0dp"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/tvKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/base_url_item_header_key_text_color"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/tvGroupSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/base_url_item_url_remark_text_color"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textSize="13sp" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/requiredService"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/base_url_required"
+        android:textSize="12sp"
+        android:textColor="?attr/base_url_item_url_remark_text_color" />
+    <ImageButton
+        android:id="@+id/serviceActions"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/base_url_add"
+        android:src="@drawable/base_url_add" />
+</LinearLayout>

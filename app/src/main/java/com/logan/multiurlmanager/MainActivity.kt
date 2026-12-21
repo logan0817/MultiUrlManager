@@ -14,15 +14,16 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.logan.multiurlmanager.databinding.ActivityMainBinding
 import com.logan.multiurlmanager.databinding.SampleUrlCardBinding
-import com.logan.multiurlmanager.library.BaseUrlManager
-import com.logan.multiurlmanager.library.BaseUrlManagerContract
-import com.logan.multiurlmanager.library.UrlChangeListener
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.logan.multiurlmanager.library.ConfigurationSnapshot
+import com.logan.multiurlmanager.library.MultiUrlManager
+import com.logan.multiurlmanager.library.UrlException
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    private val listener = UrlChangeListener { _, _ -> renderConfiguration() }
-    private val settings = registerForActivityResult(BaseUrlManagerContract()) { renderConfiguration() }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -38,7 +39,21 @@ class MainActivity : AppCompatActivity() {
         }
         ViewCompat.requestApplyInsets(binding.root)
         setSupportActionBar(binding.toolbar)
-        binding.btnSettings.setOnClickListener { settings.launch(null) }
+        binding.btnSettings.isEnabled = false
+        binding.tvConfigInfo.setText(R.string.configuration_loading)
+        bindEnvironmentEntry(binding.btnSettings)
+        lifecycleScope.launch {
+            val manager = try {
+                MultiUrlManager.get().awaitReady()
+            } catch (_: UrlException) {
+                binding.tvConfigInfo.setText(R.string.configuration_initialization_failed)
+                binding.tvEnvironmentSummary.visibility = View.GONE
+                return@launch
+            }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                manager.configurationState.collect(::renderConfiguration)
+            }
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -62,30 +77,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        BaseUrlManager.instance?.addListener(listener)
-        renderConfiguration()
-    }
-
-    override fun onStop() {
-        BaseUrlManager.instance?.removeListener(listener)
-        super.onStop()
-    }
-
-    private fun renderConfiguration() {
+    private fun renderConfiguration(snapshot: ConfigurationSnapshot) {
         binding.urlCards.removeAllViews()
-        val snapshot = BaseUrlManager.instance?.snapshot()
-        if (snapshot == null) {
-            binding.tvConfigInfo.setText(R.string.configuration_initialization_failed)
-            binding.tvEnvironmentSummary.visibility = View.GONE
-            binding.btnSettings.isEnabled = false
-            return
-        }
-        binding.btnSettings.isEnabled = true
+        binding.btnSettings.isEnabled = BuildConfig.ALLOW_SWITCHING
         binding.tvEnvironmentSummary.visibility = View.VISIBLE
-        val environment = snapshot.environments.first { it.id == snapshot.environmentId }
-        val effective = snapshot.effectiveUrls()
+        val environment = snapshot.current
+        val effective = snapshot.routing.targets
         binding.tvConfigInfo.text = getString(R.string.current_environment, environment.name)
         binding.tvEnvironmentSummary.text = resources.getQuantityString(
             R.plurals.home_environment_summary,
@@ -93,10 +90,10 @@ class MainActivity : AppCompatActivity() {
             environment.id,
             effective.size
         )
-        val businessKeys = (environment.urls.map { it.configKey } + environment.requiredKeys).distinct().sorted()
+        val businessKeys = environment.services.keys.sorted()
         businessKeys.forEach { key ->
             val card = SampleUrlCardBinding.inflate(layoutInflater, binding.urlCards, false)
-            val selected = environment.urls.firstOrNull { it.configKey == key && it.select }
+            val selected = environment.services.getValue(key).candidates.firstOrNull { it.url == effective[key] }
             card.tvBusinessKey.text = when (key) {
                 "order" -> getString(R.string.home_order_service)
                 "login" -> getString(R.string.home_login_service)

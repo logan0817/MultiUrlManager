@@ -1,27 +1,31 @@
-# 文档索引
+# MultiUrlManager 文档
 
-当前稳定版 **1.3.1** 已发布到 Maven Central，提供核心 `multiurlmanager` 和可选网络制品 `multiurlmanager-okhttp`。第一次接入从 [README 快速接入](../README.md#快速接入)开始，按步骤完成配置、初始化、打开页面和切换验证；英文入口见 [English README](../README_EN.md)。
+[2.0 快速接入](../README.md#快速接入) · [Demo](../README.md#demo) · Maven Central **1.3.1** 见[稳定版指南](stable-1.3.1.md#快速接入)或 [English](stable-1.3.1-en.md)。
 
-1.3.1 改善深色样式与选中态，支持[自定义选中底色和边框](ui-and-network.md#自定义主题)。
+## 基础接入 · 2.0.0 发布候选
 
-1.3.0 新增 [JSON 文件交换](configuration-transfer.md)，支持导出、导入预览、合并与选定环境替换；开发与验收过程见[版本计划](plans/v1.3.0-implementation-plan.md)。
+[首页教程](../README.md#快速接入)包含 Debug 与 Release 配置、初始化、[常用 API](../README.md#常用-api)、[管理页](../README.md#调试管理页)和 [Retrofit](../README.md#retrofit-接入)。仅需固定生产地址时，按[正式包配置](../README.md#正式包固定生产环境)接入核心即可。
 
-## 接入与使用
+## 进阶 · 按任务查找
 
-| 你想做什么 | 阅读入口 |
+| 任务 | 阅读入口 |
 | --- | --- |
-| 在自己的 App 中跑通第一个示例 | [README 快速接入](../README.md#快速接入) |
-| 了解 JSON、业务展示名、默认环境和代码配置 | [配置](configuration.md) |
-| 让 Retrofit / OkHttp 请求随保存的地址切换 | [可选网络路由](network-routing.md)；手动更新网络对象见[页面与网络](ui-and-network.md#网络对象何时更新) |
-| 让正式包只使用生产环境 | [固定环境模式](configuration.md#固定环境模式120)与[源码集打包](configuration.md#debug--release-打包使用哪份配置) |
-| 在代码中查询、修改、保存或监听 | [API](api.md)，包含线程约定与 Java 调用 |
-| 理解页面草稿、变更摘要、返回结果与主题 | [页面与网络](ui-and-network.md) |
-| 从旧版本升级，了解已有数据会怎样 | [迁移](migration-1.1.md)；该文重点覆盖 1.0.x 到 1.1+ 的数据变化 |
-| 排查初始化、地址未生效、保存或构建问题 | [常见问题](../TROUBLESHOOTING.md) |
+| 用代码切换、处理失败 | [切换环境](advanced.md#用代码切换) · [常见问题](../TROUBLESHOOTING.md) |
+| 在同一环境配置订单、登录和备用地址 | [多业务 JSON](advanced.md#增加第二个业务) · [选择、添加和恢复](advanced.md#选择添加和恢复) |
+| 修改前给用户看差异 | [批量操作](advanced.md#一次保存多项修改) · [先预览再提交](migration-2.0.md#调用迁移) |
+| 自动刷新页面 | [监听变化](advanced.md#监听变化) · [接收保存结果](editor.md#需要在保存后刷新自己的页面) |
+| 接入混合业务或原生网络 | [Retrofit Tag](routing.md#只有混合业务才需要-tag) · [原生 OkHttp](routing.md#原生-okhttp) |
+| 导入或导出团队地址 | [文件交换与冲突规则](configuration-transfer.md) |
+| 只允许正式包访问生产地址 | [固定环境和打包范围](../README.md#正式包固定生产环境) |
+| 使用代码定义环境、限制域名、从 Java 调用 | [代码定义](migration-2.0.md#代码定义) · [Java 回调](migration-2.0.md#java) |
+| 从 1.x 升级并保留设备上的选择 | [迁移对照表](migration-2.0.md) |
 
-## 参与开发与维护
+## 维护框架
 
-- [开发](development.md)：工具链、本地测试、真实 AAR / R8 消费验证。
-- [CI 与发布](ci-and-release.md)：检查门槛、产物身份、发布与失败恢复；[1.3.1 发布记录](ci-and-release.md#131-上传与正式发布记录)包含 CI、公开制品与签名核验结果。
-- [贡献要求](../CONTRIBUTING.md)与[更新记录](../CHANGELOG.md)：提交变更前的要求，以及各版本实际变化。
-- [1.2.0 实现方案](plans/v1.2.0-implementation-plan.md)与[1.1.0 历史方案](plans/v1.1.0-implementation-plan.md)：设计范围与验收记录；接入时以当前配置和 API 文档为准。
+[模块和验证命令](maintaining.md) · [架构与验收记录](plans/v2.0.0-implementation-plan.md) · [贡献指南](../CONTRIBUTING.md) · [更新记录](../CHANGELOG.md) · [CI 验收与发布流程](ci-and-release.md)
+
+## 1.x 参考资料
+
+以下文档沿用历史接口。特别注意 1.x 的核心库包含页面，2.0 需要另加 UI 模块。
+
+[配置格式](configuration.md) · [API 和线程约定](api.md) · [页面与主题](ui-and-network.md) · [旧版网络拦截器](network-routing.md) · [从 1.0.x 迁移](migration-1.1.md)

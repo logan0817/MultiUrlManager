@@ -17,15 +17,16 @@ android {
 
     defaultConfig {
         minSdk = libs.versions.min.sdk.version.get().toInt()
-        namespace = "com.logan.multiurlmanager.library"
+        namespace = "com.logan.multiurlmanager.core"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    // UI 模块的 AGP Dokka 无法读取 JVM 17 sealed class 的 PermittedSubclasses。构建工具仍使用 JDK 17。
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
     }
 
     buildTypes {
@@ -48,20 +49,22 @@ android {
 
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget.set(JvmTarget.JVM_11)
     }
 }
 
 // 使用根工程配置验证文档内的真实 JSON 示例，不复制一份容易过期的测试样例。
 tasks.withType<Test>().configureEach {
-    inputs.files(rootProject.file("README.md"), rootProject.file("README_EN.md"))
+    inputs.files(rootProject.files(
+        "README.md", "README_EN.md", "docs/advanced.md",
+        "docs/stable-1.3.1.md", "docs/stable-1.3.1-en.md"
+    ))
+    inputs.file(rootProject.file("app/src/release/assets/base_urls_config.json"))
     systemProperty("multiurlmanager.projectRoot", rootProject.projectDir.absolutePath)
 }
 
 dependencies {
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.recyclerview)
+    api(libs.coroutines.android)
     implementation(libs.google.gson)
     testImplementation(libs.junit)
 

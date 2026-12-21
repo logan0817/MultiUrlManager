@@ -19,11 +19,25 @@ def successful(count=1):
 
 def release_payload(target, artifact="multiurlmanager", version="1.1.0"):
     target.mkdir(parents=True, exist_ok=True)
+    # 2.0 的两个可选模块分别对外暴露相同版本的核心。POM 与 Gradle 的解析路径都要覆盖。
+    v2 = version.startswith('2.')
+    optional = v2 and artifact in ('multiurlmanager-ui', 'multiurlmanager-okhttp')
+    dependency = (f'<dependencies><dependency><groupId>io.github.logan0817</groupId>'
+                  f'<artifactId>multiurlmanager</artifactId><version>{version}</version>'
+                  '<scope>compile</scope></dependency></dependencies>') if optional else ''
+    pom = ('<project xmlns="http://maven.apache.org/POM/4.0.0">'
+           f'<groupId>io.github.logan0817</groupId><artifactId>{artifact}</artifactId>'
+           f'<version>{version}</version>{dependency}</project>')
     for suffix in ('.aar', '.pom', '-sources.jar', '-javadoc.jar'):
-        content = ('<project xmlns="http://maven.apache.org/POM/4.0.0">'
-                   f'<groupId>io.github.logan0817</groupId><artifactId>{artifact}</artifactId>'
-                   f'<version>{version}</version></project>'.encode()) if suffix == '.pom' else b'candidate'
-        (target / (f'{artifact}-{version}' + suffix)).write_bytes(content)
+        (target / f'{artifact}-{version}{suffix}').write_bytes(pom.encode() if suffix == '.pom' else b'candidate')
+    if v2:
+        deps = [{'group': 'io.github.logan0817', 'module': 'multiurlmanager', 'version': {'requires': version}}]
+        metadata = {
+            'component': {'group': 'io.github.logan0817', 'module': artifact, 'version': version},
+            'variants': [{'attributes': {'org.gradle.category': 'library', 'org.gradle.usage': usage},
+                          'dependencies': deps if optional else []} for usage in ('java-api', 'java-runtime')],
+        }
+        (target / f'{artifact}-{version}.module').write_text(json.dumps(metadata))
 
 
 def snapshot_payload(target, artifact='multiurlmanager', timestamp='20261030.091951', number=2, version='1.2.0-SNAPSHOT'):
@@ -31,7 +45,10 @@ def snapshot_payload(target, artifact='multiurlmanager', timestamp='20261030.091
     release_payload(target, artifact, version)
     entries = []
     updated = timestamp.replace('.', '')
-    for classifier, extension in (('', 'aar'), ('', 'pom'), ('sources', 'jar'), ('javadoc', 'jar')):
+    extensions = [('', 'aar'), ('', 'pom'), ('sources', 'jar'), ('javadoc', 'jar')]
+    if version.startswith('2.'):
+        extensions.append(('', 'module'))
+    for classifier, extension in extensions:
         suffix = f'-{classifier}' if classifier else ''
         source = target / f'{artifact}-{version}{suffix}.{extension}'
         source.rename(target / f'{artifact}-{resolved}{suffix}.{extension}')
@@ -82,6 +99,17 @@ class DeviceRunnerTest(unittest.TestCase):
                 patch.object(self.runner, 'command', side_effect=command), \
                 patch.object(self.runner.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, 'logcat', '')):
             return self.runner.main()
+
+    def test_production_requires_two_distinct_successful_stages(self):
+        self.suites = [dict(self.suites[0], name='production-minified')]
+        def simulate(args, **kwargs):
+            if args[:3] == ['shell', 'am', 'instrument']:
+                self.calls.append(args)
+                return 'INSTRUMENTATION_RESULT: verification=fresh\nINSTRUMENTATION_CODE: -1\n'
+            return ''
+        self.assertTrue(self.run_suites(simulate))
+        self.assertEqual(len(self.calls), 2)
+        self.assertIn('restart', self.calls[-1])
 
     def test_timeout_preserves_output_and_stops_both_packages_before_next_suite(self):
         def command(args, **kwargs):
@@ -209,6 +237,12 @@ class CandidateCreationTest(unittest.TestCase):
     def test_13_snapshot_candidate_has_all_current_publications(self):
         self.assert_candidate('1.3.0-SNAPSHOT')
 
+    def test_v2_snapshot_requires_ui_and_131_upgrade(self):
+        self.assert_candidate('2.0.0-SNAPSHOT')
+
+    def test_v2_release_requires_three_publications(self):
+        self.assert_candidate('2.0.0')
+
     def assert_candidate(self, version):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -224,10 +258,20 @@ class CandidateCreationTest(unittest.TestCase):
             packages = {}
             for path in base:
                 packages[path] = 'test.app'
-            modern = version.startswith('1.3.')
+            v2 = version.startswith('2.')
+            modern = v2 or version.startswith('1.3.')
+            artifacts = ['multiurlmanager', 'multiurlmanager-okhttp']
+            if v2:
+                packages['library-ui/build/outputs/apk/androidTest/debug/library-ui-debug-androidTest.apk'] = 'test.ui'
+                artifacts.append('multiurlmanager-ui')
+                for variant in ('minified', 'invalid'):
+                    path = f'fixtures/consumer/production/build/outputs/apk/{variant}/production-{variant}.apk'
+                    packages[path] = f'com.logan.multiurlmanager.productioncheck.{variant}'
             baselines = [('', ('legacy', 'current')), ('11', ('legacy11', 'current11'))]
             if modern:
                 baselines.append(('12', ('legacy12', 'current12')))
+            if v2:
+                baselines.append(('13', ('legacy13', 'current13')))
             for baseline, stages in baselines:
                 for variant in ('debug', 'release'):
                     for stage in stages:
@@ -240,7 +284,7 @@ class CandidateCreationTest(unittest.TestCase):
                 target = root / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(path.encode())
-            for artifact in ('multiurlmanager', 'multiurlmanager-okhttp'):
+            for artifact in artifacts:
                 target = root / 'build/ci/maven/io/github/logan0817' / artifact / version
                 if version.endswith('-SNAPSHOT'):
                     snapshot_payload(target, artifact, '20261030.084946', 1, version)
@@ -252,9 +296,16 @@ class CandidateCreationTest(unittest.TestCase):
                     patch('artifacts.apk_info', side_effect=lambda aapt, path: packages[path.relative_to(root).as_posix()]):
                 create(root, candidate, 'abc', '3', '1', 'aapt')
             manifest = verify(candidate, 'abc', '3', '1')
-            self.assertEqual(manifest['schemaVersion'], 3 if modern else 2)
-            self.assertEqual(len(manifest['suites']), 10 if modern else 8)
-            self.assertEqual(len(list((candidate / 'apk').glob('*.apk'))), 30 if modern else 22)
+            self.assertEqual(manifest['schemaVersion'], 4 if v2 else 3 if modern else 2)
+            self.assertEqual(len(manifest['suites']), 15 if v2 else 10 if modern else 8)
+            self.assertEqual(len(list((candidate / 'apk').glob('*.apk'))), 41 if v2 else 30 if modern else 22)
+            if v2:
+                for name in ('production-minified', 'production-invalid', 'ui', 'upgrade13-debug', 'upgrade13-release'):
+                    incomplete = {**manifest, 'suites': [s for s in manifest['suites'] if s['name'] != name]}
+                    (candidate / 'manifest.json').write_text(json.dumps(incomplete))
+                    with self.assertRaisesRegex(ValueError, '套件'):
+                        verify(candidate, 'abc', '3', '1')
+                (candidate / 'manifest.json').write_text(json.dumps(manifest))
             if modern:
                 incomplete = {**manifest, 'suites': [suite for suite in manifest['suites'] if suite['name'] != 'upgrade12-release']}
                 (candidate / 'manifest.json').write_text(json.dumps(incomplete))
@@ -268,7 +319,7 @@ class CandidateCreationTest(unittest.TestCase):
             self.assertFalse(any('1.1.0' in entry['path'] for entry in manifest['files']))
             if version.endswith('-SNAPSHOT'):
                 self.assertEqual(manifest['snapshotVersions'], {
-                    artifact: version.removesuffix('-SNAPSHOT') + '-20261030.091951-2' for artifact in ('multiurlmanager', 'multiurlmanager-okhttp')})
+                    artifact: version.removesuffix('-SNAPSHOT') + '-20261030.091951-2' for artifact in artifacts})
                 self.assertFalse(any('084946-1' in entry['path'] for entry in manifest['files']))
                 manifest['snapshotVersions']['multiurlmanager'] = version.removesuffix('-SNAPSHOT') + '-20261030.084946-1'
                 (candidate / 'manifest.json').write_text(json.dumps(manifest))
@@ -282,6 +333,45 @@ class CandidateCreationTest(unittest.TestCase):
                 (candidate / 'manifest.json').write_text(json.dumps(manifest))
                 with self.assertRaisesRegex(ValueError, '混入'):
                     verify(candidate, 'abc', '3', '1')
+
+
+class V2PublicationTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.directory = Path(temp.name)
+        self.artifact = 'multiurlmanager-ui'
+        self.version = '2.0.0'
+        release_payload(self.directory, self.artifact, self.version)
+
+    def check(self):
+        publication_files(self.directory, self.artifact, self.version, sealed=True)
+
+    def test_correct_ui_coordinate_does_not_hide_wrong_core_version(self):
+        self.check()
+        pom, = self.directory.glob('*.pom')
+        pom.write_text(pom.read_text().replace('2.0.0</version><scope>', '1.3.1</version><scope>'))
+        with self.assertRaisesRegex(ValueError, 'POM.*依赖'):
+            self.check()
+
+    def test_gradle_api_and_runtime_must_both_match_the_core(self):
+        module, = self.directory.glob('*.module')
+        original = module.read_text()
+        for index in (0, 1):
+            with self.subTest(variant=index):
+                metadata = json.loads(original)
+                metadata['variants'][index]['dependencies'][0]['module'] = 'multiurlmanager-okhttp'
+                module.write_text(json.dumps(metadata))
+                with self.assertRaisesRegex(ValueError, 'Gradle.*依赖'):
+                    self.check()
+
+    def test_gradle_metadata_advertised_by_pom_must_be_present(self):
+        pom, = self.directory.glob('*.pom')
+        pom.write_text('<!-- do_not_remove: published-with-gradle-metadata -->' + pom.read_text())
+        module, = self.directory.glob('*.module')
+        module.unlink()
+        with self.assertRaisesRegex(ValueError, 'Gradle.*metadata'):
+            self.check()
 
 
 class SnapshotPublicationTest(unittest.TestCase):
@@ -446,6 +536,12 @@ class DocumentationTest(unittest.TestCase):
         self.assertTrue(self.check('[missing](missing.md)\n'))
         (self.page.parent / 'image.png').write_bytes(b'fixture')
         self.assertEqual([], self.check('<img src="image.png" />\n[External](https://example.com)\n'))
+
+    def test_checks_same_page_and_cross_page_headings(self):
+        (self.page.parent / 'setup.md').write_text('## 1. 读取 URL\n## 1. 读取 URL\n', encoding='utf-8')
+        self.assertEqual([], self.check('## 本页\n[自己](#本页) [配置](setup.md#1-读取-url-1)\n'))
+        self.assertTrue(self.check('[配置](setup.md#原来标题)\n'))
+        self.assertTrue(self.check('[示例](#命令)\n```bash\n# 命令\n```\n'))
 
     def test_checks_json_xml_examples_and_fences(self):
         self.assertTrue(self.check('```json\n{"key":}\n```\n'))

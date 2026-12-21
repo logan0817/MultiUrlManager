@@ -12,10 +12,6 @@
         android:theme="@style/AppTheme"
         tools:ignore="AllowBackup">
         <activity
-            android:name="com.logan.multiurlmanager.library.BaseUrlManagerActivity"
-            android:theme="@style/AppBaseUrlManagerTheme"
-            tools:replace="android:theme" />
-        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
