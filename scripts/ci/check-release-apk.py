@@ -1,4 +1,4 @@
-"""检查 Demo 的实际安装包。两个变体使用同一版本，只有 Debug 提供管理页。"""
+"""校验实际安装包。Demo 可切换但不可调试，Release 始终锁定生产。"""
 import json
 import os
 from pathlib import Path
@@ -40,25 +40,30 @@ def check_release_config(config):
         raise ValueError('Release 业务或地址与已审核清单不一致')
 
 
-def verify_demo(apk, aapt, properties, *, debug):
-    variant = 'debug' if debug else 'release'
+def verify_demo(apk, aapt, properties, *, variant):
+    if variant not in ('debug', 'demo', 'release'):
+        raise ValueError('未知构建变体')
+    switchable = variant != 'release'
+    if variant == 'demo':
+        properties = dict(properties, APP_ID=properties['APP_ID'] + '.demo')
     badging = subprocess.check_output([str(aapt), 'dump', 'badging', str(apk)], text=True)
-    check_identity(badging, properties, debug)
+    check_identity(badging, properties, variant == 'debug')
     with zipfile.ZipFile(apk) as archive:
         asset = 'assets/base_urls_config.json'
         if archive.namelist().count(asset) != 1:
             raise ValueError(f'{variant} 必须包含唯一地址配置')
         config = json.loads(archive.read(asset))
-        if config != json.loads((Path('app/src') / variant / asset).read_text()):
+        source = 'debug' if switchable else 'release'
+        if config != json.loads((Path('app/src') / source / asset).read_text()):
             raise ValueError(f'{variant} APK 与对应源集的配置不一致')
         if any(name.endswith('/base_urls_config_example.json') for name in archive.namelist()):
             raise ValueError(f'{variant} 不能包含旧版地址示例')
     manifest = subprocess.check_output([str(aapt), 'dump', 'xmltree', str(apk), 'AndroidManifest.xml'], text=True)
     if 'com.logan.multiurlmanager.App"' not in manifest:
         raise ValueError(f'{variant} 未使用 Demo 初始化入口')
-    if debug:
+    if switchable:
         if 'com.logan.multiurlmanager.library.BaseUrlManagerActivity"' not in manifest:
-            raise ValueError('Debug 缺少管理页入口')
+            raise ValueError(f'{variant} 缺少管理页入口')
         check_debug_config(config)
     else:
         if 'BaseUrlManagerActivity' in manifest:
@@ -70,6 +75,8 @@ if __name__ == '__main__':
     properties = dict(line.split('=', 1) for line in Path('gradle.properties').read_text().splitlines()
                       if line.startswith('APP_') and '=' in line)
     aapt = Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0/aapt'
-    verify_demo(Path('app/build/outputs/apk/release/app-release-unsigned.apk'), aapt, properties, debug=False)
-    verify_demo(Path('app/build/outputs/apk/debug/app-debug.apk'), aapt, properties, debug=True)
-    print('Demo Debug 和 Release 版本、配置及入口校验通过')
+    root = Path('app/build/outputs/apk')
+    verify_demo(root / 'release/app-release-unsigned.apk', aapt, properties, variant='release')
+    verify_demo(root / 'debug/app-debug.apk', aapt, properties, variant='debug')
+    verify_demo(root / 'demo/app-demo-unsigned.apk', aapt, properties, variant='demo')
+    print('Debug、Demo 和 Release 版本、配置及入口校验通过')

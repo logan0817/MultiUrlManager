@@ -1,12 +1,14 @@
 # MultiUrlManager
 
+[![Maven Central](https://img.shields.io/badge/Maven_Central-2.0.0-2563eb)](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) [![CI](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml) [![Android API 24+](https://img.shields.io/badge/Android-API_24%2B-18794e)](#demo) [![MIT](https://img.shields.io/badge/License-MIT-475569)](LICENSE)
+
 [English](README_EN.md) · [文档目录](docs/README.md) · [更新记录](CHANGELOG.md)
 
-按环境或业务切换 Android 应用的 API 地址，重启后保留选择。核心库负责配置和持久化，管理页与 OkHttp 路由按需接入。
+按环境切换整套 API，也能只换一个业务的地址。接入路由并保存后，已有的 Retrofit Service 在下次请求时自动使用新地址。
 
-**[2.0.0](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) 已发布到 Maven Central。** 从旧版升级请看 [1.x 迁移指南](docs/migration-2.0.md)，仍在使用 1.3.1 的项目可查阅[旧版接入文档](docs/stable-1.3.1.md#快速接入)。
+**[下载体验包 · 2.0.0 APK](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk)**　[扫码安装与操作演示](#demo)
 
-[体验 Demo](#demo) · [快速接入](#快速接入) · [正式包](#正式包固定生产环境) · [常用 API](#常用-api) · [管理页](#调试管理页) · [Retrofit](#retrofit-接入)
+[快速接入](#快速接入) · [生产配置](#正式包固定生产环境) · [常用 API](#常用-api) · [管理页](#调试管理页) · [Retrofit](#retrofit-接入) · [升级指南](docs/migration-2.0.md)
 
 ## 快速接入
 
@@ -18,7 +20,7 @@
 dependencies {
     implementation("io.github.logan0817:multiurlmanager:2.0.0")
 
-    // 可选。管理页只进入 Debug，自动路由需要网络模块。
+    // 可选。管理页进入 Debug 或独立 demo 变体，自动路由需要网络模块。
     debugImplementation("io.github.logan0817:multiurlmanager-ui:2.0.0")
     implementation("io.github.logan0817:multiurlmanager-okhttp:2.0.0")
 }
@@ -187,15 +189,32 @@ suspend fun orderRetrofit(client: OkHttpClient): Retrofit {
 
 ## Demo
 
-**体验切换请选择 Debug。** [Release](app/src/release/assets/base_urls_config.json) 固定生产环境，不包含管理页。可用以下任一方式获取 Demo。
+[**下载 Android 体验包**](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk) · [校验 SHA-256](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk.sha256) · [版本说明](https://github.com/logan0817/MultiUrlManager/releases/tag/v2.0.0)
 
-- **本地构建**　运行 `bash ./gradlew :app:assembleDebug`，安装 `app/build/outputs/apk/debug/app-debug.apk`。
-- **下载 CI 测试包**　登录 GitHub，在 [main 分支的 CI 记录](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) 中选择一次成功构建，在 Artifacts 中选择 `demo-<版本>-debug-<运行次数>`。解压后安装 APK，同目录附 SHA-256 校验文件。早期构建只有 `candidate-…` 时，安装其中的 `apk/app.apk`。下载过期后可从对应提交本地构建。
+手机扫码可直接下载 APK，无需登录 GitHub。Android 7.0 及以上可安装。体验包 `com.logan.multiurlmanager.demo` 关闭调试，能与原示例应用共存，配置分别保存。
 
-旧版 APK、本地构建和 CI 测试包可能使用不同签名。需要保留已安装 Demo 的数据时，请用另一台设备或模拟器体验。
+| 切换演示 | 扫码下载 |
+| :---: | :---: |
+| <img src="docs/assets/demo-switch.gif" width="242" alt="选择订单备用地址，保存后切换到测试环境" /> | <a href="https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk"><img src="docs/assets/demo-2.0.0-qr.png" width="212" alt="扫码下载 MultiUrlManager Demo 2.0.0" /></a> |
 
-Demo 首次启动默认使用 [Development](app/src/debug/assets/base_urls_config.json)。打开「管理环境与地址」，选中 Development 下的订单备用地址，点击「保存并生效」。订单地址变为 `https://order-backup.dev.example.com/`，登录地址保持不变。示例域名仅供观察切换结果。
+1. 打开「管理环境与地址」，在 Development 选择订单备用地址，点「保存并生效」。订单改用 `https://order-backup.dev.example.com/`，登录地址保持不变。
+2. 选择 Testing 并保存，订单、登录一起切到测试环境。切回 Development，之前选的备用地址仍然保留。
 
-<img src="docs/assets/editor-v2-zh.png" width="270" alt="管理页中的环境、订单地址和保存按钮" />
+[示例配置](app/src/debug/assets/base_urls_config.json)使用保留域名，操作不会发送业务请求。想从源码运行，可用 `bash ./gradlew :app:assembleDebug`。宿主正式包仍应按[生产配置](#正式包固定生产环境)禁用切换。
+
+## 模块与版本
+
+只读地址或用代码切换时只需核心库。管理页和网络路由可分别引入，三个模块使用相同版本。
+
+```mermaid
+flowchart LR
+    UI["管理页 · multiurlmanager-ui"] --> Core["核心 · multiurlmanager"]
+    HTTP["路由 · multiurlmanager-okhttp"] --> Core
+```
+
+| 版本 | 接入建议 |
+| --- | --- |
+| 2.0.0 | 当前稳定版，最低 API 24。默认锁定生产环境，开发构建显式开启切换 |
+| 1.3.1 | [旧版文档](docs/stable-1.3.1.md#快速接入)保留原有 API。升级时按[迁移指南](docs/migration-2.0.md)拆分依赖并保留设备选择 |
 
 [MIT 许可证](LICENSE) · 项目参考 [BaseUrlManager](https://github.com/jenly1314/BaseUrlManager)。

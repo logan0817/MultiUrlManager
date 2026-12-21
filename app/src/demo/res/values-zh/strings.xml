@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">多 URL 管理器 Demo</string>
+    <string name="home_demo_title">试试切换地址</string>
+    <string name="home_demo_steps">1. 只切换订单\n在 Development 选择订单备用地址，点「保存并生效」。登录地址保持不变。\n\n2. 切换整套环境\n选择 Testing 并保存。订单和登录都将使用测试地址。\n\n3. 切回开发环境\n回到 Development，查看之前保存的订单备用地址。</string>
+</resources>

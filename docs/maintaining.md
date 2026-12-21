@@ -30,12 +30,12 @@ python3 -B -m unittest discover -s scripts/ci -p 'test_*.py'
 ```bash
 bash ./gradlew :library-android:testDebugUnitTest :library-okhttp:testDebugUnitTest
 bash ./gradlew :app:lintDebug :library-android:lintDebug :library-ui:lintDebug :library-okhttp:lintDebug
-bash ./gradlew :app:assembleDebug :app:assembleRelease publishReleasePublicationToCiRepository
+bash ./gradlew :app:assembleDebug :app:assembleDemo :app:lintDemo :app:assembleRelease publishReleasePublicationToCiRepository
 python3 -B scripts/ci/check-release-apk.py
 python3 -B scripts/ci/check-api.py
 ```
 
-[Demo 校验脚本](../scripts/ci/check-release-apk.py) 使用 `ANDROID_HOME` 下的 Build Tools 36.0.0。检查两个 APK 的包名、版本号、版本码、调试标志和管理页入口，再核对 Debug 的订单备用地址和 Release 的生产地址清单。
+[APK 校验脚本](../scripts/ci/check-release-apk.py) 使用 `ANDROID_HOME` 下的 Build Tools 36.0.0，检查三个变体的包名、版本、调试标志、管理页与实际配置。Debug 与 Demo 共享 [页面入口](../app/src/switchable/) 和调试地址，只有 Debug 允许调试。Release 独立核对生产地址清单。分发步骤见 [Demo 下载与验收](ci-and-release.md#demo-下载与验收)。
 
 **3. 用独立应用编译文档代码。** 这个工程依赖 `build/ci/maven` 中的真实制品。更新库后先重新执行第 2 步的本地发布命令。
 

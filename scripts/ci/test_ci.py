@@ -524,6 +524,24 @@ class DemoApkTest(unittest.TestCase):
         self.apk = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.apk)
 
+    def test_demo_is_installable_alongside_debug_without_enabling_debugging(self):
+        props = {'APP_ID': 'example.app', 'APP_VERSION_NAME': '2.0.0', 'APP_VERSION_CODE': '11'}
+        demo = "package: name='example.app.demo' versionCode='11' versionName='2.0.0'"
+        manifest = '"com.logan.multiurlmanager.App" "com.logan.multiurlmanager.library.BaseUrlManagerActivity"'
+        config = Path(__file__).resolve().parents[2] / 'app/src/debug/assets/base_urls_config.json'
+        with tempfile.TemporaryDirectory() as tmp, patch.object(self.apk.subprocess, 'check_output') as dump:
+            path = Path(tmp) / 'demo.apk'
+            with self.apk.zipfile.ZipFile(path, 'w') as package:
+                package.write(config, 'assets/base_urls_config.json')
+            dump.side_effect = [demo, manifest]
+            self.apk.verify_demo(path, 'aapt', props, variant='demo')
+            for identity, xml in [(demo.replace('.demo', ''), manifest),
+                                  (demo + chr(10) + 'application-debuggable', manifest),
+                                  (demo, '"com.logan.multiurlmanager.App"')]:
+                with self.subTest(identity=identity, xml=xml), self.assertRaises(ValueError):
+                    dump.side_effect = [identity, xml]
+                    self.apk.verify_demo(path, 'aapt', props, variant='demo')
+
     def test_identity_rejects_old_build_and_wrong_variant(self):
         props = {'APP_ID': 'example.demo', 'APP_VERSION_NAME': '2.0.0', 'APP_VERSION_CODE': '11'}
         release = "package: name='example.demo' versionCode='11' versionName='2.0.0'"

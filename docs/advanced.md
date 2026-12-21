@@ -111,6 +111,8 @@ suspend fun useBackup(urls: MultiUrlManager): UpdateResult = urls.edit {
 
 常规接入用[首页的 JSON 或 Kotlin 写法](../README.md#正式包固定生产环境)。有多个构建变体时，参考 [Demo 构建配置](../app/build.gradle.kts)，默认将 `ALLOW_SWITCHING` 设为 `false`，仅在允许切换的变体设为 `true`。应用入口只需 `MultiUrlManager.install(this, allowSwitching = BuildConfig.ALLOW_SWITCHING)`。
 
+仓库的 `demo` 变体使用独立包名，关闭调试并显式允许切换。`release` 使用生产配置，不包含管理页。接入自己的应用时，按构建用途指定开关，避免将体验包的策略带到生产包。
+
 ### 可选的独立地址核验
 
 若要在启动时识别格式正确但填错的域名、端口、路径或缺失的业务，使用下方重载替换首页安装调用。审核清单必须独立于 [Release JSON](../app/src/release/assets/base_urls_config.json)。单参数 `fixedEnvironment(id)` 只锁定指定环境，允许其他环境和备用候选存在。

@@ -16,7 +16,18 @@
 
 ### Demo 下载与验收
 
-推送到 main 时，quality 从同轮候选提取 `apk/app.apk`，按项目版本命名并附带 SHA-256 校验文件。单独的 `demo-<版本>-debug-<attempt>` 下载包沿用仓库默认保留期，完整候选保留 14 天。Demo 上传早于设备验收，下载时请确认同一次运行的 required 已通过。这个调试包不参与 Maven Central 发布，详见[体验步骤](../README.md#demo)。
+| 用途 | 变体 | 分发与校验 |
+| --- | --- | --- |
+| [公开体验包](../README.md#demo) | `demo` | 包名 `com.logan.multiurlmanager.demo`，可切换、不可调试。GitHub Release 附 APK 和校验文件，不受 Actions 保留期影响 |
+| 开发测试 | `debug` | main 推送后从同轮候选 `apk/app.apk` 提取 `demo-<版本>-debug-<attempt>`，沿用仓库默认保留期。完整候选保留 14 天，设备验收以同轮 required 为准 |
+| 生产策略示例 | `release` | 不可切换、不可调试，不含管理页，验证包内生产配置 |
+
+公开体验包单独验收。CI 构建未签名包并检查内容，设备矩阵使用 Debug。三种 APK 均不参与 Maven Central 发布。
+
+1. 从拟分发的提交按[维护指南](maintaining.md#本地验证顺序)构建，取 `app/build/outputs/apk/demo/app-demo-unsigned.apk`。记录源码提交、版本和对应 CI。2.0.0 的独立体验变体于库发布后补充，原始 `v2.0.0` 标签不含该变体。
+2. 在受控环境使用 Android Build Tools 的 `apksigner` 和独立 Demo 密钥签名。执行 `apksigner verify --print-certs`，核对证书 SHA-256 为 `75af76f2465a17df5305de745757f7fe82dd42244c8f6a4e6a78836d182c0ff8`。更新时沿用同一证书并递增版本码。签名材料不进入 Git 或工作流产物。
+3. 在隔离设备验证与 Debug 共存、订单单独切换、整套切换、重启和切回原环境。用签名后的 APK 生成 `MultiUrlManager-Demo-<版本>.apk.sha256`，与同名 APK 一起添加到对应 Release。保留已有版本附件。
+4. 从公开链接重新下载，核对 SHA-256 与签名。同步更新中英文首页链接、二维码和演示画面。二维码直接编码该版本的 APK 链接，发布前用扫码工具反向确认。
 
 ### 2.0 发版检查
 
@@ -146,6 +157,7 @@ bash ./gradlew prepareCentralBundle \
 - 批次 `io.github.logan0817-MultiUrlManager-2.0.0` 使用 `USER_MANAGED`。部署 `ac47e5a5-b000-4390-8409-633a56a0e54e` 通过 `VALIDATED` 验收后发布，最终状态为 `PUBLISHED`。
 - 公开[核心](https://repo.maven.apache.org/maven2/io/github/logan0817/multiurlmanager/2.0.0/)、[管理页](https://repo.maven.apache.org/maven2/io/github/logan0817/multiurlmanager-ui/2.0.0/)与 [OkHttp](https://repo.maven.apache.org/maven2/io/github/logan0817/multiurlmanager-okhttp/2.0.0/) 共 150 个文件与签名包逐字节一致。15 份公开签名均使用指纹 `8BB25F160F45FD8919DC985A152B32281C3E9240` 验证通过。
 - 发布后，独立宿主仅从 Maven Central 解析本项目依赖，三个 AAR 的 SHA-256 与公开文件一致。Debug 和 R8 构建、36 个 Kotlin 文档示例编译通过。API 24 与 36 模拟器各通过 1 项压缩版集成测试、4 次生产配置验证。首次 API 36 模拟器在安装前退出，重新启动后用同一批 APK 验证通过。
+- 发布收尾追加独立体验包 [MultiUrlManager-Demo-2.0.0.apk](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk)，包名为 `com.logan.multiurlmanager.demo`，SHA-256 为 `b48072c9382d458f158070aafbb3a374e56be4e600594e189fe1a0a80b172b77`。它使用独立签名、关闭调试但保留环境切换，并在 API 24 隔离模拟器上验证了安装、单业务切换、整套环境切换、重启和与原 Debug 包共存。签名材料不进入 Git。
 
 ## 1.3.1 上传与正式发布记录
 

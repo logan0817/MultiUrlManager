@@ -1,12 +1,14 @@
 # MultiUrlManager
 
+[![Maven Central](https://img.shields.io/badge/Maven_Central-2.0.0-2563eb)](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) [![CI](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml) [![Android API 24+](https://img.shields.io/badge/Android-API_24%2B-18794e)](#demo) [![MIT](https://img.shields.io/badge/License-MIT-475569)](LICENSE)
+
 [中文](README.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md)
 
-Switch Android API base URLs by environment or service. Selections persist across restarts. The editor and OkHttp routing are optional.
+Switch every API to a new environment or change a single service URL. With routing enabled, existing Retrofit services pick up saved URLs on the next request.
 
-**[2.0.0](https://central.sonatype.com/artifact/io.github.logan0817/multiurlmanager/2.0.0) is available on Maven Central.** See the [migration guide](docs/migration-2.0.md) when upgrading or the [1.3.1 guide](docs/stable-1.3.1-en.md#quick-start) for existing 1.x projects.
+**[Download demo · 2.0.0 APK](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk)**　[QR code and walkthrough](#demo)
 
-[Try the demo](#demo) · [Quick start](#quick-start) · [Release](#production-only-release) · [Common APIs](#common-apis) · [Editor](#debug-editor) · [Retrofit](#retrofit-integration)
+[Quick start](#quick-start) · [Production](#production-only-release) · [Common APIs](#common-apis) · [Editor](#debug-editor) · [Retrofit](#retrofit-integration) · [Migration](docs/migration-2.0.md)
 
 ## Quick start
 
@@ -18,7 +20,7 @@ Requires API 24+. Use `mavenCentral()` and keep all modules on the same version.
 dependencies {
     implementation("io.github.logan0817:multiurlmanager:2.0.0")
 
-    // Optional. Only Debug includes the editor. Add the network module for routing.
+    // Optional. The editor is used by Debug and the standalone demo. Add the network module for routing.
     debugImplementation("io.github.logan0817:multiurlmanager-ui:2.0.0")
     implementation("io.github.logan0817:multiurlmanager-okhttp:2.0.0")
 }
@@ -187,15 +189,32 @@ Create your service with `orderRetrofit(client).create(Orders::class.java)`. The
 
 ## Demo
 
-**Use Debug to try switching.** The [Release configuration](app/src/release/assets/base_urls_config.json) locks the app to production and the build omits the editor.
+[**Download the Android demo**](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk) · [SHA-256 checksum](https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk.sha256) · [Release notes](https://github.com/logan0817/MultiUrlManager/releases/tag/v2.0.0)
 
-- **Build locally** with `bash ./gradlew :app:assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk`.
-- **Download a CI test build** by signing in to GitHub and opening a successful [main build](https://github.com/logan0817/MultiUrlManager/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush). Under Artifacts, download `demo-<version>-debug-<attempt>`. Extract and install the APK. A SHA-256 checksum is included. For older runs, use `apk/app.apk` inside `candidate-…`. If the artifact has expired, build locally from the same commit.
+Scan the code to download the APK without a GitHub account. Requires Android 7.0 or later. The non-debuggable demo uses `com.logan.multiurlmanager.demo` and keeps its settings separate from the original sample app.
 
-Older APKs, local builds and CI builds may use different signing keys. To keep an existing installation and its data, try the demo on another device or emulator.
+| Switching URLs | Scan to download |
+| :---: | :---: |
+| <img src="docs/assets/demo-switch.gif" width="242" alt="Save the backup order URL and switch to Testing" /> | <a href="https://github.com/logan0817/MultiUrlManager/releases/download/v2.0.0/MultiUrlManager-Demo-2.0.0.apk"><img src="docs/assets/demo-2.0.0-qr.png" width="212" alt="Download MultiUrlManager Demo 2.0.0" /></a> |
 
-The demo starts in [Development](app/src/debug/assets/base_urls_config.json) on first launch. Open **Manage environments & URLs**, select the order backup in **Development** and tap **Save and apply**. The order URL changes to `https://order-backup.dev.example.com/` while the sign-in URL stays the same. The demo uses sample domains.
+1. Open **Manage environments & URLs**, select the backup order URL in **Development** and tap **Save and apply**. The order URL changes to `https://order-backup.dev.example.com/`. The sign-in URL stays the same.
+2. Choose **Testing** and save to switch both services. Switch back to **Development** to see the saved backup URL.
 
-<img src="docs/assets/editor-v2-light.png" width="270" alt="Choosing an order service address in the development environment" />
+The [sample configuration](app/src/debug/assets/base_urls_config.json) uses reserved domains. The demo sends no service requests. To build from source, run `bash ./gradlew :app:assembleDebug`. Keep switching disabled for your app’s [production release](#production-only-release).
+
+## Modules and versions
+
+Use the core alone to read or change URLs in code. The editor and routing modules are independent. Keep all installed modules on the same version.
+
+```mermaid
+flowchart LR
+    UI["Editor · multiurlmanager-ui"] --> Core["Core · multiurlmanager"]
+    HTTP["Routing · multiurlmanager-okhttp"] --> Core
+```
+
+| Version | Integration |
+| --- | --- |
+| 2.0.0 | Current stable release, API 24+. Production is read-only by default. Enable switching explicitly for development builds. |
+| 1.3.1 | See the [archived guide](docs/stable-1.3.1-en.md#quick-start) or [migrate to 2.0](docs/migration-2.0.md) to update dependencies and retain saved choices. |
 
 Inspired by [BaseUrlManager](https://github.com/jenly1314/BaseUrlManager). [MIT license](LICENSE).

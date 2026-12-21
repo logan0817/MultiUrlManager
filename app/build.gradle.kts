@@ -21,7 +21,7 @@ android {
         applicationId = APP_ID
         versionCode = APP_VERSION_CODE.toInt()
         versionName = APP_VERSION_NAME
-        // 默认锁定，仅明确的调试变体允许编辑。
+        // 宿主显式开关与 debuggable 分离，正式应用始终默认锁定。
         buildConfigField("boolean", "ALLOW_SWITCHING", "false")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -44,6 +44,24 @@ android {
                 "proguard-rules.pro"
             )
         }
+        create("demo") {
+            // 体验包有独立的数据目录。CI 生成未签名包，分发前在本地使用专用证书签名。
+            applicationIdSuffix = ".demo"
+            isDebuggable = false
+            matchingFallbacks += "release"
+            buildConfigField("boolean", "ALLOW_SWITCHING", "true")
+        }
+    }
+    sourceSets {
+        // 共享页面入口与主题，不把 Debug 的验证代码或资源带入体验包。
+        listOf("debug", "demo").forEach { variant ->
+            getByName(variant) {
+                manifest.srcFile("src/switchable/AndroidManifest.xml")
+                java.srcDir("src/switchable/java")
+                res.srcDir("src/switchable/res")
+            }
+        }
+        getByName("demo").assets.srcDir("src/debug/assets")
     }
 
     lint {
@@ -64,6 +82,7 @@ tasks.withType<KotlinCompile>().configureEach {
 dependencies {
     implementation(projects.libraryAndroid)
     debugImplementation(projects.libraryUi)
+    add("demoImplementation", projects.libraryUi)
     implementation(projects.libraryOkhttp)
     implementation(libs.retrofit)
     implementation(libs.androidx.appcompat)

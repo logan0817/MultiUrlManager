@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MultiUrlManager Demo</string>
+    <string name="home_demo_title">Try switching URLs</string>
+    <string name="home_demo_steps">1. Change one service\nIn Development, select the backup order URL and tap Save and apply. The sign-in URL stays the same.\n\n2. Switch environments\nChoose Testing and save. Both services now use test URLs.\n\n3. Switch back\nReturn to Development to see your saved order URL.</string>
+</resources>
